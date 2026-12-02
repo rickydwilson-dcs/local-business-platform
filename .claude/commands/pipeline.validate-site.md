@@ -155,9 +155,9 @@ Spawn with model `opus`. Prompt:
 >
 > Follow your agent procedure exactly. Write findings to `$SESSION_DIR/findings-visual-fidelity.md`.
 
-### Review Agent 2: Accessibility (`cs-frontend-engineer`)
+### Review Agent 2: Accessibility (`general-purpose`, the `/review.code` a11y brief)
 
-Spawn with model `sonnet`. Prompt:
+Spawn a `general-purpose` agent with model `sonnet` (this is the same a11y reviewer brief `/review.code` uses, specialised to the rendered site). Prompt:
 
 > You are a frontend accessibility specialist. Run an accessibility audit on the rendered test site at `http://localhost:$DEV_PORT`.
 >
@@ -181,7 +181,7 @@ Spawn with model `sonnet`. Prompt:
 > ```markdown
 > # Accessibility Audit Findings
 >
-> **Reviewer:** cs-frontend-engineer (accessibility mode)
+> **Reviewer:** general-purpose (accessibility mode)
 > **Scope:** $PAGES
 > **Date:** YYYY-MM-DD
 >
@@ -206,9 +206,9 @@ Spawn with model `sonnet`. Prompt:
 >
 > If no issues found, write a passing report with zero statistics.
 
-### Review Agent 3: Performance (`cs-frontend-engineer`)
+### Review Agent 3: Performance (`general-purpose`)
 
-Spawn with model `sonnet`. Prompt:
+Spawn a `general-purpose` agent with model `sonnet`. Prompt:
 
 > You are a frontend performance specialist. Run a performance audit on the test site at `$SITE_DIR`.
 >
@@ -227,7 +227,7 @@ Spawn with model `sonnet`. Prompt:
 > ```markdown
 > # Performance Audit Findings
 >
-> **Reviewer:** cs-frontend-engineer (performance mode)
+> **Reviewer:** general-purpose (performance mode)
 > **Scope:** $SITE_DIR
 > **Date:** YYYY-MM-DD
 >
@@ -265,7 +265,7 @@ After all three review agents complete, read each findings file and aggregate in
 
 **Site:** $SITE_NAME
 **Date:** YYYY-MM-DD
-**Agents:** cs-visual-fidelity-reviewer, cs-frontend-engineer (a11y), cs-frontend-engineer (perf)
+**Agents:** cs-visual-fidelity-reviewer, general-purpose (a11y), general-purpose (perf)
 
 ## By Domain
 
