@@ -1072,7 +1072,7 @@ Wait for the agent to complete. Then read `output/ingestion/$THEME_NAME-stitch/m
 
 **If `Critical + High > 0`:** STOP and print the findings file to the user. Do not proceed to Step 6 until the user reviews the findings and either:
 
-1. Instructs you to fix the Critical/High issues (hand off to `cs-frontend-engineer` for remediation), or
+1. Instructs you to fix the Critical/High issues (hand off to `/fix.findings`, or a `general-purpose` agent briefed with the findings file, for remediation), or
 2. Explicitly accepts the findings and instructs you to continue anyway.
 
 **If `Critical + High == 0`:** proceed to Step 6 normally.
