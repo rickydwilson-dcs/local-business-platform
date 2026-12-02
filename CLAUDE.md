@@ -81,7 +81,7 @@ The theme system exists so sites can be re-branded without touching component co
 
 - Shared components in `packages/core-components` — used across all sites
 - Site-specific components in `sites/[name]/components/ui/`
-- TypeScript interfaces for all props, named exports only (no default exports)
+- TypeScript interfaces for all props, named exports only (no default exports). Exception: files where Next.js requires a default export (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `mdx-components.tsx`)
 
 ### Theme Package File Conventions
 
