@@ -19,5 +19,9 @@ export const archivo = localFont({
   weight: '100 900',
   style: 'normal',
   declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  // Off so glyphs the Latin subset lacks (U+2192 "→") fall through to system-ui exactly as in the
+  // prototype. With the default adjusted fallback ("archivo Fallback" = Arial) they rendered as
+  // Arial's thin arrow instead of the system font's heavier one.
+  adjustFontFallback: false,
   fallback: ['system-ui', 'sans-serif'],
 });

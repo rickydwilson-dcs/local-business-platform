@@ -11,7 +11,7 @@ test.describe('Navigation', () => {
     await page.goto('/');
 
     // Check desktop navigation (hidden on mobile)
-    const desktopNav = page.locator('nav.hidden.lg\\:flex');
+    const desktopNav = page.locator('nav#site-nav');
 
     // Services link
     const servicesLink = desktopNav.locator('a[href="/services"]');
@@ -28,7 +28,7 @@ test.describe('Navigation', () => {
     await page.goBack();
 
     // Contact link
-    const contactLink = desktopNav.locator('a[href="/contact"]');
+    const contactLink = desktopNav.locator('a[href="/contact"]').first();
     await expect(contactLink).toBeVisible();
     await contactLink.click();
     await expect(page).toHaveURL(/.*contact/);
@@ -42,7 +42,7 @@ test.describe('Navigation', () => {
     // Target the hamburger button specifically by its aria-label.
     // Note: button[aria-expanded].first() matches the desktop Locations dropdown
     // which is hidden at mobile viewport, so we must be specific.
-    const menuButton = page.locator('button[aria-label="Open menu"]');
+    const menuButton = page.locator('button.nav-toggle');
     await expect(menuButton).toBeVisible({ timeout: 10000 });
 
     // Click to open the menu
@@ -50,20 +50,12 @@ test.describe('Navigation', () => {
 
     // Verify the menu opened — check the dialog has the open state class.
     // Two "Close menu" buttons exist (hamburger + dialog X), so use the dialog directly.
-    const mobileMenu = page.locator('[role="dialog"][aria-label="Mobile navigation menu"]');
-    await expect(mobileMenu).toHaveClass(/translate-x-0/, { timeout: 5000 });
+    // TGK's mobile menu is the same <nav id="site-nav"> that is the desktop nav, toggled with `.open`.
+    const mobileMenu = page.locator('nav#site-nav');
+    await expect(mobileMenu).toHaveClass(/\bopen\b/, { timeout: 5000 });
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
 
-    // Wait for the 300ms CSS slide-in transition to complete
-    await page.waitForTimeout(500);
-
-    // Click the Services link via JavaScript — Playwright considers the
-    // translated dialog content as not visible even with force:true,
-    // so we dispatch a native click event directly.
-    await page.evaluate(() => {
-      const dialog = document.querySelector('[role="dialog"][aria-label="Mobile navigation menu"]');
-      const link = dialog?.querySelector('a[href="/services"]') as HTMLAnchorElement | null;
-      link?.click();
-    });
+    await mobileMenu.locator('a[href="/services"]').click();
     await expect(page).toHaveURL(/.*services/);
   });
 
@@ -79,7 +71,7 @@ test.describe('Navigation', () => {
       await page.waitForTimeout(300);
 
       // Check that location links are visible (use .first() to avoid strict mode)
-      const northRegionLink = page.locator('a[href="/locations/north-region"]').first();
+      const northRegionLink = page.locator('a[href="/locations/lewes"]').first();
       await expect(northRegionLink).toBeVisible();
     }
   });
@@ -91,21 +83,21 @@ test.describe('Navigation', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(500);
 
-    // Check footer service links
-    const primaryServiceLink = page.locator('footer a[href="/services/primary-service"]').first();
-    await expect(primaryServiceLink).toBeVisible();
-    await primaryServiceLink.click();
-    await expect(page).toHaveURL(/.*primary-service/);
+    // TGK's footer has no per-service links; check the quote link instead
+    const quoteLink = page.locator('footer a[href="/contact"]').first();
+    await expect(quoteLink).toBeVisible();
+    await quoteLink.click();
+    await expect(page).toHaveURL(/.*contact/);
     await page.goBack();
 
     // Check footer location links
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(500);
 
-    const mainAreaLink = page.locator('footer a[href="/locations/main-area"]').first();
+    const mainAreaLink = page.locator('footer a[href="/locations/eastbourne"]').first();
     await expect(mainAreaLink).toBeVisible();
     await mainAreaLink.click();
-    await expect(page).toHaveURL(/.*main-area/);
+    await expect(page).toHaveURL(/.*eastbourne/);
   });
 
   test('should have clickable logo that navigates home', async ({ page, baseURL }) => {
@@ -129,7 +121,7 @@ test.describe('Navigation', () => {
   test('should have Get Free Quote CTA button', async ({ page }) => {
     await page.goto('/');
 
-    const ctaButton = page.locator('a:has-text("Get Free Quote")').first();
+    const ctaButton = page.locator('a:has-text("Get a free quote")').first();
     await expect(ctaButton).toBeVisible();
     await ctaButton.click();
 
@@ -138,7 +130,7 @@ test.describe('Navigation', () => {
 
   test('should navigate through breadcrumbs', async ({ page, baseURL }) => {
     // Navigate to a service page
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Check breadcrumbs exist
     const breadcrumbs = page.locator('nav[aria-label="Breadcrumb"], nav:has(ol)');

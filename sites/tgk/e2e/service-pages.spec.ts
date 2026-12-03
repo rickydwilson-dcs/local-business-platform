@@ -5,7 +5,7 @@ test.describe('Service Pages', () => {
     await page.goto('/services');
 
     await expect(page).toHaveTitle(/Services/);
-    await expect(page.locator('h1')).toContainText(/services/i);
+    await expect(page.locator('h1')).toContainText(/what we make/i);
 
     // Should show service cards
     const serviceCards = page.locator('a[href^="/services/"]');
@@ -13,19 +13,19 @@ test.describe('Service Pages', () => {
   });
 
   test('should navigate to primary service page', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
-    await expect(page).toHaveURL(/.*primary-service/);
+    await expect(page).toHaveURL(/.*banners/);
     await expect(page.locator('h1')).toBeVisible();
   });
 
   test('should display service page with all required sections', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Check for hero section
     const hero = page
       .locator('section, div')
-      .filter({ hasText: /primary.service/i })
+      .filter({ hasText: /banners/i })
       .first();
     await expect(hero).toBeVisible();
 
@@ -44,7 +44,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should expand FAQ items when clicked', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Find FAQ section
     const faqSection = page.locator('text=/faq|questions/i').locator('..').locator('..');
@@ -65,7 +65,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should show breadcrumbs on service pages', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     const breadcrumbs = page.locator('nav[aria-label="Breadcrumb"], nav:has(ol)');
     await expect(breadcrumbs).toBeVisible();
@@ -73,7 +73,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should have CTA button linking to contact', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Look for contact CTA
     const ctaButton = page
@@ -87,7 +87,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should have phone number link', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     const phoneLink = page.locator('a[href^="tel:"]').first();
     await expect(phoneLink).toBeVisible();
@@ -95,7 +95,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should display service images', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Check for images (hero or gallery)
     const images = page.locator('img');
@@ -110,23 +110,23 @@ test.describe('Service Pages', () => {
   test('should navigate between different service pages', async ({ page }) => {
     await page.goto('/services');
 
-    // Click on primary-service (use .first() to avoid strict mode)
-    await page.locator('a[href="/services/primary-service"]').first().click();
-    await expect(page).toHaveURL(/.*primary-service/);
+    // Click on banners (use .first() to avoid strict mode)
+    await page.locator('a[href="/services/banners"]').first().click();
+    await expect(page).toHaveURL(/.*banners/);
 
     // Go back to services
     await page.goBack();
 
-    // Click on secondary-service (use .first() to avoid strict mode)
-    const secondaryLink = page.locator('a[href="/services/secondary-service"]').first();
+    // Click on pvc-banners (use .first() to avoid strict mode)
+    const secondaryLink = page.locator('a[href="/services/pvc-banners"]').first();
     if (await secondaryLink.isVisible()) {
       await secondaryLink.click();
-      await expect(page).toHaveURL(/.*secondary-service/);
+      await expect(page).toHaveURL(/.*pvc-banners/);
     }
   });
 
   test('should show related services or next steps', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Check for related services section (use .first() to handle MDX body content with multiple matches)
     const relatedSection = page
@@ -138,7 +138,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should have schema.org structured data', async ({ page }) => {
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Check for JSON-LD schema markup
     const schemaScript = page.locator('script[type="application/ld+json"]');
@@ -153,7 +153,7 @@ test.describe('Service Pages', () => {
 
   test('should be responsive on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/services/primary-service');
+    await page.goto('/services/banners');
 
     // Page should load without horizontal scroll
     const body = page.locator('body');
@@ -166,13 +166,7 @@ test.describe('Service Pages', () => {
   });
 
   test('should load all service pages without errors', async ({ page }) => {
-    const serviceSlugs = [
-      'primary-service',
-      'secondary-service',
-      'service-three',
-      'service-four',
-      'service-five',
-    ];
+    const serviceSlugs = ['banners', 'pvc-banners', 'roller-banners', 'shop-signs', 'van-graphics'];
 
     for (const slug of serviceSlugs.slice(0, 5)) {
       // Test first 5 to keep test fast

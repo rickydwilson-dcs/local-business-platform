@@ -26,7 +26,7 @@ export default defineConfig({
   timeout: 30000,
 
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -55,10 +55,16 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+  // The fidelity harness (e2e/fidelity.spec.ts) talks to a built site on :3100 and a
+  // prototype on :8801 via its own env-driven URLs, so it must not spawn a dev server.
+  // Also skipped when PLAYWRIGHT_BASE_URL points at an already-running server.
+  webServer:
+    process.env.PLAYWRIGHT_BASE_URL || process.argv.some((a) => a.includes('fidelity'))
+      ? undefined
+      : {
+          command: 'npm run dev',
+          url: 'http://localhost:3000',
+          reuseExistingServer: !process.env.CI,
+          timeout: 120000,
+        },
 });

@@ -4,7 +4,7 @@ test.describe('Location Pages', () => {
   test('should display locations overview page', async ({ page }) => {
     await page.goto('/locations');
 
-    await expect(page).toHaveTitle(/Locations/i);
+    await expect(page).toHaveTitle(/Areas/i);
     await expect(page.locator('h1')).toBeVisible();
 
     // Should show location cards or links
@@ -13,14 +13,14 @@ test.describe('Location Pages', () => {
   });
 
   test('should navigate to main area location page', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
-    await expect(page).toHaveURL(/.*main-area/);
+    await expect(page).toHaveURL(/.*eastbourne/);
     await expect(page.locator('h1')).toBeVisible();
   });
 
   test('should display location page with hero section', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for hero section with h1
     await expect(page.locator('h1')).toBeVisible();
@@ -31,7 +31,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should show location-specific FAQs', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for FAQ section (use .first() to handle multiple FAQ headings)
     const faqsHeading = page
@@ -47,7 +47,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should display areas served section', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for areas served or coverage section
     const areasSection = page.locator('text=/areas|coverage|serve/i');
@@ -55,15 +55,15 @@ test.describe('Location Pages', () => {
   });
 
   test('should show breadcrumbs on location pages', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     const breadcrumbs = page.locator('nav[aria-label="Breadcrumb"], nav:has(ol)');
     await expect(breadcrumbs).toBeVisible();
-    await expect(breadcrumbs).toContainText('Locations');
+    await expect(breadcrumbs).toContainText('Areas');
   });
 
   test('should have CTA button linking to contact', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Look for CTA with common text patterns
     const ctaButton = page
@@ -76,7 +76,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should display location hero image', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for hero image
     const heroImage = page.locator('img[src*="hero/location/"]').first();
@@ -86,7 +86,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should show services available in location', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for services section
     const servicesSection = page.locator('text=/services/i');
@@ -99,21 +99,21 @@ test.describe('Location Pages', () => {
   });
 
   test('should navigate to north region location page', async ({ page }) => {
-    await page.goto('/locations/north-region');
+    await page.goto('/locations/lewes');
 
-    await expect(page).toHaveURL(/.*north-region/);
+    await expect(page).toHaveURL(/.*lewes/);
     await expect(page.locator('h1')).toBeVisible();
   });
 
   test('should navigate to south region location page', async ({ page }) => {
-    await page.goto('/locations/south-region');
+    await page.goto('/locations/hastings');
 
-    await expect(page).toHaveURL(/.*south-region/);
+    await expect(page).toHaveURL(/.*hastings/);
     await expect(page.locator('h1')).toBeVisible();
   });
 
   test('should display nearby towns section', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for nearby towns or related locations
     const nearbySection = page.locator('text=/nearby|surrounding|other locations/i');
@@ -123,7 +123,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should have schema.org LocalBusiness markup', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Check for JSON-LD schema markup
     const schemaScript = page.locator('script[type="application/ld+json"]');
@@ -138,7 +138,7 @@ test.describe('Location Pages', () => {
 
   test('should be responsive on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Page should load without horizontal scroll
     const body = page.locator('body');
@@ -149,7 +149,7 @@ test.describe('Location Pages', () => {
     await expect(page.locator('h1')).toBeVisible();
 
     // Mobile menu should work
-    const menuButton = page.locator('button[aria-label*="menu" i]').first();
+    const menuButton = page.locator('button.nav-toggle').first();
     await expect(menuButton).toBeVisible();
   });
 
@@ -157,22 +157,22 @@ test.describe('Location Pages', () => {
     await page.goto('/locations');
 
     // Navigate to main area (use .first() to avoid strict mode)
-    await page.locator('a[href="/locations/main-area"]').first().click();
-    await expect(page).toHaveURL(/.*main-area/);
+    await page.locator('a[href="/locations/eastbourne"]').first().click();
+    await expect(page).toHaveURL(/.*eastbourne/);
 
     // Go back
     await page.goBack();
 
     // Navigate to north region
-    const northLink = page.locator('a[href="/locations/north-region"]').first();
+    const northLink = page.locator('a[href="/locations/lewes"]').first();
     if (await northLink.isVisible()) {
       await northLink.click();
-      await expect(page).toHaveURL(/.*north-region/);
+      await expect(page).toHaveURL(/.*lewes/);
     }
   });
 
   test('should load sample location pages without errors', async ({ page }) => {
-    const locationSlugs = ['main-area', 'north-region', 'south-region'];
+    const locationSlugs = ['eastbourne', 'lewes', 'hastings'];
 
     for (const slug of locationSlugs) {
       const response = await page.goto(`/locations/${slug}`);
@@ -182,7 +182,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should show call to action prominently', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // CTA should be visible without scrolling (in viewport)
     const ctaButton = page.locator('a:has-text("Free Quote"), a:has-text("Contact")').first();
@@ -197,7 +197,7 @@ test.describe('Location Pages', () => {
   });
 
   test('should have phone number clickable throughout page', async ({ page }) => {
-    await page.goto('/locations/main-area');
+    await page.goto('/locations/eastbourne');
 
     // Should have at least one phone link
     const phoneLinks = page.locator('a[href^="tel:"]');
