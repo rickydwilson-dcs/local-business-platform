@@ -8,6 +8,7 @@ import { ServicesHub, type HubCategory } from '@/components/services/services-hu
 import { getCategories } from '@/components/shared';
 import { getServices } from '@/lib/content';
 import { absUrl } from '@/lib/site';
+import { pageSocial } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Services',
   description: DESCRIPTION,
   alternates: { canonical: absUrl('/services') },
-  openGraph: { title: 'Services', description: DESCRIPTION, url: absUrl('/services') },
+  ...pageSocial({ title: 'Services', description: DESCRIPTION, path: '/services' }),
 };
 
 export default async function ServicesPageRoute() {

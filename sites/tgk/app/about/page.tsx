@@ -5,12 +5,16 @@ import { Crumbs } from '@/components/about/crumbs';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact-info';
 import { webImage } from '@/lib/assets';
 import { absUrl } from '@/lib/site';
+import { pageSocial } from '@/lib/seo';
+
+const DESCRIPTION =
+  'The Graphic Kings, formerly Mad Graphics: in-house design, UV-rated materials and free quotes from Polegate, East Sussex.';
 
 export const metadata: Metadata = {
   title: 'About',
-  description:
-    'The Graphic Kings, formerly Mad Graphics: in-house design, UV-rated materials and free quotes from Polegate, East Sussex.',
+  description: DESCRIPTION,
   alternates: { canonical: absUrl('/about') },
+  ...pageSocial({ title: 'About', description: DESCRIPTION, path: '/about' }),
 };
 
 export default function AboutPage() {

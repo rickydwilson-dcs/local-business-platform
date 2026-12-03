@@ -1,69 +1,28 @@
 /**
- * Core Sitemap — static pages only.
+ * Core Sitemap: the home page and the static pages.
  *
- * Section-specific sitemaps handle dynamic content:
- * - /services/sitemap.xml
- * - /locations/sitemap.xml
- * - /blog/sitemap.xml
- * - /projects/sitemap.xml
+ * Section sitemaps hold the dynamic children, so no URL appears twice across the index:
+ * - /services/sitemap.xml   (the 40 service pages)
+ * - /locations/sitemap.xml  (the 19 location pages)
  *
- * Submit /sitemap-index.xml to Google Search Console.
+ * Submit /sitemap-index.xml to Google Search Console. URLs use the canonical origin
+ * (`lib/site.ts`), never the env-dependent `siteConfig.url`.
  */
 
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/site.config';
+import { absUrl } from '@/lib/site';
+import { STATIC_PAGES } from '@/lib/sitemap-pages';
 
+/**
+ * `/services` and `/locations` are listed in the section sitemaps' place here, because the
+ * section sitemaps contain only children. Together the three sitemaps list each URL once.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url;
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/locations`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/reviews`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cookie-policy`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-  ];
+  const lastModified = new Date();
+  return STATIC_PAGES.map(({ path, changeFrequency, priority }) => ({
+    url: absUrl(path),
+    lastModified,
+    changeFrequency,
+    priority,
+  }));
 }

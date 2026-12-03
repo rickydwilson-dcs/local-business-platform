@@ -1,9 +1,14 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { webImage } from '@/lib/assets';
 import { LocationDetail } from '@/components/locations/location-detail';
 import { loadLocation } from '@/components/locations/load-location';
 import { getLocations, getService } from '@/lib/content';
 import { ServiceFrontmatterSchema } from '@/lib/content-schemas';
+import { JsonLd } from '@/components/shared';
+import { pageSocial } from '@/lib/seo';
+import { absUrl } from '@/lib/site';
+import { getBreadcrumbSchema, getFAQSchema } from '@/lib/schema';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -21,7 +26,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: loc.name,
     description: loc.description,
-    alternates: { canonical: `/locations/${slug}` },
+    alternates: { canonical: absUrl(`/locations/${slug}`) },
+    ...pageSocial({
+      title: loc.name,
+      description: loc.description,
+      path: `/locations/${slug}`,
+      image: { url: webImage(loc.image), alt: loc.imageAlt },
+    }),
   };
 }
 
@@ -45,5 +56,24 @@ export default async function LocationPageRoute({ params }: { params: Promise<Pa
     loc.nearby.map(async (n) => ({ slug: n, name: (await loadLocation(n)).name }))
   );
 
-  return <LocationDetail location={loc} popular={popular} nearby={nearby} />;
+  const path = `/locations/${slug}`;
+
+  return (
+    <>
+      <LocationDetail location={loc} popular={popular} nearby={nearby} />
+      <JsonLd
+        data={[
+          getFAQSchema(
+            loc.faqs.map((f) => ({ question: f.q, answer: f.a })),
+            path
+          ),
+          getBreadcrumbSchema([
+            { name: 'Home', url: '/' },
+            { name: 'Areas', url: '/locations' },
+            { name: loc.name, url: path },
+          ]),
+        ]}
+      />
+    </>
+  );
 }

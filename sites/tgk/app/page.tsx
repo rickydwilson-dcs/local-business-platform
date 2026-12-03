@@ -5,6 +5,7 @@ import { UseCaseSelector } from '@/components/home/use-case-selector';
 import { SERVICE_CARDS, TOWNS, townSlug } from '@/components/home/home-data';
 import { webImage } from '@/lib/assets';
 import { absUrl } from '@/lib/site';
+import { pageSocial } from '@/lib/seo';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact-info';
 
 const TITLE = 'The Graphic Kings | Vehicle graphics, signs, banners and print in East Sussex';
@@ -15,13 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: absUrl('/') },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absUrl('/'),
-    locale: 'en_GB',
-    type: 'website',
-  },
+  ...pageSocial({ title: TITLE, description: DESCRIPTION, path: '/' }),
 };
 
 export default function HomePageRoute() {

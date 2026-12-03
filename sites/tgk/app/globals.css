@@ -486,3 +486,34 @@ section h1 {
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
 }
+
+/* ==========================================
+   CONTACT FORM (TGK)
+   Status line and honeypot for components/contact/contact-form.tsx. The rest of the form uses the
+   ported prototype classes (.ct, .row, .btn) from app/styles/tgk-inner.css.
+   ========================================== */
+
+.ct-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ct-status {
+  border: 2px solid var(--tgk-line);
+  padding: 0.8rem 1rem;
+  margin-top: 1rem;
+  color: var(--tgk-paper);
+}
+
+.ct-status--error {
+  border-color: var(--tgk-red);
+}
+
+.ct-status-h {
+  font-weight: 800;
+  color: var(--tgk-red);
+  margin-bottom: 0.25rem;
+}

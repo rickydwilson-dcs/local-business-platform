@@ -12,7 +12,8 @@ import { absUrl } from '@/lib/site';
 import { Breadcrumbs } from '@platform/core-components';
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${siteConfig.business.name}`,
+  // The root layout's title template appends the site name.
+  title: 'Privacy Policy',
   description: `Privacy policy for ${siteConfig.business.name}. Learn how we collect, use, and protect your personal information.`,
   alternates: {
     canonical: absUrl('/privacy-policy'),

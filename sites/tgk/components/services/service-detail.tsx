@@ -8,6 +8,7 @@ import {
   RelatedSection,
   ServiceCards,
   serviceHref,
+  type Crumb,
   type ServiceCardData,
 } from '@/components/shared';
 
@@ -19,14 +20,9 @@ export interface ServiceDetailProps {
   related: ServiceCardData[];
 }
 
-/** Service page body: hero, intro, (hub: children), when/what, steps, FAQs, related, CTA band. */
-export function ServiceDetail({
-  service: s,
-  category,
-  childCards = [],
-  related,
-}: ServiceDetailProps) {
-  const crumbs = s.hub
+/** Visible breadcrumb trail for a service page; the page's BreadcrumbList JSON-LD reuses it. */
+export function serviceCrumbs(s: ServiceFrontmatter, category: Category): Crumb[] {
+  return s.hub
     ? [{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: s.title }]
     : [
         { label: 'Home', href: '/' },
@@ -34,6 +30,16 @@ export function ServiceDetail({
         { label: category.name, href: serviceHref(category.slug) },
         { label: s.title },
       ];
+}
+
+/** Service page body: hero, intro, (hub: children), when/what, steps, FAQs, related, CTA band. */
+export function ServiceDetail({
+  service: s,
+  category,
+  childCards = [],
+  related,
+}: ServiceDetailProps) {
+  const crumbs = serviceCrumbs(s, category);
 
   return (
     <>

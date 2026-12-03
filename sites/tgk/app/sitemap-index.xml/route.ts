@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { siteConfig } from '@/site.config';
+import { SITE_ORIGIN } from '@/lib/site';
 
 /**
  * Sitemap Index — lists all section sitemaps.
@@ -12,17 +12,9 @@ import { siteConfig } from '@/site.config';
  * - /sitemap.xml          (static pages)
  * - /services/sitemap.xml
  * - /locations/sitemap.xml
- * - /blog/sitemap.xml
- * - /projects/sitemap.xml
  */
 
-const SITEMAP_PATHS = [
-  '/sitemap.xml',
-  '/services/sitemap.xml',
-  '/locations/sitemap.xml',
-  '/blog/sitemap.xml',
-  '/projects/sitemap.xml',
-];
+const SITEMAP_PATHS = ['/sitemap.xml', '/services/sitemap.xml', '/locations/sitemap.xml'];
 
 async function discoverSitemaps(): Promise<string[]> {
   const sitemaps = new Set(SITEMAP_PATHS);
@@ -68,7 +60,7 @@ ${sitemapEntries}
 }
 
 export async function GET() {
-  const BASE_URL = siteConfig.url;
+  const BASE_URL = SITE_ORIGIN;
   const sitemapPaths = await discoverSitemaps();
   const sitemapUrls = sitemapPaths.map((p) => `${BASE_URL}${p}`);
 

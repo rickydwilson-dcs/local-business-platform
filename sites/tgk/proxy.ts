@@ -176,9 +176,7 @@ function generatePageTitle(pathname: string, siteName: string): string {
     '/contact': `Contact - ${siteName}`,
     '/services': `Services - ${siteName}`,
     '/locations': `Locations - ${siteName}`,
-    '/blog': `Blog - ${siteName}`,
-    '/projects': `Projects - ${siteName}`,
-    '/reviews': `Reviews - ${siteName}`,
+    '/portfolio': `Our work - ${siteName}`,
   };
 
   // Check for exact matches first
@@ -195,16 +193,6 @@ function generatePageTitle(pathname: string, siteName: string): string {
   if (pathname.startsWith('/locations/')) {
     const location = pathname.split('/')[2]?.replace(/-/g, ' ') || 'Location';
     return `${location.charAt(0).toUpperCase() + location.slice(1)} - ${siteName}`;
-  }
-
-  if (pathname.startsWith('/blog/')) {
-    const post = pathname.split('/')[2]?.replace(/-/g, ' ') || 'Post';
-    return `${post.charAt(0).toUpperCase() + post.slice(1)} - ${siteName}`;
-  }
-
-  if (pathname.startsWith('/projects/')) {
-    const project = pathname.split('/')[2]?.replace(/-/g, ' ') || 'Project';
-    return `${project.charAt(0).toUpperCase() + project.slice(1)} - ${siteName}`;
   }
 
   // Fallback

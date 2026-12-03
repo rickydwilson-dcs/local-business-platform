@@ -12,7 +12,8 @@ import { absUrl } from '@/lib/site';
 import { Breadcrumbs } from '@platform/core-components';
 
 export const metadata: Metadata = {
-  title: `Cookie Policy | ${siteConfig.business.name}`,
+  // The root layout's title template appends the site name.
+  title: 'Cookie Policy',
   description: `Cookie policy for ${siteConfig.business.name}. Learn about the cookies we use and how to manage your preferences.`,
   alternates: {
     canonical: absUrl('/cookie-policy'),

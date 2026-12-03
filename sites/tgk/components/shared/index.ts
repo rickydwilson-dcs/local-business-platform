@@ -1,5 +1,6 @@
 export { Breadcrumbs, type Crumb, type BreadcrumbsProps } from './breadcrumbs';
 export { CtaButtons } from './cta-buttons';
+export { JsonLd, type JsonLdProps } from './json-ld';
 export { FaqList, FaqSection, type FaqEntry } from './faq-list';
 export { PageImage, type PageImageProps } from './page-image';
 export { QuoteBand, type QuoteBandProps } from './quote-band';

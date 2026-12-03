@@ -5,10 +5,10 @@
  */
 
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/site.config';
+import { SITE_ORIGIN } from '@/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteConfig.url;
+  const baseUrl = SITE_ORIGIN;
 
   // VERCEL_ENV === 'production' on Vercel production deployments;
   // fallback for self-hosted: NODE_ENV production + NEXT_PUBLIC_SITE_URL set

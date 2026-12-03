@@ -11,6 +11,9 @@ import { orderTowns } from '@/lib/footer-towns';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteMain } from '@/components/site-main';
+import { JsonLd } from '@/components/shared';
+import { getSiteLocalBusinessSchema } from '@/lib/schema';
+import { OG_IMAGE_ALT, OG_IMAGE_URL } from '@/lib/seo';
 import { ConsentManager } from '@platform/core-components/components/analytics/ConsentManager';
 import { Analytics } from '@platform/core-components/components/analytics/Analytics';
 import { AnalyticsDebugPanel } from '@platform/core-components/components/analytics/AnalyticsDebugPanel';
@@ -30,9 +33,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_GB',
     siteName: siteConfig.name,
-    url: `https://${siteConfig.domain}`,
-    // OG image: Phase 6 (the base-template /logo.svg reference pointed at a file that does not exist).
+    // Default share image (homepage hero). Pages that set their own `openGraph` must restate it
+    // (Next replaces the object rather than merging): see `pageSocial` in lib/seo.ts.
+    images: [{ url: OG_IMAGE_URL, alt: OG_IMAGE_ALT }],
   },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE_URL] },
 };
 
 export const viewport: Viewport = {
@@ -65,6 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
       </head>
       <body>
+        <JsonLd data={getSiteLocalBusinessSchema()} />
         <a className="skip" href="#main">
           Skip to content
         </a>

@@ -139,7 +139,7 @@ describe('Eastbourne page text matches the prototype', () => {
     expect(md.description).toBe(
       protoDoc.querySelector('meta[name="description"]')!.getAttribute('content')
     );
-    expect(md.alternates?.canonical).toBe('/locations/eastbourne');
+    expect(md.alternates?.canonical).toBe('https://thegraphickings.co.uk/locations/eastbourne');
     expect(md.robots).toBeUndefined();
   });
 });

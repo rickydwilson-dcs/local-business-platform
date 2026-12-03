@@ -1,34 +1,27 @@
 import type { MetadataRoute } from 'next';
-import { listSlugs, getPageImage } from '@/lib/mdx';
-import { getImageUrl } from '@/lib/image';
-import { siteConfig } from '@/site.config';
+import { getLocations } from '@/lib/content';
+import { IMAGE_KEYS } from '@/lib/content-schemas';
+import { webImage } from '@/lib/assets';
+import { absUrl } from '@/lib/site';
 
-const BASE_URL = siteConfig.url;
-
+/**
+ * The locations child pages only. The `/locations` index is listed in `app/sitemap.ts`, so no URL
+ * appears in two sitemaps. Slugs come from the same loader as `generateStaticParams` on the
+ * `[slug]` route, so every entry maps to a real page.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await listSlugs('locations');
+  const items = await getLocations();
+  const lastModified = new Date();
 
-  const indexEntry = {
-    url: `${BASE_URL}/locations`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  };
-
-  const locationEntries = await Promise.all(
-    slugs.map(async (slug) => {
-      const heroImage = await getPageImage('locations', slug);
-      const imageUrl = heroImage ? getImageUrl(heroImage) : null;
-
-      return {
-        url: `${BASE_URL}/locations/${slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.8,
-        ...(imageUrl && { images: [imageUrl] }),
-      };
-    })
-  );
-
-  return [indexEntry, ...locationEntries];
+  return items.map((item) => {
+    const image = String(item.image ?? '');
+    const hasImage = (IMAGE_KEYS as readonly string[]).includes(image);
+    return {
+      url: absUrl(`/locations/${item.slug}`),
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+      ...(hasImage && { images: [webImage(image)] }),
+    };
+  });
 }

@@ -10,14 +10,18 @@ import type {
 } from '@/components/portfolio/portfolio-gallery';
 import { R2_ASSET_BASE } from '@/lib/assets';
 import { absUrl } from '@/lib/site';
+import { pageSocial } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
+const DESCRIPTION =
+  'Photos of vehicle graphics, large format prints, stickers, print, signage and motorsport work by The Graphic Kings in East Sussex.';
+
 export const metadata: Metadata = {
   title: 'Our work',
-  description:
-    'Photos of vehicle graphics, large format prints, stickers, print, signage and motorsport work by The Graphic Kings in East Sussex.',
+  description: DESCRIPTION,
   alternates: { canonical: absUrl('/portfolio') },
+  ...pageSocial({ title: 'Our work', description: DESCRIPTION, path: '/portfolio' }),
 };
 
 interface PortfolioFile {
