@@ -3,7 +3,7 @@
   "bucket": "local-business-platform",
   "prefix": "prototypes/2026-11-08_tgk-prototype/",
   "publicBase": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev",
-  "totalBytes": 6391844,
+  "totalBytes": 17309758,
   "assets": [
     {
       "relativePath": "assets/img/brand/tck-logo.png",
@@ -11,6 +11,30 @@
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/brand/tck-logo.png",
       "contentType": "image/png",
       "bytes": 135082,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/brand/tgk-apple-touch-icon.png",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-apple-touch-icon.png",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-apple-touch-icon.png",
+      "contentType": "image/png",
+      "bytes": 15841,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/brand/tgk-icon-192.png",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-icon-192.png",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-icon-192.png",
+      "contentType": "image/png",
+      "bytes": 20666,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/brand/tgk-icon-32.png",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-icon-32.png",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/brand/tgk-icon-32.png",
+      "contentType": "image/png",
+      "bytes": 2351,
       "archive": false
     },
     {
@@ -27,6 +51,1286 @@
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/brand/ttk-logo.png",
       "contentType": "image/png",
       "bytes": 93244,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B_5VeAGh9jV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_5VeAGh9jV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_5VeAGh9jV.webp",
+      "contentType": "image/webp",
+      "bytes": 91922,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B_p9lcSBhSu.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_p9lcSBhSu.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_p9lcSBhSu.webp",
+      "contentType": "image/webp",
+      "bytes": 54304,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B_r14tuBv8R.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_r14tuBv8R.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B_r14tuBv8R.webp",
+      "contentType": "image/webp",
+      "bytes": 76824,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B1PAdNABn2k.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B1PAdNABn2k.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B1PAdNABn2k.webp",
+      "contentType": "image/webp",
+      "bytes": 84698,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B1RbjU3hAAM.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B1RbjU3hAAM.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B1RbjU3hAAM.webp",
+      "contentType": "image/webp",
+      "bytes": 103032,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B2rMFA0BfxA.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B2rMFA0BfxA.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B2rMFA0BfxA.webp",
+      "contentType": "image/webp",
+      "bytes": 219570,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B41hPjQB_L8.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B41hPjQB_L8.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B41hPjQB_L8.webp",
+      "contentType": "image/webp",
+      "bytes": 43084,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B5w7nn9hqzV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B5w7nn9hqzV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B5w7nn9hqzV.webp",
+      "contentType": "image/webp",
+      "bytes": 242718,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B7ot_3OBLSW.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7ot_3OBLSW.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7ot_3OBLSW.webp",
+      "contentType": "image/webp",
+      "bytes": 47528,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B7twVdwByGL.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7twVdwByGL.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7twVdwByGL.webp",
+      "contentType": "image/webp",
+      "bytes": 92128,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B7vu34nBMpx.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7vu34nBMpx.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B7vu34nBMpx.webp",
+      "contentType": "image/webp",
+      "bytes": 146010,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/B9Hs-13B6BP.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B9Hs-13B6BP.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/B9Hs-13B6BP.webp",
+      "contentType": "image/webp",
+      "bytes": 105768,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BaeuFx2nZqj.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BaeuFx2nZqj.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BaeuFx2nZqj.webp",
+      "contentType": "image/webp",
+      "bytes": 65258,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Bc5YHLRnF4V.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bc5YHLRnF4V.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bc5YHLRnF4V.webp",
+      "contentType": "image/webp",
+      "bytes": 82190,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BeBfLB7n91u.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BeBfLB7n91u.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BeBfLB7n91u.webp",
+      "contentType": "image/webp",
+      "bytes": 72472,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BfJh4Sxg6QI.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BfJh4Sxg6QI.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BfJh4Sxg6QI.webp",
+      "contentType": "image/webp",
+      "bytes": 78476,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Bj75XIlHvQ5.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bj75XIlHvQ5.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bj75XIlHvQ5.webp",
+      "contentType": "image/webp",
+      "bytes": 144234,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BJdeVbrAWmv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BJdeVbrAWmv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BJdeVbrAWmv.webp",
+      "contentType": "image/webp",
+      "bytes": 116732,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BjemwF6Ho12.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BjemwF6Ho12.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BjemwF6Ho12.webp",
+      "contentType": "image/webp",
+      "bytes": 119194,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BJnMjNuAU0P.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BJnMjNuAU0P.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BJnMjNuAU0P.webp",
+      "contentType": "image/webp",
+      "bytes": 49524,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Bm312zMHOZ2.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bm312zMHOZ2.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bm312zMHOZ2.webp",
+      "contentType": "image/webp",
+      "bytes": 79362,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BnjpnHwnWDN.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BnjpnHwnWDN.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BnjpnHwnWDN.webp",
+      "contentType": "image/webp",
+      "bytes": 127282,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BORddtUgR9h.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BORddtUgR9h.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BORddtUgR9h.webp",
+      "contentType": "image/webp",
+      "bytes": 123410,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BQfMxLigSZa.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BQfMxLigSZa.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BQfMxLigSZa.webp",
+      "contentType": "image/webp",
+      "bytes": 199036,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BqNs5RnlTiJ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BqNs5RnlTiJ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BqNs5RnlTiJ.webp",
+      "contentType": "image/webp",
+      "bytes": 90088,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Bqp_Qlpla7q.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bqp_Qlpla7q.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bqp_Qlpla7q.webp",
+      "contentType": "image/webp",
+      "bytes": 117046,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BR0vTMlj51s.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BR0vTMlj51s.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BR0vTMlj51s.webp",
+      "contentType": "image/webp",
+      "bytes": 103552,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BSVpVBWgICS.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BSVpVBWgICS.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BSVpVBWgICS.webp",
+      "contentType": "image/webp",
+      "bytes": 63350,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BT9kue9lg1l.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BT9kue9lg1l.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BT9kue9lg1l.webp",
+      "contentType": "image/webp",
+      "bytes": 99314,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BUKWnbuF9__.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BUKWnbuF9__.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BUKWnbuF9__.webp",
+      "contentType": "image/webp",
+      "bytes": 164770,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BXmjRNWA_d9.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BXmjRNWA_d9.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BXmjRNWA_d9.webp",
+      "contentType": "image/webp",
+      "bytes": 93872,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BxNDRyalBPj.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BxNDRyalBPj.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BxNDRyalBPj.webp",
+      "contentType": "image/webp",
+      "bytes": 40868,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Bz3b-pqhWHw.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bz3b-pqhWHw.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Bz3b-pqhWHw.webp",
+      "contentType": "image/webp",
+      "bytes": 223108,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/BztHyeXB53w.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BztHyeXB53w.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/BztHyeXB53w.webp",
+      "contentType": "image/webp",
+      "bytes": 195224,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/C17kOpJoFjh.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C17kOpJoFjh.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C17kOpJoFjh.webp",
+      "contentType": "image/webp",
+      "bytes": 104020,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/C1IIm-Io8Ly.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C1IIm-Io8Ly.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C1IIm-Io8Ly.webp",
+      "contentType": "image/webp",
+      "bytes": 108484,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/C3dWuy-IwQN.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C3dWuy-IwQN.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/C3dWuy-IwQN.webp",
+      "contentType": "image/webp",
+      "bytes": 53262,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Ca2yxKOoGVv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ca2yxKOoGVv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ca2yxKOoGVv.webp",
+      "contentType": "image/webp",
+      "bytes": 143138,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CAI06IFBQ4P.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CAI06IFBQ4P.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CAI06IFBQ4P.webp",
+      "contentType": "image/webp",
+      "bytes": 33464,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CAVn0eHhz9J.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CAVn0eHhz9J.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CAVn0eHhz9J.webp",
+      "contentType": "image/webp",
+      "bytes": 55020,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CbA6ZVAo4QG.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CbA6ZVAo4QG.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CbA6ZVAo4QG.webp",
+      "contentType": "image/webp",
+      "bytes": 80658,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CBi_WZQhmRg.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CBi_WZQhmRg.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CBi_WZQhmRg.webp",
+      "contentType": "image/webp",
+      "bytes": 67648,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CbQcKjioFVh.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CbQcKjioFVh.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CbQcKjioFVh.webp",
+      "contentType": "image/webp",
+      "bytes": 176968,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CDZT6vfhCfz.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CDZT6vfhCfz.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CDZT6vfhCfz.webp",
+      "contentType": "image/webp",
+      "bytes": 94512,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CeBO7QmI2iQ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CeBO7QmI2iQ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CeBO7QmI2iQ.webp",
+      "contentType": "image/webp",
+      "bytes": 50206,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CEhPTwNhoBf.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CEhPTwNhoBf.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CEhPTwNhoBf.webp",
+      "contentType": "image/webp",
+      "bytes": 233012,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cey4T2zIqAQ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cey4T2zIqAQ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cey4T2zIqAQ.webp",
+      "contentType": "image/webp",
+      "bytes": 148118,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CFfPpWkBxA7.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFfPpWkBxA7.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFfPpWkBxA7.webp",
+      "contentType": "image/webp",
+      "bytes": 87054,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CFfV9egBvi_.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFfV9egBvi_.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFfV9egBvi_.webp",
+      "contentType": "image/webp",
+      "bytes": 204226,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CFm9eOBBQ0_.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFm9eOBBQ0_.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CFm9eOBBQ0_.webp",
+      "contentType": "image/webp",
+      "bytes": 64200,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CfMq_D_IJDl.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CfMq_D_IJDl.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CfMq_D_IJDl.webp",
+      "contentType": "image/webp",
+      "bytes": 73852,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/ChVOTFzIQl0.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/ChVOTFzIQl0.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/ChVOTFzIQl0.webp",
+      "contentType": "image/webp",
+      "bytes": 38326,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Ci5gdqxowMR.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ci5gdqxowMR.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ci5gdqxowMR.webp",
+      "contentType": "image/webp",
+      "bytes": 91496,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CILwNjJBAID.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CILwNjJBAID.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CILwNjJBAID.webp",
+      "contentType": "image/webp",
+      "bytes": 202898,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CiS4zGLozT5.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CiS4zGLozT5.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CiS4zGLozT5.webp",
+      "contentType": "image/webp",
+      "bytes": 146602,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CIsxFI1BUgF.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CIsxFI1BUgF.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CIsxFI1BUgF.webp",
+      "contentType": "image/webp",
+      "bytes": 65278,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cix4bLqs8ah.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cix4bLqs8ah.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cix4bLqs8ah.webp",
+      "contentType": "image/webp",
+      "bytes": 38532,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CJTZFQcBSXq.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CJTZFQcBSXq.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CJTZFQcBSXq.webp",
+      "contentType": "image/webp",
+      "bytes": 258972,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CMK4Ab0BBaz.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CMK4Ab0BBaz.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CMK4Ab0BBaz.webp",
+      "contentType": "image/webp",
+      "bytes": 66484,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cn2VNoXo8u3.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn2VNoXo8u3.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn2VNoXo8u3.webp",
+      "contentType": "image/webp",
+      "bytes": 82858,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cn49VcqItsq.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn49VcqItsq.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn49VcqItsq.webp",
+      "contentType": "image/webp",
+      "bytes": 142178,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cn94Pi8IWE1.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn94Pi8IWE1.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cn94Pi8IWE1.webp",
+      "contentType": "image/webp",
+      "bytes": 27560,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/COdcf1cMQ8H.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/COdcf1cMQ8H.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/COdcf1cMQ8H.webp",
+      "contentType": "image/webp",
+      "bytes": 154210,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/COixfJyBaWC.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/COixfJyBaWC.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/COixfJyBaWC.webp",
+      "contentType": "image/webp",
+      "bytes": 164948,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cp5uEngolsG.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cp5uEngolsG.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cp5uEngolsG.webp",
+      "contentType": "image/webp",
+      "bytes": 176086,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CpTHssJINIJ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CpTHssJINIJ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CpTHssJINIJ.webp",
+      "contentType": "image/webp",
+      "bytes": 75620,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CPWWLqBspXU.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CPWWLqBspXU.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CPWWLqBspXU.webp",
+      "contentType": "image/webp",
+      "bytes": 165766,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CQ1dRgOM2T7.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CQ1dRgOM2T7.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CQ1dRgOM2T7.webp",
+      "contentType": "image/webp",
+      "bytes": 123832,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CQTSFWjMU7l.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CQTSFWjMU7l.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CQTSFWjMU7l.webp",
+      "contentType": "image/webp",
+      "bytes": 65318,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CqV9djNou3Y.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CqV9djNou3Y.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CqV9djNou3Y.webp",
+      "contentType": "image/webp",
+      "bytes": 159540,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CRCQFYrMhPV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CRCQFYrMhPV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CRCQFYrMhPV.webp",
+      "contentType": "image/webp",
+      "bytes": 87308,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CRW_XYdsyYn.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CRW_XYdsyYn.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CRW_XYdsyYn.webp",
+      "contentType": "image/webp",
+      "bytes": 83792,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CsrWwQCIpXW.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CsrWwQCIpXW.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CsrWwQCIpXW.webp",
+      "contentType": "image/webp",
+      "bytes": 135488,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Ct4eStsojGv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ct4eStsojGv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Ct4eStsojGv.webp",
+      "contentType": "image/webp",
+      "bytes": 78410,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CtKLTpUoZgo.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CtKLTpUoZgo.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CtKLTpUoZgo.webp",
+      "contentType": "image/webp",
+      "bytes": 135052,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CvdDnPOIQK0.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CvdDnPOIQK0.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CvdDnPOIQK0.webp",
+      "contentType": "image/webp",
+      "bytes": 102710,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/Cw8OTFHIauV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cw8OTFHIauV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/Cw8OTFHIauV.webp",
+      "contentType": "image/webp",
+      "bytes": 69006,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CwikZBnoRZR.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CwikZBnoRZR.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CwikZBnoRZR.webp",
+      "contentType": "image/webp",
+      "bytes": 138778,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CWWRki1MbLx.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CWWRki1MbLx.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CWWRki1MbLx.webp",
+      "contentType": "image/webp",
+      "bytes": 253410,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/full/CZhx3BdoldA.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CZhx3BdoldA.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/full/CZhx3BdoldA.webp",
+      "contentType": "image/webp",
+      "bytes": 79480,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B_5VeAGh9jV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_5VeAGh9jV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_5VeAGh9jV.webp",
+      "contentType": "image/webp",
+      "bytes": 17720,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B_p9lcSBhSu.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_p9lcSBhSu.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_p9lcSBhSu.webp",
+      "contentType": "image/webp",
+      "bytes": 19894,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B_r14tuBv8R.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_r14tuBv8R.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B_r14tuBv8R.webp",
+      "contentType": "image/webp",
+      "bytes": 12144,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B1PAdNABn2k.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B1PAdNABn2k.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B1PAdNABn2k.webp",
+      "contentType": "image/webp",
+      "bytes": 20652,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B1RbjU3hAAM.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B1RbjU3hAAM.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B1RbjU3hAAM.webp",
+      "contentType": "image/webp",
+      "bytes": 19860,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B2rMFA0BfxA.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B2rMFA0BfxA.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B2rMFA0BfxA.webp",
+      "contentType": "image/webp",
+      "bytes": 39518,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B41hPjQB_L8.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B41hPjQB_L8.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B41hPjQB_L8.webp",
+      "contentType": "image/webp",
+      "bytes": 15000,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B5w7nn9hqzV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B5w7nn9hqzV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B5w7nn9hqzV.webp",
+      "contentType": "image/webp",
+      "bytes": 46502,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B7ot_3OBLSW.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7ot_3OBLSW.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7ot_3OBLSW.webp",
+      "contentType": "image/webp",
+      "bytes": 16630,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B7twVdwByGL.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7twVdwByGL.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7twVdwByGL.webp",
+      "contentType": "image/webp",
+      "bytes": 19914,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B7vu34nBMpx.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7vu34nBMpx.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B7vu34nBMpx.webp",
+      "contentType": "image/webp",
+      "bytes": 32542,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/B9Hs-13B6BP.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B9Hs-13B6BP.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/B9Hs-13B6BP.webp",
+      "contentType": "image/webp",
+      "bytes": 33194,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BaeuFx2nZqj.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BaeuFx2nZqj.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BaeuFx2nZqj.webp",
+      "contentType": "image/webp",
+      "bytes": 20682,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Bc5YHLRnF4V.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bc5YHLRnF4V.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bc5YHLRnF4V.webp",
+      "contentType": "image/webp",
+      "bytes": 29146,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BeBfLB7n91u.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BeBfLB7n91u.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BeBfLB7n91u.webp",
+      "contentType": "image/webp",
+      "bytes": 19018,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BfJh4Sxg6QI.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BfJh4Sxg6QI.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BfJh4Sxg6QI.webp",
+      "contentType": "image/webp",
+      "bytes": 19518,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Bj75XIlHvQ5.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bj75XIlHvQ5.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bj75XIlHvQ5.webp",
+      "contentType": "image/webp",
+      "bytes": 38234,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BJdeVbrAWmv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BJdeVbrAWmv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BJdeVbrAWmv.webp",
+      "contentType": "image/webp",
+      "bytes": 20384,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BjemwF6Ho12.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BjemwF6Ho12.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BjemwF6Ho12.webp",
+      "contentType": "image/webp",
+      "bytes": 26524,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BJnMjNuAU0P.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BJnMjNuAU0P.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BJnMjNuAU0P.webp",
+      "contentType": "image/webp",
+      "bytes": 20128,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Bm312zMHOZ2.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bm312zMHOZ2.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bm312zMHOZ2.webp",
+      "contentType": "image/webp",
+      "bytes": 26032,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BnjpnHwnWDN.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BnjpnHwnWDN.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BnjpnHwnWDN.webp",
+      "contentType": "image/webp",
+      "bytes": 29344,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BORddtUgR9h.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BORddtUgR9h.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BORddtUgR9h.webp",
+      "contentType": "image/webp",
+      "bytes": 38026,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BQfMxLigSZa.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BQfMxLigSZa.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BQfMxLigSZa.webp",
+      "contentType": "image/webp",
+      "bytes": 34774,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BqNs5RnlTiJ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BqNs5RnlTiJ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BqNs5RnlTiJ.webp",
+      "contentType": "image/webp",
+      "bytes": 19494,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Bqp_Qlpla7q.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bqp_Qlpla7q.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bqp_Qlpla7q.webp",
+      "contentType": "image/webp",
+      "bytes": 23716,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BR0vTMlj51s.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BR0vTMlj51s.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BR0vTMlj51s.webp",
+      "contentType": "image/webp",
+      "bytes": 31410,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BSVpVBWgICS.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BSVpVBWgICS.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BSVpVBWgICS.webp",
+      "contentType": "image/webp",
+      "bytes": 21570,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BT9kue9lg1l.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BT9kue9lg1l.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BT9kue9lg1l.webp",
+      "contentType": "image/webp",
+      "bytes": 31760,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BUKWnbuF9__.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BUKWnbuF9__.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BUKWnbuF9__.webp",
+      "contentType": "image/webp",
+      "bytes": 36048,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BXmjRNWA_d9.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BXmjRNWA_d9.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BXmjRNWA_d9.webp",
+      "contentType": "image/webp",
+      "bytes": 19802,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BxNDRyalBPj.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BxNDRyalBPj.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BxNDRyalBPj.webp",
+      "contentType": "image/webp",
+      "bytes": 11622,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Bz3b-pqhWHw.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bz3b-pqhWHw.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Bz3b-pqhWHw.webp",
+      "contentType": "image/webp",
+      "bytes": 35416,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/BztHyeXB53w.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BztHyeXB53w.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/BztHyeXB53w.webp",
+      "contentType": "image/webp",
+      "bytes": 28964,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/C17kOpJoFjh.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C17kOpJoFjh.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C17kOpJoFjh.webp",
+      "contentType": "image/webp",
+      "bytes": 31736,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/C1IIm-Io8Ly.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C1IIm-Io8Ly.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C1IIm-Io8Ly.webp",
+      "contentType": "image/webp",
+      "bytes": 20598,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/C3dWuy-IwQN.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C3dWuy-IwQN.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/C3dWuy-IwQN.webp",
+      "contentType": "image/webp",
+      "bytes": 14052,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Ca2yxKOoGVv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ca2yxKOoGVv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ca2yxKOoGVv.webp",
+      "contentType": "image/webp",
+      "bytes": 36666,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CAI06IFBQ4P.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CAI06IFBQ4P.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CAI06IFBQ4P.webp",
+      "contentType": "image/webp",
+      "bytes": 7848,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CAVn0eHhz9J.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CAVn0eHhz9J.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CAVn0eHhz9J.webp",
+      "contentType": "image/webp",
+      "bytes": 17472,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CbA6ZVAo4QG.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CbA6ZVAo4QG.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CbA6ZVAo4QG.webp",
+      "contentType": "image/webp",
+      "bytes": 25240,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CBi_WZQhmRg.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CBi_WZQhmRg.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CBi_WZQhmRg.webp",
+      "contentType": "image/webp",
+      "bytes": 19164,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CbQcKjioFVh.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CbQcKjioFVh.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CbQcKjioFVh.webp",
+      "contentType": "image/webp",
+      "bytes": 28238,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CDZT6vfhCfz.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CDZT6vfhCfz.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CDZT6vfhCfz.webp",
+      "contentType": "image/webp",
+      "bytes": 14548,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CeBO7QmI2iQ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CeBO7QmI2iQ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CeBO7QmI2iQ.webp",
+      "contentType": "image/webp",
+      "bytes": 13858,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CEhPTwNhoBf.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CEhPTwNhoBf.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CEhPTwNhoBf.webp",
+      "contentType": "image/webp",
+      "bytes": 36422,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cey4T2zIqAQ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cey4T2zIqAQ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cey4T2zIqAQ.webp",
+      "contentType": "image/webp",
+      "bytes": 27010,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CFfPpWkBxA7.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFfPpWkBxA7.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFfPpWkBxA7.webp",
+      "contentType": "image/webp",
+      "bytes": 18264,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CFfV9egBvi_.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFfV9egBvi_.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFfV9egBvi_.webp",
+      "contentType": "image/webp",
+      "bytes": 37242,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CFm9eOBBQ0_.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFm9eOBBQ0_.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CFm9eOBBQ0_.webp",
+      "contentType": "image/webp",
+      "bytes": 12976,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CfMq_D_IJDl.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CfMq_D_IJDl.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CfMq_D_IJDl.webp",
+      "contentType": "image/webp",
+      "bytes": 12104,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/ChVOTFzIQl0.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/ChVOTFzIQl0.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/ChVOTFzIQl0.webp",
+      "contentType": "image/webp",
+      "bytes": 13472,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Ci5gdqxowMR.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ci5gdqxowMR.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ci5gdqxowMR.webp",
+      "contentType": "image/webp",
+      "bytes": 15370,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CILwNjJBAID.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CILwNjJBAID.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CILwNjJBAID.webp",
+      "contentType": "image/webp",
+      "bytes": 20718,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CiS4zGLozT5.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CiS4zGLozT5.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CiS4zGLozT5.webp",
+      "contentType": "image/webp",
+      "bytes": 26910,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CIsxFI1BUgF.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CIsxFI1BUgF.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CIsxFI1BUgF.webp",
+      "contentType": "image/webp",
+      "bytes": 21846,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cix4bLqs8ah.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cix4bLqs8ah.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cix4bLqs8ah.webp",
+      "contentType": "image/webp",
+      "bytes": 11932,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CJTZFQcBSXq.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CJTZFQcBSXq.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CJTZFQcBSXq.webp",
+      "contentType": "image/webp",
+      "bytes": 41054,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CMK4Ab0BBaz.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CMK4Ab0BBaz.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CMK4Ab0BBaz.webp",
+      "contentType": "image/webp",
+      "bytes": 15006,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cn2VNoXo8u3.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn2VNoXo8u3.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn2VNoXo8u3.webp",
+      "contentType": "image/webp",
+      "bytes": 26724,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cn49VcqItsq.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn49VcqItsq.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn49VcqItsq.webp",
+      "contentType": "image/webp",
+      "bytes": 26824,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cn94Pi8IWE1.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn94Pi8IWE1.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cn94Pi8IWE1.webp",
+      "contentType": "image/webp",
+      "bytes": 11040,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/COdcf1cMQ8H.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/COdcf1cMQ8H.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/COdcf1cMQ8H.webp",
+      "contentType": "image/webp",
+      "bytes": 23610,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/COixfJyBaWC.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/COixfJyBaWC.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/COixfJyBaWC.webp",
+      "contentType": "image/webp",
+      "bytes": 25160,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cp5uEngolsG.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cp5uEngolsG.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cp5uEngolsG.webp",
+      "contentType": "image/webp",
+      "bytes": 19626,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CpTHssJINIJ.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CpTHssJINIJ.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CpTHssJINIJ.webp",
+      "contentType": "image/webp",
+      "bytes": 17780,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CPWWLqBspXU.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CPWWLqBspXU.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CPWWLqBspXU.webp",
+      "contentType": "image/webp",
+      "bytes": 25186,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CQ1dRgOM2T7.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CQ1dRgOM2T7.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CQ1dRgOM2T7.webp",
+      "contentType": "image/webp",
+      "bytes": 21282,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CQTSFWjMU7l.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CQTSFWjMU7l.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CQTSFWjMU7l.webp",
+      "contentType": "image/webp",
+      "bytes": 21248,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CqV9djNou3Y.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CqV9djNou3Y.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CqV9djNou3Y.webp",
+      "contentType": "image/webp",
+      "bytes": 49258,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CRCQFYrMhPV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CRCQFYrMhPV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CRCQFYrMhPV.webp",
+      "contentType": "image/webp",
+      "bytes": 17634,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CRW_XYdsyYn.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CRW_XYdsyYn.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CRW_XYdsyYn.webp",
+      "contentType": "image/webp",
+      "bytes": 12264,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CsrWwQCIpXW.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CsrWwQCIpXW.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CsrWwQCIpXW.webp",
+      "contentType": "image/webp",
+      "bytes": 38778,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Ct4eStsojGv.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ct4eStsojGv.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Ct4eStsojGv.webp",
+      "contentType": "image/webp",
+      "bytes": 26218,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CtKLTpUoZgo.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CtKLTpUoZgo.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CtKLTpUoZgo.webp",
+      "contentType": "image/webp",
+      "bytes": 21440,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CvdDnPOIQK0.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CvdDnPOIQK0.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CvdDnPOIQK0.webp",
+      "contentType": "image/webp",
+      "bytes": 36192,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/Cw8OTFHIauV.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cw8OTFHIauV.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/Cw8OTFHIauV.webp",
+      "contentType": "image/webp",
+      "bytes": 13266,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CwikZBnoRZR.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CwikZBnoRZR.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CwikZBnoRZR.webp",
+      "contentType": "image/webp",
+      "bytes": 36380,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CWWRki1MbLx.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CWWRki1MbLx.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CWWRki1MbLx.webp",
+      "contentType": "image/webp",
+      "bytes": 36256,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/portfolio/thumb/CZhx3BdoldA.webp",
+      "key": "prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CZhx3BdoldA.webp",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets/img/portfolio/thumb/CZhx3BdoldA.webp",
+      "contentType": "image/webp",
+      "bytes": 14234,
       "archive": false
     },
     {

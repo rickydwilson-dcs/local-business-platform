@@ -3,7 +3,7 @@ home=open('index.html').read()
 head=home[:home.index('<main')]
 head=re.sub(r'<title>.*?</title>','<title>@@T@@ | The Graphic Kings</title>',head)
 head=re.sub(r'<meta name="description"[^>]*>','<meta name="description" content="@@D@@">',head)
-head=head.replace('<link rel="stylesheet" href="styles.css?v=20261123">','<link rel="stylesheet" href="styles.css?v=20261123"><link rel="stylesheet" href="inner.css?v=20261123">')
+head=head.replace('<link rel="stylesheet" href="styles.css?v=20261123">','<link rel="stylesheet" href="styles.css?v=20261123"><link rel="stylesheet" href="inner.css?v=20261124">')
 head=head.replace('href="#services"','href="services.html"').replace('href="#areas"','href="index.html#areas"').replace('href="#about"','href="index.html#about"').replace('href="#contact"','href="contact.html"').replace('href="#quote"','href="contact.html"').replace('class="brand" href="#"','class="brand" href="index.html"')
 foot=home[home.index('<footer'):]
 foot=foot.replace('Direction A: black and red.','Direction A: black and red. Inner pages.')
@@ -48,6 +48,7 @@ b+='''
 page('services.html','Services','Vehicle graphics, signs, banners, large format, stickers, print and design from The Graphic Kings in East Sussex.',crumbs('<a href="index.html">Home</a>','Services')+b)
 
 exec(open('build_content.py').read())
+exec(open('build_portfolio_page.py').read())
 
 # ---------- contact
 opts=''.join(f'<option>{c[0]}</option>' for c in cats)
