@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+// Prototype stylesheet port. Imported after globals.css so it cascades over Tailwind preflight.
+import './styles/tgk.css';
+import './styles/tgk-inner.css';
 import { siteConfig } from '@/site.config';
 import { archivo } from '@/lib/fonts/archivo';
-import { PHONE_DISPLAY, PHONE_TEL, BUSINESS_EMAIL, ADDRESS } from '@/lib/contact-info';
+import { PHONE_DISPLAY, PHONE_TEL, BUSINESS_EMAIL } from '@/lib/contact-info';
 import { getContentItems } from '@/lib/content';
-import { PageShell } from '@platform/core-components';
+import { orderTowns } from '@/lib/footer-towns';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { SiteMain } from '@/components/site-main';
 import { ConsentManager } from '@platform/core-components/components/analytics/ConsentManager';
 import { Analytics } from '@platform/core-components/components/analytics/Analytics';
 import { AnalyticsDebugPanel } from '@platform/core-components/components/analytics/AnalyticsDebugPanel';
@@ -16,25 +20,18 @@ export const metadata: Metadata = {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.tagline,
-  metadataBase: new URL(siteConfig.url),
+  // Prototype index.html <meta name="description">.
+  description:
+    'Vehicle graphics, signs, banners, stickers and print, designed in-house in Polegate, East Sussex. Free quotes: 01323 589 700.',
+  // Canonical host. NEXT_PUBLIC_SITE_URL is not used here so a preview or local build cannot
+  // emit localhost/preview URLs as canonical/OG bases.
+  metadataBase: new URL(`https://${siteConfig.domain}`),
   openGraph: {
     type: 'website',
     locale: 'en_GB',
     siteName: siteConfig.name,
-    url: siteConfig.url,
-    images: [
-      {
-        url: '/logo.svg',
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/logo.svg'],
+    url: `https://${siteConfig.domain}`,
+    // OG image: Phase 6 (the base-template /logo.svg reference pointed at a file that does not exist).
   },
 };
 
@@ -46,15 +43,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [allServices, allLocations] = await Promise.all([
-    getContentItems('services'),
-    getContentItems('locations'),
-  ]);
-
-  const locationItems = allLocations.map((loc) => ({
-    name: loc.title,
-    slug: loc.slug,
-  }));
+  const towns = orderTowns(siteConfig.serviceAreas, await getContentItems('locations'));
+  const footer = siteConfig.footer;
 
   return (
     <html lang="en-GB" className={archivo.variable}>
@@ -74,50 +64,32 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </>
         )}
       </head>
-      <body className="min-h-screen flex flex-col">
-        <PageShell
-          header={
-            <SiteHeader
-              siteName={siteConfig.business.name}
-              phoneDisplay={PHONE_DISPLAY}
-              phoneTel={PHONE_TEL}
-              showPhone={siteConfig.cta.phone.show}
-              primaryCta={siteConfig.cta.primary}
-              navigation={siteConfig.navigation.main}
-              locations={locationItems}
-            />
-          }
-          footer={
-            <SiteFooter
-              siteName={siteConfig.business.name}
-              tagline={siteConfig.tagline}
-              phoneDisplay={PHONE_DISPLAY}
-              phoneTel={PHONE_TEL}
-              email={BUSINESS_EMAIL}
-              address={ADDRESS}
-              certifications={siteConfig.credentials?.certifications ?? []}
-              services={allServices
-                .map((s) => ({ slug: s.slug, title: s.title }))
-                .slice(0, siteConfig.footer?.maxServices ?? 8)}
-              locations={allLocations
-                .map((l) => ({ slug: l.slug, title: l.title }))
-                .slice(0, siteConfig.footer?.maxLocations ?? 8)}
-              totalServices={allServices.length}
-              totalLocations={allLocations.length}
-              maxServices={siteConfig.footer?.maxServices ?? 8}
-              maxLocations={siteConfig.footer?.maxLocations ?? 8}
-              showServices={siteConfig.footer?.showServices ?? true}
-              showLocations={siteConfig.footer?.showLocations ?? true}
-              copyright={
-                siteConfig.footer?.copyright ??
-                `${new Date().getFullYear()} ${siteConfig.business.name}. All rights reserved.`
-              }
-              builtBy={siteConfig.footer?.builtBy}
-            />
-          }
-        >
-          {children}
-        </PageShell>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader
+          siteName={siteConfig.business.name}
+          navigation={siteConfig.navigation.main}
+          phoneDisplay={PHONE_DISPLAY}
+          phoneTel={PHONE_TEL}
+          cta={siteConfig.cta.primary}
+        />
+        <SiteMain>{children}</SiteMain>
+        <SiteFooter
+          phoneDisplay={PHONE_DISPLAY}
+          phoneTel={PHONE_TEL}
+          email={BUSINESS_EMAIL}
+          addressLines={footer.addressLines ?? []}
+          hours={footer.hours ?? []}
+          quoteHref={siteConfig.cta.primary.href}
+          towns={towns}
+          instagram={siteConfig.business.socialMedia.instagram}
+          kingsFamily={footer.kingsFamily ?? []}
+          copyright={footer.copyright}
+          disclaimer={footer.disclaimer ?? ''}
+          builtBy={footer.builtBy}
+        />
 
         <ConsentManager
           enabled={process.env.NEXT_PUBLIC_FEATURE_CONSENT_BANNER === 'true'}

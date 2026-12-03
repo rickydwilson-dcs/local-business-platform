@@ -39,11 +39,27 @@ export const tgkLayoutTokens = {
   'header-h': '4.75rem',
 } as const;
 
+/**
+ * Colours the prototype's `inner.css` writes as literals rather than `:root` variables (Phase 4
+ * stylesheet port). Emitted as `--color-tgk-<kebab>` and aliased `--tgk-<kebab>` in globals.css.
+ *  - tapeKings / clothingKings: sister-brand top borders on the About page cards (`.k--blue`,
+ *    `.k--yellow`, prototype `#1990da` / `#f2c200`).
+ *  - ink: the portfolio tile placeholder (`.pf-grid a`, `#000`) and base of its caption gradient
+ *    (`rgba(0,0,0,.85)`, now `color-mix(var(--tgk-ink) 85%)`).
+ *  - lightbox: the portfolio lightbox backdrop (`.pf-lb`, `rgba(10,6,4,.96)`).
+ */
+export const tgkExtraColorTokens = {
+  tapeKings: '#1990DA',
+  clothingKings: '#F2C200',
+  ink: '#000000',
+  lightbox: 'rgba(10, 6, 4, 0.96)',
+} as const;
+
 /** Prototype `--tgk-font` family list, minus the quoted web-font name (supplied by next/font). */
 export const tgkFontFallbacks = ['system-ui', 'sans-serif'] as const;
 
 const custom: Record<string, string> = Object.fromEntries(
-  Object.entries(tgkColorTokens).map(([name, value]) => [
+  Object.entries({ ...tgkColorTokens, ...tgkExtraColorTokens }).map(([name, value]) => [
     `tgk${name.charAt(0).toUpperCase()}${name.slice(1)}`,
     value,
   ])

@@ -32,6 +32,21 @@ export interface FooterConfig {
     name: string;
     url: string;
   };
+  /** Address as the footer prints it, one entry per line. */
+  addressLines?: string[];
+  /** Opening hours as the footer prints them. */
+  hours?: Array<{ days: string; time: string }>;
+  /** Sister companies shown in the footer logo row; `current` marks this site. */
+  kingsFamily?: Array<{
+    name: string;
+    label: string;
+    href: string;
+    logo: 'tgk' | 'ttk' | 'tck';
+    alt: string;
+    current?: boolean;
+  }>;
+  /** Fine-print disclaimer line in the footer legal row. */
+  disclaimer?: string;
 }
 
 export interface CredentialStat {
@@ -200,7 +215,10 @@ export const siteConfig: SiteConfig = {
 
   navigation: {
     main: [
+      // Prototype header order and labels (index.html). Routes per the build brief, Phase 5.
       { label: 'Services', href: '/services' },
+      { label: 'Our work', href: '/portfolio' },
+      { label: 'Areas', href: '/locations' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -208,7 +226,7 @@ export const siteConfig: SiteConfig = {
 
   cta: {
     primary: {
-      label: 'Get a Quote',
+      label: 'Free quote',
       href: '/contact',
     },
     phone: {
@@ -222,9 +240,46 @@ export const siteConfig: SiteConfig = {
     showLocations: false,
     maxServices: 10,
     maxLocations: 0,
-    copyright: 'The Graphic Kings. All rights reserved.',
+    copyright: 'The Graphic Kings. Formerly Mad Graphics.',
+    // Footer copy below is the prototype footer's (index.html), verbatim.
+    addressLines: [
+      'Unit H2, Chaucer Business Park,',
+      'Dittons Road, Polegate,',
+      'East Sussex BN26',
+    ],
+    hours: [
+      { days: 'Mon to Fri', time: '8am to 5pm' },
+      { days: 'Saturday', time: 'By appointment' },
+      { days: 'Sunday', time: 'Closed' },
+    ],
+    kingsFamily: [
+      {
+        name: 'The Graphic Kings',
+        label: 'Graphics & print',
+        href: '/',
+        logo: 'tgk',
+        alt: 'The Graphic Kings (this site)',
+        current: true,
+      },
+      {
+        name: 'The Tape Kings',
+        label: 'Tape shop',
+        href: 'https://www.thetapekings.co.uk/',
+        logo: 'ttk',
+        alt: 'The Tape Kings',
+      },
+      {
+        name: 'The Clothing Kings',
+        label: 'Clothing & workwear',
+        href: 'https://www.theclothingkings.co.uk/',
+        logo: 'tck',
+        alt: 'The Clothing Kings',
+      },
+    ],
+    // Replaces the prototype's per-image mock-up tags and hero/services-head lines (decision 2026-12-03).
+    disclaimer: 'This site uses AI-generated imagery.',
     builtBy: {
-      name: 'Digital Consulting Services',
+      name: 'Digital Consulting Services Limited',
       url: 'https://www.digitalconsultingservices.co.uk',
     },
   },
@@ -235,7 +290,29 @@ export const siteConfig: SiteConfig = {
     certifications: [],
   },
 
-  serviceAreas: [],
+  // The 19 towns, in the prototype's display order (index.html .towns / footer .f-towns,
+  // build_inner.py locations index). Names match content/locations/*.mdx `name`.
+  serviceAreas: [
+    'Eastbourne',
+    'Hastings',
+    'Lewes',
+    'Bexhill-on-Sea',
+    'Uckfield',
+    'Crowborough',
+    'Seaford',
+    'Hailsham',
+    'Newhaven',
+    'Polegate',
+    'Peacehaven',
+    'Battle',
+    'St Leonards-on-Sea',
+    'Heathfield',
+    'Pevensey',
+    'Ringmer',
+    'Herstmonceux',
+    'Wadhurst',
+    'Alfriston',
+  ],
 
   services: [],
 

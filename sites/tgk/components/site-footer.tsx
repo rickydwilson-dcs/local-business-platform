@@ -1,197 +1,162 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Shield, Award } from 'lucide-react';
+import { BRAND_LOGOS } from '@/lib/assets';
+
+export interface FooterTown {
+  name: string;
+  slug: string;
+}
+
+export interface KingsFamilyMember {
+  name: string;
+  label: string;
+  href: string;
+  logo: keyof typeof BRAND_LOGOS;
+  alt: string;
+  current?: boolean;
+}
 
 export interface SiteFooterProps {
-  siteName: string;
-  tagline: string;
   phoneDisplay: string;
   phoneTel: string;
   email: string;
-  address: { locality: string; region: string };
-  certifications: Array<{ name: string; description: string; icon?: string }>;
-  services: Array<{ slug: string; title: string }>;
-  locations: Array<{ slug: string; title: string }>;
-  totalServices: number;
-  totalLocations: number;
-  maxServices: number;
-  maxLocations: number;
-  showServices: boolean;
-  showLocations: boolean;
+  addressLines: string[];
+  hours: Array<{ days: string; time: string }>;
+  quoteHref: string;
+  towns: FooterTown[];
+  instagram?: string;
+  kingsFamily: KingsFamilyMember[];
   copyright: string;
+  disclaimer: string;
   builtBy?: { name: string; url: string };
 }
 
+function isExternal(href: string): boolean {
+  return /^https?:\/\//.test(href);
+}
+
+/**
+ * Prototype `<footer class="site-footer">` (index.html), styled by app/styles/tgk.css.
+ * Deviations: town links go to their /locations/<slug> pages (all 19 exist now; the prototype
+ * linked only Eastbourne), an Instagram link sits under the email, the legal row's right-hand
+ * "Prototype. Direction A" note is replaced by the AI-imagery disclaimer, and the Kings row's
+ * current-site tile drops `aria-current="page"` (it was set on every page, not just home).
+ */
 export function SiteFooter({
-  siteName,
-  tagline,
   phoneDisplay,
   phoneTel,
   email,
-  address,
-  certifications,
-  services,
-  locations,
-  totalServices,
-  totalLocations,
-  maxServices,
-  maxLocations,
-  showServices,
-  showLocations,
+  addressLines,
+  hours,
+  quoteHref,
+  towns,
+  instagram,
+  kingsFamily,
   copyright,
+  disclaimer,
   builtBy,
 }: SiteFooterProps) {
   return (
-    <footer className="bg-surface-inverse text-white py-12 sm:py-16">
-      <div className="mx-auto w-full lg:w-[90%] px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
-          {/* Column 1: About */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <h2 className="text-xl sm:text-2xl font-bold mb-4 text-white">{siteName}</h2>
-            <p className="text-surface-muted-foreground mb-4 text-sm sm:text-base">{tagline}</p>
-            {certifications.length > 0 && (
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                {certifications.slice(0, 3).map((cert, index) => (
-                  <div key={index} className="flex items-center gap-2 text-xs sm:text-sm">
-                    {index === 0 ? (
-                      <Award className="h-3 w-3 sm:h-4 sm:w-4 text-warning" aria-hidden="true" />
-                    ) : (
-                      <Shield className="h-3 w-3 sm:h-4 sm:w-4 text-success" aria-hidden="true" />
-                    )}
-                    <span>{cert.name}</span>
-                  </div>
-                ))}
-              </div>
+    <footer className="site-footer" id="contact">
+      <div className="wrap">
+        <div className="foot">
+          <div className="fcol">
+            <h2>Contact</h2>
+            <a className="f-phone" href={`tel:${phoneTel}`}>
+              {phoneDisplay}
+            </a>
+            <a className="f-mail" href={`mailto:${email}`}>
+              {email}
+            </a>
+            {instagram && (
+              <a className="f-mail" href={instagram} rel="noopener">
+                Instagram
+              </a>
             )}
+            <address>
+              {addressLines.map((line, i) => (
+                <span key={line}>
+                  {line}
+                  {i < addressLines.length - 1 && <br />}
+                </span>
+              ))}
+            </address>
           </div>
-
-          {/* Column 2: Services */}
-          {showServices && services.length > 0 && (
-            <div>
-              <h3 className="text-base sm:text-lg font-semibold mb-4 text-white">Our Services</h3>
-              <ul className="space-y-2 text-surface-muted-foreground text-sm sm:text-base">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="hover:text-brand-primary transition-colors"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-                {totalServices > maxServices && (
-                  <li>
-                    <Link
-                      href="/services"
-                      className="hover:text-brand-primary transition-colors font-semibold"
-                    >
-                      View All Services &rarr;
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </div>
-          )}
-
-          {/* Column 3: Locations */}
-          {showLocations && locations.length > 0 && (
-            <div>
-              <h3 className="text-base sm:text-lg font-semibold mb-4 text-white">Service Areas</h3>
-              <ul className="space-y-2 text-surface-muted-foreground text-sm sm:text-base">
-                {locations.map((location) => (
-                  <li key={location.slug}>
-                    <Link
-                      href={`/locations/${location.slug}`}
-                      className="hover:text-brand-primary transition-colors"
-                    >
-                      {location.title}
-                    </Link>
-                  </li>
-                ))}
-                {totalLocations > maxLocations && (
-                  <li>
-                    <Link
-                      href="/locations"
-                      className="hover:text-brand-primary transition-colors font-semibold"
-                    >
-                      View All Locations &rarr;
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </div>
-          )}
-
-          {/* Column 4: Contact */}
-          <div>
-            <h3 className="text-base sm:text-lg font-semibold mb-4 text-white">Contact Info</h3>
-            <div className="space-y-3 text-surface-muted-foreground text-sm sm:text-base">
-              <div className="flex items-center gap-2">
-                <Phone
-                  className="h-3 w-3 sm:h-4 sm:w-4 text-brand-primary flex-shrink-0"
-                  aria-hidden="true"
-                />
-                <Link
-                  href={`tel:${phoneTel}`}
-                  className="hover:text-brand-primary transition-colors"
-                >
-                  {phoneDisplay}
-                </Link>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail
-                  className="h-3 w-3 sm:h-4 sm:w-4 text-brand-primary flex-shrink-0"
-                  aria-hidden="true"
-                />
-                <Link
-                  href={`mailto:${email}`}
-                  className="hover:text-brand-primary transition-colors"
-                >
-                  {email}
-                </Link>
-              </div>
-              <div className="flex items-start gap-2">
-                <MapPin
-                  className="h-3 w-3 sm:h-4 sm:w-4 text-brand-primary flex-shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-                <div className="leading-relaxed">
-                  <div>{address.locality}</div>
-                  <div>{address.region}</div>
+          <div className="fcol">
+            <h2>Opening hours</h2>
+            <dl className="hours">
+              {hours.map((row) => (
+                <div key={row.days}>
+                  <dt>{row.days}</dt>
+                  <dd>{row.time}</dd>
                 </div>
-              </div>
-              <div className="mt-4 pt-4 border-t border-surface-subtle text-xs sm:text-sm">
-                <Link href="/privacy-policy" className="hover:text-brand-primary transition-colors">
-                  Privacy Policy
-                </Link>
-                <span className="mx-2 text-surface-muted-foreground">|</span>
-                <Link href="/cookie-policy" className="hover:text-brand-primary transition-colors">
-                  Cookie Policy
-                </Link>
-              </div>
-            </div>
+              ))}
+            </dl>
+            <Link className="f-quote" href={quoteHref}>
+              Get a free quote &rarr;
+            </Link>
+          </div>
+          <div className="fcol fcol--areas">
+            <h2>Areas we cover</h2>
+            <ul className="f-towns">
+              {towns.map((town) => (
+                <li key={town.slug}>
+                  <Link href={`/locations/${town.slug}`}>{town.name}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-
-        <div className="border-t border-surface-subtle pt-6 sm:pt-8 text-center text-surface-muted-foreground text-xs sm:text-sm">
-          <p>
-            &copy; {copyright}
-            {builtBy && (
-              <>
-                {' '}
-                | Built by{' '}
-                <a
-                  href={builtBy.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-brand-primary transition-colors underline"
-                >
-                  {builtBy.name}
-                </a>
-              </>
-            )}
-          </p>
+        <div className="kings">
+          <p className="kings-h">The Kings family</p>
+          <ul>
+            {kingsFamily.map((k) => {
+              const logo = BRAND_LOGOS[k.logo];
+              const content = (
+                <>
+                  <Image
+                    src={logo.src}
+                    alt={k.alt}
+                    width={logo.width}
+                    height={logo.height}
+                    unoptimized={logo.src.endsWith('.svg')}
+                    sizes="80px"
+                  />
+                  <span>{k.label}</span>
+                </>
+              );
+              return (
+                <li key={k.name}>
+                  {isExternal(k.href) ? (
+                    <a
+                      className={k.current ? 'is-current' : undefined}
+                      href={k.href}
+                      rel="noopener"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <Link className={k.current ? 'is-current' : undefined} href={k.href}>
+                      {content}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
+        <div className="legal">
+          <span>&copy; {copyright}</span>
+          <span>{disclaimer}</span>
+        </div>
+        {builtBy && (
+          <p className="credit">
+            Website by{' '}
+            <a href={builtBy.url} rel="noopener">
+              {builtBy.name}
+            </a>
+          </p>
+        )}
       </div>
     </footer>
   );

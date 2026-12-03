@@ -73,10 +73,8 @@
      CARDS
      ========================================== */
 
-  .card {
-    @apply bg-surface-card border border-surface-subtle rounded-xl p-6;
-    @apply shadow-sm hover:shadow-md transition-shadow;
-  }
+  /* `.card` removed (Phase 4): the prototype stylesheet (app/styles/tgk.css) owns that class name
+     for the homepage service cards, and a second hand-authored `.card` would merge into it. */
 
   /* Interactive card with gentle lift — Vega variant */
   .card-interactive {
@@ -456,6 +454,10 @@ section h1 {
   --tgk-paper: var(--color-tgk-paper);
   --tgk-white: var(--color-tgk-white);
   --tgk-muted: var(--color-tgk-muted);
+  --tgk-tape-kings: var(--color-tgk-tape-kings);
+  --tgk-clothing-kings: var(--color-tgk-clothing-kings);
+  --tgk-ink: var(--color-tgk-ink);
+  --tgk-lightbox: var(--color-tgk-lightbox);
 
   --tgk-font: var(--font-archivo), system-ui, sans-serif;
   --tgk-gutter: clamp(1.25rem, 4vw, 3rem);
