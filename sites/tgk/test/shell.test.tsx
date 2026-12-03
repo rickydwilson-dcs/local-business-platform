@@ -35,7 +35,7 @@ import { siteConfig } from '@/site.config';
 import { PHONE_DISPLAY, PHONE_TEL, BUSINESS_EMAIL } from '@/lib/contact-info';
 import { getContentItems } from '@/lib/content';
 import { orderTowns } from '@/lib/footer-towns';
-import { BRAND_LOGOS } from '@/lib/assets';
+import { BRAND_LOGOS, R2_ASSET_BASE } from '@/lib/assets';
 
 // Golden reference: the approved prototype's homepage, parsed offline.
 const PROTO_INDEX = path.resolve(
@@ -50,6 +50,13 @@ const norm = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').tr
 const texts = (root: ParentNode, sel: string) =>
   [...root.querySelectorAll(sel)].map((el) => norm(el.textContent));
 /** Prototype page file -> site route. */
+// The prototype HTML points at the prototype's R2 prefix; the site serves the same relative
+// paths from the production prefix (R2_ASSET_BASE), so compare everything after the base.
+const PROTO_ASSET_BASE =
+  'https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-08_tgk-prototype/assets';
+const rehome = (src: string | null | undefined) =>
+  (src ?? '').replace(PROTO_ASSET_BASE, R2_ASSET_BASE);
+
 const route = (href: string) =>
   href === 'index.html'
     ? '/'
@@ -130,7 +137,7 @@ describe('SiteHeader matches the prototype header', () => {
     expect(hBrand.getAttribute('href')).toBe('/');
     const pImg = pBrand.querySelector('img') as HTMLImageElement;
     const hImg = hBrand.querySelector('img') as HTMLImageElement;
-    expect(hImg.getAttribute('src')).toBe(pImg.getAttribute('src'));
+    expect(hImg.getAttribute('src')).toBe(rehome(pImg.getAttribute('src')));
     expect(hImg.getAttribute('alt')).toBe(pImg.getAttribute('alt'));
     const toggle = container.querySelector('button.nav-toggle') as HTMLButtonElement;
     expect(norm(toggle.textContent)).toBe(norm(pHeader.querySelector('.nav-toggle')?.textContent));
@@ -239,7 +246,7 @@ describe('SiteFooter matches the prototype footer', () => {
       );
       expect(h.getAttribute('href')).toBe(route(p.getAttribute('href') ?? ''));
       expect(h.querySelector('img')?.getAttribute('src')).toBe(
-        p.querySelector('img')?.getAttribute('src')
+        rehome(p.querySelector('img')?.getAttribute('src'))
       );
       expect(h.querySelector('img')?.getAttribute('alt')).toBe(
         p.querySelector('img')?.getAttribute('alt')
@@ -255,7 +262,7 @@ describe('SiteFooter matches the prototype footer', () => {
   it('logos come from the one R2 constant', () => {
     for (const logo of Object.values(BRAND_LOGOS)) {
       expect(logo.src).toMatch(
-        /^https:\/\/pub-a159d5c51e44442897e06986a53dda1d\.r2\.dev\/prototypes\/2026-11-08_tgk-prototype\/assets\/img\/brand\//
+        /^https:\/\/pub-a159d5c51e44442897e06986a53dda1d\.r2\.dev\/tgk\/img\/brand\//
       );
     }
   });

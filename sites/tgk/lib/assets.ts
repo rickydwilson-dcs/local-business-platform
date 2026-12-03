@@ -1,13 +1,13 @@
 /**
  * The one place the site's image host and key prefix live.
  *
- * Images are still served from the approved prototype's R2 prefix. Re-homing them to a
- * production prefix (build brief, "Out of scope" step 1) is a change to R2_ASSET_BASE only.
+ * Images are served from the production `tgk/` prefix, copied from the approved prototype's
+ * prefix by tools/copy-tgk-assets-to-r2.ts (177 objects, relative paths preserved).
  * The host must stay allow-listed in next.config.ts (CSP img-src and images.remotePatterns).
  */
 export const R2_HOST = 'pub-a159d5c51e44442897e06986a53dda1d.r2.dev';
 
-export const R2_ASSET_BASE = `https://${R2_HOST}/prototypes/2026-11-08_tgk-prototype/assets`;
+export const R2_ASSET_BASE = `https://${R2_HOST}/tgk`;
 
 /** Brand artwork: logos for TGK and the sister Kings companies. */
 export function brandImage(file: string): string {
