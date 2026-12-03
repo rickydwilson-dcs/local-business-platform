@@ -1,75 +1,37 @@
 /**
- * Services Listing Page
- * =====================
- *
- * Displays all available services.
+ * Services hub: seven category bands over the 40 service pages.
+ * Categories come from content/categories.json, titles from service frontmatter.
  */
 
 import type { Metadata } from 'next';
-import type { SiteConfigSummary } from '@platform/core-components';
-import { Schema } from '@platform/core-components';
-import { ServicesPage } from '@/components/pages/services-page';
+import { ServicesHub, type HubCategory } from '@/components/services/services-hub';
+import { getCategories } from '@/components/shared';
 import { getServices } from '@/lib/content';
 import { absUrl } from '@/lib/site';
-import { siteConfig } from '@/site.config';
-import { PHONE_DISPLAY } from '@/lib/contact-info';
 
 export const dynamic = 'force-static';
 
+const DESCRIPTION =
+  'Vehicle graphics, signs, banners, large format, stickers, print and design from The Graphic Kings in East Sussex.';
+
 export const metadata: Metadata = {
-  title: `Our Services | ${siteConfig.business.name}`,
-  description: `Professional services offered by ${siteConfig.business.name}. Quality work, competitive prices, and excellent customer service.`,
-  keywords: ['services', 'professional services', 'local business'],
-  openGraph: {
-    title: `Our Services | ${siteConfig.business.name}`,
-    description: `Professional services offered by ${siteConfig.business.name}.`,
-    url: '/services',
-    type: 'website',
-  },
+  title: 'Services',
+  description: DESCRIPTION,
+  alternates: { canonical: absUrl('/services') },
+  openGraph: { title: 'Services', description: DESCRIPTION, url: absUrl('/services') },
 };
 
 export default async function ServicesPageRoute() {
   const services = await getServices();
+  const titles = new Map(services.map((s) => [s.slug, s.title]));
 
-  const siteSummary: SiteConfigSummary = {
-    name: siteConfig.business.name,
-    tagline: siteConfig.tagline,
-    phone: siteConfig.business.phone,
-    phoneDisplay: PHONE_DISPLAY,
-    address: { city: siteConfig.business.address.city },
-    cta: siteConfig.cta,
-    stats: siteConfig.credentials?.stats,
-  };
+  const categories: HubCategory[] = getCategories().map((category) => ({
+    category,
+    links: [category.slug, ...category.children].map((slug) => ({
+      slug,
+      title: titles.get(slug) ?? slug,
+    })),
+  }));
 
-  return (
-    <>
-      <ServicesPage
-        siteConfig={siteSummary}
-        services={services.map((s) => ({
-          slug: s.slug,
-          title: s.title,
-          description: s.description,
-        }))}
-      />
-
-      <Schema
-        org={{
-          name: siteConfig.business.name,
-          url: '/',
-          logo: '/logo.svg',
-        }}
-        breadcrumbs={[
-          { name: 'Home', url: '/' },
-          { name: 'Services', url: '/services' },
-        ]}
-        webpage={{
-          '@type': 'CollectionPage',
-          '@id': absUrl('/services#collection'),
-          url: absUrl('/services'),
-          name: `${siteConfig.business.name} Services`,
-          description: `Professional services offered by ${siteConfig.business.name}.`,
-        }}
-      />
-    </>
-  );
+  return <ServicesHub categories={categories} />;
 }
