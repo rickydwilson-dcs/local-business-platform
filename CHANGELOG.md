@@ -6,6 +6,22 @@ Notable platform-level changes to the Local Business Platform. Site-specific cha
 
 ---
 
+## 2026-12-03
+
+### Sites
+
+- **`sites/tgk` (The Graphic Kings) added.** A self-contained site ported from a client-approved
+  static prototype rather than built from the template's stock pages: the prototype's stylesheets
+  are carried over verbatim onto theme tokens, and the unit tests and a Playwright fidelity spec
+  compare the built site against the real prototype HTML (65 pages, three desktop viewports).
+  Services and locations are MDX with Zod-validated frontmatter generated from the prototype's
+  data. The base-template blog, projects and reviews routes were removed for this site. Images
+  live under the `tgk/` R2 prefix, copied from the prototype's prefix by
+  `tools/copy-tgk-assets-to-r2.ts`. Vercel project `tgk`, root directory `sites/tgk`. See
+  `sites/tgk/CLAUDE.md`.
+
+---
+
 ## 2026-10-08
 
 ### Packages
