@@ -19,6 +19,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Prototype palette (theme.config.ts colors.custom -> --color-tgk-*): bg-tgk-red etc.
+        tgk: {
+          black: 'var(--color-tgk-black)',
+          surface: 'var(--color-tgk-surface)',
+          line: 'var(--color-tgk-line)',
+          red: 'var(--color-tgk-red)',
+          paper: 'var(--color-tgk-paper)',
+          white: 'var(--color-tgk-white)',
+          muted: 'var(--color-tgk-muted)',
+        },
         // Brand colors mapped to theme system CSS variables
         brand: {
           primary: 'var(--color-brand-primary)',

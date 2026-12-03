@@ -444,6 +444,25 @@ section h1 {
   line-height: 1.2;
 }
 
+/*
+ * Prototype `--tgk-*` aliases. Colour values come from theme.config.ts (emitted as
+ * --color-tgk-*); layout values mirror `tgkLayoutTokens` there. test/tokens.test.ts guards both.
+ */
+:root {
+  --tgk-black: var(--color-tgk-black);
+  --tgk-surface: var(--color-tgk-surface);
+  --tgk-line: var(--color-tgk-line);
+  --tgk-red: var(--color-tgk-red);
+  --tgk-paper: var(--color-tgk-paper);
+  --tgk-white: var(--color-tgk-white);
+  --tgk-muted: var(--color-tgk-muted);
+
+  --tgk-font: var(--font-archivo), system-ui, sans-serif;
+  --tgk-gutter: clamp(1.25rem, 4vw, 3rem);
+  --tgk-max: 82rem;
+  --tgk-header-h: 4.75rem;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

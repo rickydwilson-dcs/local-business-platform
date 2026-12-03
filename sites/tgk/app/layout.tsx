@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { siteConfig } from '@/site.config';
+import { archivo } from '@/lib/fonts/archivo';
 import { PHONE_DISPLAY, PHONE_TEL, BUSINESS_EMAIL, ADDRESS } from '@/lib/contact-info';
 import { getContentItems } from '@/lib/content';
 import { PageShell } from '@platform/core-components';
@@ -56,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }));
 
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={archivo.variable}>
       <head>
         {/* Geo meta tags for local SEO */}
         {siteConfig.business.geo && (
