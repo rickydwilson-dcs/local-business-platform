@@ -546,3 +546,21 @@ This writes a wrap-up summary to the session folder. **Do not skip it.**
 - The Co-Authored-By line in commits reflects the **orchestrator** model (`Claude Sonnet 5.5`), not the sub-agent tier. If the running orchestrator differs, use the actual running model.
 - Never set `TURNSTILE_SECRET_KEY` in any env file; never enable `spamTagging`.
 - Never invent a fixture for an external system. Where no real recording exists (the Resend payload), say so in the report.
+
+## Completed
+
+**Date:** 2026-12-03
+**Status:** All phases executed successfully
+
+`sites/tgk` (package `tgk`) was scaffolded from base-template, themed with the prototype tokens, loaded with 40 services and 19 locations as validated MDX, and given the ported stylesheet, shell, all page types, contact handler, SEO, JSON-LD, sitemap/robots and a Playwright fidelity harness. Surprises: inner.css restyled the homepage (fixed by scoping inner rules off a `tgk-home` class); the Archivo latin subset lacked the arrow glyph (fixed with `adjustFontFallback: false`); base-template blog/projects/reviews routes were removed; the contact form dropped the prototype's photo upload (handler is JSON-only) and the message field is now required. Final gates: type-check, build, lint, test (259 passed, 2 skipped), validate:content (68/68), smoke e2e (7/7), fidelity spec (12/12; 65 pages x 3 viewports, 0 over-viewport, no mobile overflow, all internal links 200).
+
+### Commits
+
+- 6a878cbd docs(tgk): build session spec and YOLO brief
+- 555a84eb feat(tgk): scaffold sites/tgk from base-template
+- 7d9e8c3e feat(tgk): theme tokens and Archivo font loading
+- 4cd65b9a feat(tgk): convert prototype content to validated MDX
+- f2666fd3 feat(tgk): design shell, stylesheet port, header and footer
+- 64a44c50 feat(tgk): home, services, locations, about and portfolio pages
+- 2bb267e4 feat(tgk): contact handler, SEO, structured data and consent-gated analytics
+- 8f88cdde test(tgk): fidelity harness against prototype and final fixes
