@@ -97,11 +97,16 @@ describe('TGK content round-trip against prototype', () => {
   });
 
   it('resolves every image key against the prototype image map (assets/img/web/<key>.jpg)', () => {
-    const files = fs
-      .readdirSync(path.join(PROTO, '../assets/img/web'))
-      .filter((f) => f.endsWith('.jpg'))
-      .map((f) => f.replace(/\.jpg$/, ''))
+    // The prototype's image files are gitignored (they live in R2), so read the tracked
+    // manifest of what was uploaded rather than the local folder, which CI does not have.
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(PROTO, '../assets-manifest.json'), 'utf8')
+    ) as { assets: { relativePath: string }[] };
+    const files = manifest.assets
+      .map((a) => /^assets\/img\/web\/([^/]+)\.jpg$/.exec(a.relativePath)?.[1])
+      .filter((k): k is string => Boolean(k))
       .sort();
+    expect(files.length).toBeGreaterThan(0);
     expect([...IMAGE_KEYS].sort()).toEqual(files);
     const used = new Set<string>();
     for (const s of serviceSlugs) used.add(converted('services', s).data.image);
