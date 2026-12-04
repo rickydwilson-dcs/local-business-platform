@@ -129,7 +129,7 @@ describe('/api/contact: outbound Resend payload', () => {
     expect(confirmation.html).toContain(tgkColorTokens.line);
   });
 
-  it('does not tag the subject as spam (spamTagging is not enabled on this site)', () => {
+  it('leaves a genuine enquiry untagged (tagging is on, see contact-spam-tagging.test.ts)', () => {
     expect(sent[0].subject).not.toMatch(/\[SPAM\?\]/);
   });
 });

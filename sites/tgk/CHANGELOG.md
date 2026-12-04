@@ -6,6 +6,19 @@ Site-level history for `sites/tgk`. Platform-level changes are in the root `CHAN
 
 ## 2026-12-04
 
+### Features
+
+- **Contact-form spam tagging enabled** (baseline rules, no preset). A submission that reads as a
+  sales pitch gets a `[SPAM?]` prefix on the notification subject; it is still delivered in full.
+  Calibrated on DCS and Colossus mail, not TGK's, so tune from real submissions.
+
+### Fixes
+
+- **`CSRF_SECRET` was missing on the Vercel project**, so each serverless instance signed CSRF
+  tokens with its own random secret and a token fetched on page load could be rejected by another
+  instance ("Invalid CSRF token" on submit). Now set (sensitive, Production and Preview) and
+  redeployed.
+
 ### Infrastructure
 
 - **www is the canonical host.** The apex `thegraphickings.co.uk` now 308-redirects to
