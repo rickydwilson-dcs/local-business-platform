@@ -47,7 +47,7 @@ import { absUrl } from '../lib/site';
 import { siteConfig } from '../site.config';
 
 const SITE = path.resolve(__dirname, '..');
-const ORIGIN = 'https://thegraphickings.co.uk';
+const ORIGIN = 'https://www.thegraphickings.co.uk';
 
 const mdxSlugs = (dir: string) =>
   readdirSync(path.join(SITE, 'content', dir))

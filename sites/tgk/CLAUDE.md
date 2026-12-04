@@ -52,6 +52,14 @@ Vercel project is `tgk`, with root directory `sites/tgk`.
 - **No blog, projects or reviews.** Those base-template routes were removed; some shared shims
   (`lib/content.ts` blog/project loaders, `features.blog` in `site.config.ts`) still mention them.
 
+## Canonical host
+
+The canonical host is `www.thegraphickings.co.uk`. The apex `thegraphickings.co.uk` is a 308
+redirect to it, set in the Vercel project's domain settings (not in code), so
+`siteConfig.domain` is the www host and every canonical, sitemap entry, JSON-LD id and Open Graph
+URL derives from it. Email addresses stay on the apex domain. Keep `NEXT_PUBLIC_SITE_URL` in
+Production on the www origin as well; it feeds the API CORS header.
+
 ## Contact form, email and bot defence
 
 `app/api/contact/route.ts` uses the shared `createContactHandler`, with `themeColors` read from the
