@@ -16,6 +16,17 @@ export interface KingsFamilyMember {
   current?: boolean;
 }
 
+export interface LegalLink {
+  label: string;
+  href: string;
+}
+
+/** Routes live in app/privacy-policy and app/cookie-policy. */
+export const LEGAL_LINKS: LegalLink[] = [
+  { label: 'Privacy policy', href: '/privacy-policy' },
+  { label: 'Cookie policy', href: '/cookie-policy' },
+];
+
 export interface SiteFooterProps {
   phoneDisplay: string;
   phoneTel: string;
@@ -29,6 +40,8 @@ export interface SiteFooterProps {
   copyright: string;
   disclaimer: string;
   builtBy?: { name: string; url: string };
+  /** Defaults to the privacy and cookie policy pages. */
+  legalLinks?: LegalLink[];
 }
 
 function isExternal(href: string): boolean {
@@ -40,7 +53,9 @@ function isExternal(href: string): boolean {
  * Deviations: town links go to their /locations/<slug> pages (all 19 exist now; the prototype
  * linked only Eastbourne), an Instagram link sits under the email, the legal row's right-hand
  * "Prototype. Direction A" note is replaced by the AI-imagery disclaimer, and the Kings row's
- * current-site tile drops `aria-current="page"` (it was set on every page, not just home).
+ * current-site tile drops `aria-current="page"` (it was set on every page, not just home), and
+ * a privacy/cookie policy link row sits between the copyright and the disclaimer. It is a <nav>,
+ * not a <span>, so the legal row's two spans keep their positions.
  */
 export function SiteFooter({
   phoneDisplay,
@@ -55,6 +70,7 @@ export function SiteFooter({
   copyright,
   disclaimer,
   builtBy,
+  legalLinks = LEGAL_LINKS,
 }: SiteFooterProps) {
   return (
     <footer className="site-footer" id="contact">
@@ -147,6 +163,15 @@ export function SiteFooter({
         </div>
         <div className="legal">
           <span>&copy; {copyright}</span>
+          {legalLinks.length > 0 && (
+            <nav className="legal-links" aria-label="Legal">
+              {legalLinks.map((l) => (
+                <Link key={l.href} href={l.href}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          )}
           <span>{disclaimer}</span>
         </div>
         {builtBy && (
