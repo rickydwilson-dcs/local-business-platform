@@ -9,10 +9,16 @@
  * Resend's snake_case `reply_to` inside the factory (notification -> enquirer, confirmation ->
  * business); `test/contact-email.test.ts` asserts the outbound payload.
  *
- * Deliberately NOT enabled here: `spamTagging` (an opt-in that only DCS has taken). Turnstile is
- * enforced by the factory only where `TURNSTILE_SECRET_KEY` is set, and the form renders the
- * widget only where `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set; the two are set together, in
- * Production only, as a live deploy step.
+ * Spam tagging is ON (opted in 2026-12-04 at the owner's request): a submission that scores as
+ * a sales pitch gets a `[SPAM?]` prefix on the notification subject so one mail rule can file
+ * it. It never blocks: a flagged message is still delivered in full, keeps its `reply_to`, and
+ * still gets a confirmation. No preset is passed on purpose: the only one, `ProfessionalService`,
+ * exempts SEO vocabulary ("organic traffic", "SERP") because DCS sells SEO, and for a sign and
+ * print shop that would hide exactly the pitches worth tagging. The baseline was calibrated on
+ * DCS and Colossus samples, not TGK mail, so tune from real submissions, never by lowering the
+ * threshold (see `spam-score.ts`). Turnstile is enforced by the factory only where
+ * `TURNSTILE_SECRET_KEY` is set, and the form renders the widget only where
+ * `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set; both are set together, in Production only.
  */
 
 import { createContactHandler } from '@platform/core-components/lib/api/contact-route';
@@ -38,4 +44,5 @@ export const POST = createContactHandler({
     textMuted: tgkColorTokens.line,
   },
   rateLimit: siteConfig.features.rateLimit,
+  spamTagging: { rules: {} },
 });

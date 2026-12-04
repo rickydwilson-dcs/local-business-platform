@@ -64,7 +64,7 @@ Production on the www origin as well; it feeds the API CORS header.
 
 `app/api/contact/route.ts` uses the shared `createContactHandler`, with `themeColors` read from the
 tokens (email clients cannot read CSS variables). Both emails set snake_case `reply_to`.
-`spamTagging` is intentionally off (DCS-only opt-in). The recipient is `siteConfig.business.email`
+`spamTagging` is on with the baseline rules and no preset (see the comment in the route for why): a likely sales pitch gets a `[SPAM?]` subject prefix and is still delivered in full. The recipient is `siteConfig.business.email`
 (`office@thegraphickings.co.uk`), not an env var. Production env on the Vercel project:
 `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (`noreply@thegraphickings.co.uk`, on the verified Resend
 domain), `NEXT_PUBLIC_SITE_URL`, and the Turnstile pair `NEXT_PUBLIC_TURNSTILE_SITE_KEY` +
