@@ -4,6 +4,17 @@ Site-level history for `sites/tgk`. Platform-level changes are in the root `CHAN
 
 ---
 
+## 2026-12-04
+
+### Infrastructure
+
+- **www is the canonical host.** The apex `thegraphickings.co.uk` now 308-redirects to
+  `www.thegraphickings.co.uk` (Vercel project domain setting), and `siteConfig.domain` plus the
+  Production `NEXT_PUBLIC_SITE_URL` were moved to www so canonicals, the sitemap and JSON-LD no
+  longer point at a URL that redirects.
+
+---
+
 ## 2026-12-03
 
 ### Features

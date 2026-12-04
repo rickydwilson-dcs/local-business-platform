@@ -179,7 +179,9 @@ export interface SiteConfig extends BaseSiteConfig {
 
 export const siteConfig: SiteConfig = {
   slug: 'tgk',
-  domain: 'thegraphickings.co.uk',
+  // Canonical host is www: the apex is a 308 redirect to it (Vercel project domain setting), so
+  // every canonical, sitemap entry and JSON-LD id must use www. Email addresses stay on the apex.
+  domain: 'www.thegraphickings.co.uk',
   name: 'The Graphic Kings',
   tagline: 'Signs, graphics and print',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
