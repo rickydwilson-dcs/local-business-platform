@@ -272,6 +272,15 @@ describe('SiteFooter matches the prototype footer', () => {
     const legal = texts(container, '.legal span');
     expect(legal[0]).toBe(norm(pFooter.querySelector('.legal span')?.textContent));
     expect(legal[1]).toBe('This site uses AI-generated imagery.');
+    // Privacy and cookie policy links sit in their own <nav> so the two spans keep their places.
+    const legalLinks = [...container.querySelectorAll('.legal nav.legal-links a')].map((a) => [
+      norm(a.textContent),
+      a.getAttribute('href'),
+    ]);
+    expect(legalLinks).toEqual([
+      ['Privacy policy', '/privacy-policy'],
+      ['Cookie policy', '/cookie-policy'],
+    ]);
     expect(norm(container.querySelector('.credit')?.textContent)).toBe(
       norm(pFooter.querySelector('.credit')?.textContent)
     );

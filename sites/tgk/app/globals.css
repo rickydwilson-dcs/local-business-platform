@@ -517,3 +517,8 @@ section h1 {
   color: var(--tgk-red);
   margin-bottom: 0.25rem;
 }
+
+/* Footer privacy/cookie policy links (components/site-footer.tsx). A new class on purpose: the
+   ported `.legal` rules are frozen to the prototype, and globals.css must not redefine them. */
+.legal-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.legal-links a { color: var(--tgk-paper); text-decoration: underline; text-decoration-color: var(--tgk-red); text-underline-offset: 3px; }
