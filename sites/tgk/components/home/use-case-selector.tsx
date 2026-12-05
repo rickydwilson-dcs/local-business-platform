@@ -1,9 +1,10 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { webImage } from '@/lib/assets';
+import { PHOTO_QUALITY, SIZES_SELECTOR } from '@/lib/image-sizes';
 import { USE_CASES } from './home-data';
 
 /**
@@ -12,14 +13,28 @@ import { USE_CASES } from './home-data';
  * are warmed with `new Image()` once the window has loaded, as the prototype did. Not
  * `<link rel="preload">`: Chrome warns about every preloaded image that is not used within a few
  * seconds of load, and three of the four are only shown after a click.
+ *
+ * The warm-up must request the same optimised variant the visible <Image> will ask for, so it
+ * borrows `srcSet`/`sizes` from `getImageProps`; warming `webImage(...)` directly would download
+ * the full 450 KB JPEG original for every tab and undo the optimisation.
  */
+const IMAGE_PROPS = { width: 1800, height: 1195, sizes: SIZES_SELECTOR, quality: PHOTO_QUALITY };
+
+function warmImage(key: string, alt: string): void {
+  const { props } = getImageProps({ src: webImage(key), alt, ...IMAGE_PROPS });
+  const img = new window.Image();
+  img.sizes = props.sizes ?? '';
+  img.srcset = props.srcSet ?? '';
+  img.src = props.src;
+}
+
 export function UseCaseSelector() {
   const [active, setActive] = useState(0);
   const current = USE_CASES[active];
 
   useEffect(() => {
     const warm = () => {
-      for (const u of USE_CASES) new window.Image().src = webImage(u.img);
+      for (const u of USE_CASES) warmImage(u.img, u.alt);
     };
     if (document.readyState === 'complete') {
       warm();
@@ -41,9 +56,7 @@ export function UseCaseSelector() {
             data-i={i}
             data-src={webImage(u.img)}
             onClick={() => setActive(i)}
-            onMouseEnter={() => {
-              new window.Image().src = webImage(u.img);
-            }}
+            onMouseEnter={() => warmImage(u.img, u.alt)}
           >
             <span>{String(i + 1).padStart(2, '0')}</span>
             {u.tab}
@@ -52,13 +65,7 @@ export function UseCaseSelector() {
       </div>
       <div className="uc-view" role="tabpanel">
         <div className="uc-pic stripe">
-          <Image
-            src={webImage(current.img)}
-            alt={current.alt}
-            width={1800}
-            height={1195}
-            unoptimized
-          />
+          <Image src={webImage(current.img)} alt={current.alt} {...IMAGE_PROPS} />
         </div>
         <div className="uc-kit">
           <p className="uc-h">{current.heading}</p>

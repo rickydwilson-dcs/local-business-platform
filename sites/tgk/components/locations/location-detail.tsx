@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment } from 'react';
 import { webImage } from '@/lib/assets';
+import { HERO_QUALITY, PHOTO_QUALITY, SIZES_HERO } from '@/lib/image-sizes';
 import type { LocationFrontmatter } from '@/lib/content-schemas';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact-info';
 import { Crumbs } from './crumbs';
@@ -52,9 +53,9 @@ export function LocationDetail({ location, popular, nearby }: LocationDetailProp
             alt={location.imageAlt}
             width={1800}
             height={1195}
-            sizes="(min-width: 900px) 50vw, 100vw"
+            sizes={SIZES_HERO}
+            quality={HERO_QUALITY}
             priority
-            unoptimized
           />
         </div>
       </section>
@@ -73,7 +74,7 @@ export function LocationDetail({ location, popular, nearby }: LocationDetailProp
                   width={1800}
                   height={1195}
                   sizes="(min-width: 900px) 20vw, 50vw"
-                  unoptimized
+                  quality={PHOTO_QUALITY}
                 />
                 <span>{s.title}</span>
               </Link>

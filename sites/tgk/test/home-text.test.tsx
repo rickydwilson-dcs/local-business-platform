@@ -24,6 +24,10 @@ vi.mock('next/image', () => ({
     // eslint-disable-next-line @next/next/no-img-element
     <img {...props} />
   ),
+  // Only the selector's warm-up uses this. The real one returns the optimiser's srcSet.
+  getImageProps: (props: { src: string; sizes?: string }) => ({
+    props: { src: props.src, sizes: props.sizes, srcSet: `${props.src} 1800w` },
+  }),
 }));
 
 import HomePageRoute, { metadata } from '@/app/page';
@@ -100,6 +104,18 @@ describe('home page text matches the prototype index.html', () => {
       expect(h).toMatch(/^\/(services|locations|contact|about|portfolio)?(\/[a-z0-9-]+)?(#c\d)?$/);
     expect(hrefs).toContain('/locations/st-leonards-on-sea');
     expect(hrefs).toContain('/locations/bexhill-on-sea');
+  });
+
+  it('gives every R2 photo a sizes attribute so the browser can pick a small candidate', () => {
+    const container = renderHome();
+    const photos = Array.from(container.querySelectorAll<HTMLImageElement>('img')).filter((i) =>
+      /\.jpg$/.test(i.getAttribute('src') ?? '')
+    );
+    // hero, 7 service cards, selector photo
+    expect(photos.length).toBe(9);
+    for (const img of photos) {
+      expect(img.getAttribute('sizes'), img.getAttribute('src') ?? '').toBeTruthy();
+    }
   });
 
   it('does not preload the selector photos with <link rel="preload">', () => {

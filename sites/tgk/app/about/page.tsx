@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Crumbs } from '@/components/about/crumbs';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact-info';
 import { webImage } from '@/lib/assets';
+import { HERO_QUALITY, SIZES_ABOUT } from '@/lib/image-sizes';
 import { absUrl } from '@/lib/site';
 import { pageSocial } from '@/lib/seo';
 
@@ -49,8 +50,9 @@ export default function AboutPage() {
             alt="A designer's desk with Graphic Kings artwork"
             width={1800}
             height={1195}
+            sizes={SIZES_ABOUT}
+            quality={HERO_QUALITY}
             priority
-            unoptimized
           />
         </div>
       </section>

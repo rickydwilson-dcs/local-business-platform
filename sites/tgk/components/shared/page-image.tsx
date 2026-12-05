@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { webImage } from '@/lib/assets';
+import { HERO_QUALITY, PHOTO_QUALITY } from '@/lib/image-sizes';
 
 export interface PageImageProps {
   /** One of IMAGE_KEYS (content-schemas.ts). URL comes from lib/assets.ts. */
@@ -31,7 +32,7 @@ export function PageImage({
       loading={priority ? undefined : 'lazy'}
       className={className}
       sizes="(min-width: 62rem) 50vw, 100vw"
-      unoptimized
+      quality={priority ? HERO_QUALITY : PHOTO_QUALITY}
     />
   );
 }
