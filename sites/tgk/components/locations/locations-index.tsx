@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { FooterTown } from '@/components/site-footer';
 import { webImage } from '@/lib/assets';
+import { HERO_QUALITY, SIZES_HERO } from '@/lib/image-sizes';
 import { Crumbs } from './crumbs';
 import { NotCovered } from './not-covered';
 import { QuoteBand } from './quote-band';
@@ -42,9 +43,9 @@ export function LocationsIndex({ towns, baseSlug, imageAlt }: LocationsIndexProp
             alt={imageAlt}
             width={1800}
             height={1195}
-            sizes="(min-width: 900px) 55vw, 100vw"
+            sizes={SIZES_HERO}
+            quality={HERO_QUALITY}
             priority
-            unoptimized
           />
         </div>
       </section>

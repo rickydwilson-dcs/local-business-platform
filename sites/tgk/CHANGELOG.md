@@ -4,6 +4,24 @@ Site-level history for `sites/tgk`. Platform-level changes are in the root `CHAN
 
 ---
 
+## 2026-12-05
+
+### Performance
+
+- **Photos are now optimised.** Every R2 photo was rendered `unoptimized` with no `sizes`, so a
+  743px slot downloaded the full 1790px JPEG (350 to 500 KB each; 3.7 MB of images on the
+  homepage per Lighthouse). They now go through `next/image` as AVIF (WebP fallback) at the width
+  the slot needs, with `sizes` taken from the real layout (`lib/image-sizes.ts`). Measured on a
+  local production build: homepage images 272 KB at 1440 wide and 262 KB at 390 wide.
+- **The use-case selector warms the optimised variants**, not the originals, so switching tabs
+  still makes no request.
+- **No more `<link rel="preload">` on the selector photos**, which Chrome warned about in the
+  console because three of the four are only shown after a click.
+
+### Features
+
+- **Privacy policy and cookie policy links in the footer.**
+
 ## 2026-12-04
 
 ### Features
