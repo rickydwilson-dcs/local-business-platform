@@ -2,18 +2,32 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { webImage } from '@/lib/assets';
 import { USE_CASES } from './home-data';
 
 /**
  * Port of the prototype's app.js use-case selector. Every tab button carries its photo URL in
- * `data-src` (server-rendered, so the four photos are discoverable in the markup), and the other
- * three are preloaded after mount, as the prototype did.
+ * `data-src` (server-rendered, so the four photos are discoverable in the markup), and all four
+ * are warmed with `new Image()` once the window has loaded, as the prototype did. Not
+ * `<link rel="preload">`: Chrome warns about every preloaded image that is not used within a few
+ * seconds of load, and three of the four are only shown after a click.
  */
 export function UseCaseSelector() {
   const [active, setActive] = useState(0);
   const current = USE_CASES[active];
+
+  useEffect(() => {
+    const warm = () => {
+      for (const u of USE_CASES) new window.Image().src = webImage(u.img);
+    };
+    if (document.readyState === 'complete') {
+      warm();
+      return;
+    }
+    window.addEventListener('load', warm, { once: true });
+    return () => window.removeEventListener('load', warm);
+  }, []);
 
   return (
     <div className="uc">
@@ -58,9 +72,6 @@ export function UseCaseSelector() {
           </Link>
         </div>
       </div>
-      {USE_CASES.map((u) => (
-        <link key={u.img} rel="preload" as="image" href={webImage(u.img)} />
-      ))}
     </div>
   );
 }

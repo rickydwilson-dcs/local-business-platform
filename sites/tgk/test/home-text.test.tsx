@@ -102,6 +102,15 @@ describe('home page text matches the prototype index.html', () => {
     expect(hrefs).toContain('/locations/bexhill-on-sea');
   });
 
+  it('does not preload the selector photos with <link rel="preload">', () => {
+    // Three of the four are only shown after a click, and Chrome warns in the console about every
+    // preloaded image that is not used within a few seconds of load. They are warmed with
+    // `new Image()` after the window loads instead, as the prototype's app.js did.
+    const container = renderHome();
+    expect(container.querySelectorAll('link[rel="preload"]').length).toBe(0);
+    expect(document.head.querySelectorAll('link[rel="preload"][as="image"]').length).toBe(0);
+  });
+
   it('references all four selector photos in markup and switches panel on click', () => {
     const container = renderHome();
     const protoSrcs = Array.from(proto.querySelectorAll('.uc-tabs button')).map((b) =>
