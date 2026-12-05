@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { UseCaseSelector } from '@/components/home/use-case-selector';
 import { SERVICE_CARDS, TOWNS, townSlug } from '@/components/home/home-data';
 import { webImage } from '@/lib/assets';
+import { HERO_QUALITY, PHOTO_QUALITY, SIZES_CARD, SIZES_HERO } from '@/lib/image-sizes';
 import { absUrl } from '@/lib/site';
 import { pageSocial } from '@/lib/seo';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact-info';
@@ -47,8 +48,9 @@ export default function HomePageRoute() {
             alt="A van with The Graphic Kings lettering"
             width={1800}
             height={1018}
+            sizes={SIZES_HERO}
+            quality={HERO_QUALITY}
             priority
-            unoptimized
           />
         </div>
       </section>
@@ -80,8 +82,9 @@ export default function HomePageRoute() {
                     alt={c.alt}
                     width={1800}
                     height={1195}
+                    sizes={SIZES_CARD}
+                    quality={PHOTO_QUALITY}
                     loading="lazy"
-                    unoptimized
                   />
                 </span>
                 <span className="cap">

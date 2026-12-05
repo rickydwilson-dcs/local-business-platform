@@ -46,6 +46,16 @@ Vercel project is `tgk`, with root directory `sites/tgk`.
   `img/brand/`, `img/portfolio/{full,thumb}/`). Objects carry an immutable one-year cache header,
   so to change a live image upload under a new key rather than overwriting. The host must stay in
   `next.config.ts` (CSP `img-src`, `media-src`, `images.remotePatterns`).
+  **Photos go through `next/image`'s optimiser, not `unoptimized`.** The originals are ~1800px JPEGs
+  of 350 to 500 KB; the optimiser serves AVIF (WebP fallback) at the width the slot needs, which
+  took the homepage's image payload from about 3.7 MB to about 270 KB. Every photo needs a `sizes`
+  that matches its real slot width: the values live in `lib/image-sizes.ts`, with the CSS they
+  mirror named beside each. Leave `sizes` off and the browser assumes a full-viewport slot. Only SVG
+  logos and the portfolio's WebP thumbnails stay `unoptimized`
+  (`test/image-optimisation.test.ts` enforces the list). Anything that warms or preloads a photo by
+  hand must request the optimised variant (see `warmImage` in `components/home/use-case-selector.tsx`,
+  which borrows `srcSet` from `getImageProps`); fetching `webImage(...)` directly downloads the
+  full original and undoes the saving.
 - **Shared components** for the inner pages are in `components/shared/` (breadcrumbs, FAQ list,
   quote band, ticket strip, JSON-LD emitter); page families have their own folders
   (`components/home`, `services`, `locations`, `portfolio`, `about`, `contact`).

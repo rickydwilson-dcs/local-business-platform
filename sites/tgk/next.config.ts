@@ -63,6 +63,8 @@ const nextConfig: NextConfig = {
         hostname: 'placehold.co',
       },
     ],
+    // AVIF first, WebP as the fallback. The R2 originals are ~1800px JPEGs of 350 to 500 KB.
+    formats: ['image/avif', 'image/webp'],
     // Allow SVG images (safe for logos and icons)
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
