@@ -69,15 +69,22 @@ describe('TGK content round-trip against prototype', () => {
     expect(() => LocationFrontmatterSchema.parse(got.data)).not.toThrow();
   });
 
-  it('copies categories.json, portfolio.json and captions unchanged', () => {
-    for (const f of ['categories.json', 'portfolio.json']) {
-      expect(JSON.parse(fs.readFileSync(path.join(SITE_CONTENT, f), 'utf-8'))).toEqual(
-        JSON.parse(fs.readFileSync(path.join(PROTO_CONTENT, f), 'utf-8'))
-      );
-    }
-    expect(fs.readFileSync(path.join(SITE_CONTENT, 'portfolio-captions.tsv'), 'utf-8')).toBe(
-      fs.readFileSync(path.join(PROTO_CONTENT, 'portfolio-captions.tsv'), 'utf-8')
+  // Photos showing Mad Graphics / Mad Group branding, removed at the client's request (December 2026).
+  const REMOVED_PORTFOLIO_IDS = ['Bz3b-pqhWHw', 'BJnMjNuAU0P', 'BUKWnbuF9__'];
+
+  it('copies categories.json, portfolio.json and captions unchanged bar the removed photos', () => {
+    const read = (dir: string, f: string) => fs.readFileSync(path.join(dir, f), 'utf-8');
+    expect(JSON.parse(read(SITE_CONTENT, 'categories.json'))).toEqual(
+      JSON.parse(read(PROTO_CONTENT, 'categories.json'))
     );
+    const proto = JSON.parse(read(PROTO_CONTENT, 'portfolio.json'));
+    proto.items = proto.items.filter((i: { id: string }) => !REMOVED_PORTFOLIO_IDS.includes(i.id));
+    expect(JSON.parse(read(SITE_CONTENT, 'portfolio.json'))).toEqual(proto);
+    const protoTsv = read(PROTO_CONTENT, 'portfolio-captions.tsv')
+      .split('\n')
+      .filter((l) => !REMOVED_PORTFOLIO_IDS.includes(l.split('\t')[0]))
+      .join('\n');
+    expect(read(SITE_CONTENT, 'portfolio-captions.tsv')).toBe(protoTsv);
   });
 
   it('resolves every category, child, related, popular, nearby and portfolio reference', () => {

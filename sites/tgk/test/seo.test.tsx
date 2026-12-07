@@ -194,7 +194,10 @@ describe('LocalBusiness JSON-LD', () => {
       postalCode: 'BN26',
       addressCountry: 'GB',
     });
-    expect(ld.sameAs).toEqual(['https://www.instagram.com/mad_graphicssussex/']);
+    expect(ld.sameAs).toEqual([
+      'https://www.instagram.com/thegraphickings.co.uk/',
+      'https://www.facebook.com/Thegraphickings.co.uk',
+    ]);
     expect(ld.openingHoursSpecification).toEqual([
       {
         '@type': 'OpeningHoursSpecification',
