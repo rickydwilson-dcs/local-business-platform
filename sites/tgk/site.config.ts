@@ -211,7 +211,8 @@ export const siteConfig: SiteConfig = {
       sunday: 'Closed',
     },
     socialMedia: {
-      instagram: 'https://www.instagram.com/mad_graphicssussex/',
+      instagram: 'https://www.instagram.com/thegraphickings.co.uk/',
+      facebook: 'https://www.facebook.com/Thegraphickings.co.uk',
     },
   },
 
@@ -242,7 +243,7 @@ export const siteConfig: SiteConfig = {
     showLocations: false,
     maxServices: 10,
     maxLocations: 0,
-    copyright: 'The Graphic Kings. Formerly Mad Graphics.',
+    copyright: 'The Graphic Kings. All rights reserved.',
     // Footer copy below is the prototype footer's (index.html), verbatim.
     addressLines: [
       'Unit H2, Chaucer Business Park,',
@@ -355,7 +356,10 @@ export const siteConfig: SiteConfig = {
           closes: '17:00',
         },
       ],
-      socialProfiles: ['https://www.instagram.com/mad_graphicssussex/'],
+      socialProfiles: [
+        'https://www.instagram.com/thegraphickings.co.uk/',
+        'https://www.facebook.com/Thegraphickings.co.uk',
+      ],
     },
   },
 };

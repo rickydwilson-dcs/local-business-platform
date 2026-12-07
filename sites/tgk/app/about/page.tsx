@@ -9,7 +9,7 @@ import { absUrl } from '@/lib/site';
 import { pageSocial } from '@/lib/seo';
 
 const DESCRIPTION =
-  'The Graphic Kings, formerly Mad Graphics: in-house design, UV-rated materials and free quotes from Polegate, East Sussex.';
+  'The Graphic Kings: in-house design, UV-rated materials and free quotes from Polegate, East Sussex.';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -31,9 +31,8 @@ export default function AboutPage() {
             made <em>properly</em>
           </h1>
           <p className="lead">
-            The Graphic Kings is the new name for Mad Graphics. Same workshop in Polegate, same
-            phone number, new look. We design, make and supply vehicle graphics, signs, banners,
-            stickers and print for businesses across East Sussex.
+            We design, make and supply vehicle graphics, signs, banners, stickers and print for
+            businesses across East Sussex, all from our workshop in Polegate.
           </p>
           <div className="cta">
             <Link className="btn" href="/contact">
