@@ -12,17 +12,20 @@ vi.mock("../ConsentManager", () => ({
 vi.mock("next/script", () => ({
   default: ({
     id,
+    src,
     children,
     dangerouslySetInnerHTML,
     onLoad,
   }: {
     id?: string;
+    src?: string;
     children?: React.ReactNode;
     dangerouslySetInnerHTML?: { __html: string };
     onLoad?: () => void;
   }) => {
-    // Simulate script loading
-    if (onLoad && typeof onLoad === "function") {
+    // Simulate script loading. Like a real browser, only a script with a `src` ever
+    // fires `load`: an inline script (dangerouslySetInnerHTML) never does.
+    if (src && onLoad && typeof onLoad === "function") {
       setTimeout(() => onLoad(), 0);
     }
 
@@ -72,7 +75,7 @@ describe("Analytics Component", () => {
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
       await waitFor(() => {
-        const ga4InitScript = container.querySelector("#ga4-init");
+        const ga4InitScript = container.querySelector("#gtag-init");
         expect(ga4InitScript).toBeTruthy();
 
         const scriptContent = ga4InitScript?.innerHTML || "";
@@ -138,7 +141,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeTruthy();
     });
 
@@ -160,6 +163,29 @@ describe("Analytics Component", () => {
 
       const facebookScript = container.querySelector("#facebook-pixel");
       expect(facebookScript).toBeNull();
+    });
+
+    it("should initialise the Facebook Pixel and send PageView in its own snippet", () => {
+      process.env.NEXT_PUBLIC_FEATURE_FACEBOOK_PIXEL = "true";
+
+      vi.mocked(ConsentManager.useConsent).mockReturnValue({
+        consent: {
+          functional: true,
+          analytics: false,
+          marketing: true,
+          timestamp: Date.now(),
+          version: "1.0",
+        },
+        loading: false,
+      });
+
+      const { container } = render(<Analytics facebookPixelId="123456789" />);
+
+      // Inline <Script> elements never fire onLoad, so init must live in the snippet itself
+      const snippet = container.querySelector("#facebook-pixel")?.innerHTML || "";
+      expect(snippet).toContain("fbevents.js");
+      expect(snippet).toContain("fbq('init', \"123456789\")");
+      expect(snippet).toContain("fbq('track', 'PageView')");
     });
 
     it("should not render any scripts without consent", () => {
@@ -189,7 +215,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeTruthy();
 
       const scriptContent = ga4InitScript?.innerHTML || "";
@@ -213,7 +239,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       const scriptContent = ga4InitScript?.innerHTML || "";
 
       // Count occurrences of 'granted'
@@ -258,7 +284,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeNull();
     });
   });
