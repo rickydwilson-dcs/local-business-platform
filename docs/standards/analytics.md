@@ -246,6 +246,14 @@ export function useAnalytics() {
 }
 ```
 
+## Meta Pixel
+
+Rendered by `Analytics` only when the visitor has given **marketing** consent, `NEXT_PUBLIC_FEATURE_FACEBOOK_PIXEL=true` and `NEXT_PUBLIC_FACEBOOK_PIXEL_ID` is set.
+
+- **Init lives in the injected snippet.** The `facebook-pixel` `<Script>` is inline, and the browser never fires `load` on an inline script, so `next/script`'s `onLoad` never runs for it. Initialisation used to hang off an `onLoad` that set `scriptsLoaded.facebook`; that flag could never become true, so `fbevents.js` loaded but `fbq('init')` and `PageView` never ran (`fbq.getState().pixels` was `0`) and Meta received nothing. The snippet now ends with `fbq('init', <id>)` and `fbq('track', 'PageView')`, as in Meta's own install code. Do not reintroduce an `onLoad`-gated init on an inline script. (GA4 is unaffected: its loader is an external `src`, so its `onLoad` does fire.)
+- **CSP.** The pixel needs `*.facebook.net` in `script-src` (`fbevents.js` and `signals/config` load from `connect.facebook.net`) and `*.facebook.com` in `img-src` (the `/tr/` beacon is an image request). See "CSP Notes" in [security.md](./security.md).
+- **How to check it.** With consent given, `window.fbq.getState().pixels.length` is `1`, a `facebook.com/tr/?id=<id>&ev=PageView` image request goes out, and no `securitypolicyviolation` event fires. A site whose CSP lacks either host fails silently in the network tab; listen for the violation event instead.
+
 ## DataLayer Implementation
 
 ```typescript

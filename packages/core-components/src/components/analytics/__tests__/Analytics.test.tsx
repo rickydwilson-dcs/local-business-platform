@@ -162,6 +162,29 @@ describe("Analytics Component", () => {
       expect(facebookScript).toBeNull();
     });
 
+    it("should initialise the Facebook Pixel and send PageView in its own snippet", () => {
+      process.env.NEXT_PUBLIC_FEATURE_FACEBOOK_PIXEL = "true";
+
+      vi.mocked(ConsentManager.useConsent).mockReturnValue({
+        consent: {
+          functional: true,
+          analytics: false,
+          marketing: true,
+          timestamp: Date.now(),
+          version: "1.0",
+        },
+        loading: false,
+      });
+
+      const { container } = render(<Analytics facebookPixelId="123456789" />);
+
+      // Inline <Script> elements never fire onLoad, so init must live in the snippet itself
+      const snippet = container.querySelector("#facebook-pixel")?.innerHTML || "";
+      expect(snippet).toContain("fbevents.js");
+      expect(snippet).toContain("fbq('init', \"123456789\")");
+      expect(snippet).toContain("fbq('track', 'PageView')");
+    });
+
     it("should not render any scripts without consent", () => {
       vi.mocked(ConsentManager.useConsent).mockReturnValue({
         consent: null,
