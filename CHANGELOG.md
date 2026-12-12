@@ -6,6 +6,16 @@ Notable platform-level changes to the Local Business Platform. Site-specific cha
 
 ---
 
+## 2026-12-12
+
+### Analytics and consent
+
+- **Visitors can now reopen and withdraw cookie consent.** The shared `ConsentManager` and the DCS fork show a floating cookie button (bottom-left) once a choice is stored, and listen for an `open-cookie-settings` window event so any footer link can reopen the preferences dialog, pre-ticked with the stored choice. The cookie name, JSON shape and expiry are unchanged, because a WordPress/WooCommerce port reads the same cookie. Switching analytics or marketing off now removes the GA and Meta cookies and reloads the page, since a loaded tracking script cannot be unloaded. The cookie-policy "Managing Your Cookies" text on the nine sites that render the banner points at the new control; `dch-automotive` and `dj-fox-electrical` render no banner and are unchanged until they are migrated.
+- **The Meta pixel and Google Ads were silently dead on every site, and are fixed.** Three faults hid one another: the CSP allowed `*.facebook.com` but the pixel loads from `connect.facebook.net`; the pixel's init waited on an `onLoad` that an inline script never fires, so it never initialised; and Google Ads depended on a `gtag` that only existed when analytics was also allowed. The CSP on the nine sites that render `Analytics` now allows the hosts both tags need (Meta, `*.doubleclick.net`, `www.google.com`, `*.googletagmanager.com` for images), and `Analytics` initialises each tag from its own consent category. Anyone who had accepted marketing cookies will start sending data to Meta and Google on their next visit, which is what they consented to but is a visible change in ad accounts.
+- **New tracking tags are now tested.** A CI unit test rejects `onLoad` on an inline script and any unregistered tag flag, and `e2e/tracking-tags.spec.ts` checks every tag under every consent combination with no CSP violations. See "Adding a tracking tag" in `docs/standards/analytics.md`.
+
+---
+
 ## 2026-12-03
 
 ### Sites

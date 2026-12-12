@@ -43,6 +43,7 @@ import { createSiteUtils } from "@platform/core-components/lib/site-utils";
 import { createMdxLoader } from "@platform/core-components/lib/mdx";
 import { createContactHandler } from "@platform/core-components/lib/api/contact-route";
 import { useFocusTrap } from "@platform/core-components/hooks/useFocusTrap";
+import { CookieSettingsLink } from "@platform/core-components/components/analytics/CookieSettingsLink"; // opens the cookie preferences dialog
 ```
 
 ## Adding a New Component
