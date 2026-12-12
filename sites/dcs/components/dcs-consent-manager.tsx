@@ -29,6 +29,15 @@ import type {
   FeatureFlags,
 } from '@platform/core-components/lib/analytics/types';
 import { useFocusTrap } from '@platform/core-components/hooks/useFocusTrap';
+import {
+  CONSENT_VERSION,
+  OPEN_COOKIE_SETTINGS_EVENT,
+  clearTrackingCookies,
+  consentWasWithdrawn,
+  openCookieSettings,
+  readStoredConsent,
+  writeStoredConsent,
+} from '@platform/core-components/lib/analytics/consent-storage';
 
 interface DcsConsentManagerProps {
   enabled?: boolean;
@@ -47,9 +56,6 @@ const defaultConfig: ConsentBannerConfig = {
   privacyPolicyUrl: '/privacy-policy',
   cookiePolicyUrl: '/cookie-policy',
 };
-
-const CONSENT_COOKIE_NAME = 'analytics_consent';
-const CONSENT_VERSION = '1.0';
 
 // `focus-visible:rounded-full` looks redundant (rounded-full is already
 // unconditional) but it isn't: styles/home-r9.css's homepage-only, unscoped
@@ -71,6 +77,7 @@ export function DcsConsentManager({
   const [showBanner, setShowBanner] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [hasStoredConsent, setHasStoredConsent] = useState(false);
   const [featureFlags, setFeatureFlags] = useState<Partial<FeatureFlags>>({});
   const [customConsent, setCustomConsent] = useState({
     analytics: false,
@@ -113,60 +120,39 @@ export function DcsConsentManager({
     });
   }, []);
 
-  // Load consent from both cookie and localStorage
-  const loadConsentFromStorage = useCallback((): ConsentState | null => {
-    try {
-      if (typeof document !== 'undefined') {
-        const cookieConsent = getCookie(CONSENT_COOKIE_NAME);
-        if (cookieConsent) {
-          return JSON.parse(decodeURIComponent(cookieConsent));
-        }
-
-        const localConsent = localStorage.getItem(CONSENT_COOKIE_NAME);
-        if (localConsent) {
-          return JSON.parse(localConsent);
-        }
-      }
-    } catch (error) {
-      console.error('Error loading consent from storage:', error);
-    }
-
-    return null;
-  }, []);
-
   // Load existing consent on mount
   useEffect(() => {
-    if (!enabled || isOnPolicyPages) {
+    if (!enabled) {
       setShowBanner(false);
       return;
     }
 
-    const existingConsent = loadConsentFromStorage();
+    const existingConsent = readStoredConsent();
+    // The reopen control stays available on policy pages; only the banner is suppressed there
+    setHasStoredConsent(Boolean(existingConsent));
+    setShowBanner(!existingConsent && !isOnPolicyPages);
+  }, [enabled, isOnPolicyPages]);
 
-    if (existingConsent) {
-      setShowBanner(false);
-    } else {
-      setShowBanner(true);
-    }
-  }, [enabled, isOnPolicyPages, loadConsentFromStorage]);
+  // Reopen preferences on request (floating icon, footer link, policy page button)
+  useEffect(() => {
+    if (!enabled || typeof window === 'undefined') return;
 
-  // Save consent to both cookie and localStorage
-  const saveConsentToStorage = useCallback((consent: ConsentState) => {
-    try {
-      const consentString = JSON.stringify(consent);
-
-      if (typeof document !== 'undefined') {
-        const expiryDate = new Date();
-        expiryDate.setFullYear(expiryDate.getFullYear() + 1);
-
-        document.cookie = `${CONSENT_COOKIE_NAME}=${encodeURIComponent(consentString)}; expires=${expiryDate.toUTCString()}; path=/; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
-
-        localStorage.setItem(CONSENT_COOKIE_NAME, consentString);
+    const handleOpen = () => {
+      const stored = readStoredConsent();
+      if (stored) {
+        // Pre-tick the dialog with the stored choices
+        setCustomConsent({
+          analytics: Boolean(stored.analytics),
+          marketing: Boolean(stored.marketing),
+          functional: true,
+        });
       }
-    } catch (error) {
-      console.error('Error saving consent to storage:', error);
-    }
-  }, []);
+      setShowCustomize(true);
+    };
+
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpen);
+  }, [enabled]);
 
   // Handle consent acceptance
   const handleConsent = useCallback(
@@ -181,7 +167,11 @@ export function DcsConsentManager({
           version: CONSENT_VERSION,
         };
 
-        saveConsentToStorage(consent);
+        const previousConsent = readStoredConsent();
+        const withdrawn = consentWasWithdrawn(previousConsent, consent);
+
+        writeStoredConsent(consent);
+        setHasStoredConsent(true);
         setShowBanner(false);
         setShowCustomize(false);
 
@@ -190,7 +180,14 @@ export function DcsConsentManager({
         if (typeof window !== 'undefined') {
           window.dispatchEvent(new CustomEvent('consent-updated', { detail: consent }));
 
-          if (reloadOnConsent) {
+          // Switching a category off must actually stop tracking. Loaded GA4/Meta
+          // scripts can't be unloaded, so remove their cookies and reload without them.
+          if (withdrawn) {
+            clearTrackingCookies();
+            setTimeout(() => {
+              window.location.reload();
+            }, 150);
+          } else if (reloadOnConsent) {
             setTimeout(() => {
               window.location.reload();
             }, 500);
@@ -202,7 +199,7 @@ export function DcsConsentManager({
         setLoading(false);
       }
     },
-    [saveConsentToStorage, onConsentChange, reloadOnConsent]
+    [onConsentChange, reloadOnConsent]
   );
 
   const handleAcceptAll = useCallback(() => {
@@ -275,103 +272,107 @@ export function DcsConsentManager({
     return categories;
   };
 
-  function getCookie(name: string): string | null {
-    if (typeof document === 'undefined') return null;
-
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) {
-      return parts.pop()?.split(';').shift() || null;
-    }
-    return null;
-  }
-
   if (!enabled) {
-    return null;
-  }
-
-  if (!showBanner) {
     return null;
   }
 
   return (
     <>
-      {/* Backdrop — forces a choice before the page can be used */}
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40" />
+      {/* Persistent control to reopen preferences once a choice has been made */}
+      {hasStoredConsent && (
+        <button
+          type="button"
+          onClick={openCookieSettings}
+          aria-label="Cookie settings"
+          title="Cookie settings"
+          className="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full border-[1.5px] border-[var(--color-magenta)] bg-[var(--color-ink)] text-white shadow-lg shadow-black/40 flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:rounded-full focus-visible:ring-[3px] focus-visible:ring-[var(--color-magenta)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ink)]"
+        >
+          <Cookie className="w-5 h-5" aria-hidden="true" />
+        </button>
+      )}
 
-      {/* Floating consent card */}
-      <div
-        ref={bannerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Cookie consent"
-        className="fixed z-50 inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-300"
-      >
-        <div className="rounded-[24px] border-[1.5px] border-[var(--color-magenta)] bg-[var(--color-ink)] text-white shadow-2xl shadow-black/50 p-6 sm:p-7">
-          <div className="flex items-start gap-3 mb-5">
-            <div className="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--color-magenta)] flex items-center justify-center">
-              <Cookie className="w-4 h-4 text-white" aria-hidden="true" />
+      {showBanner && (
+        <>
+          {/* Backdrop — forces a choice before the page can be used */}
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40" />
+
+          {/* Floating consent card */}
+          <div
+            ref={bannerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Cookie consent"
+            className="fixed z-50 inset-x-4 bottom-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 duration-300"
+          >
+            <div className="rounded-[24px] border-[1.5px] border-[var(--color-magenta)] bg-[var(--color-ink)] text-white shadow-2xl shadow-black/50 p-6 sm:p-7">
+              <div className="flex items-start gap-3 mb-5">
+                <div className="flex-shrink-0 w-9 h-9 rounded-full bg-[var(--color-magenta)] flex items-center justify-center">
+                  <Cookie className="w-4 h-4 text-white" aria-hidden="true" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3
+                    ref={initialFocusSinkRef}
+                    tabIndex={-1}
+                    className="text-h4 text-white mb-2 outline-none focus-visible:outline-none"
+                  >
+                    {mergedConfig.title}
+                  </h3>
+                  <p className="text-sm text-white/70 leading-relaxed">
+                    {mergedConfig.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-x-5 gap-y-2 mb-6 pl-12">
+                <Link
+                  href={mergedConfig.privacyPolicyUrl}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/85 underline decoration-[var(--color-magenta)] decoration-2 underline-offset-4 hover:text-white transition-colors"
+                >
+                  <Info className="w-3.5 h-3.5 text-[var(--color-magenta)]" aria-hidden="true" />
+                  Privacy Policy
+                </Link>
+                <Link
+                  href={mergedConfig.cookiePolicyUrl}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/85 underline decoration-[var(--color-magenta)] decoration-2 underline-offset-4 hover:text-white transition-colors"
+                >
+                  <Shield className="w-3.5 h-3.5 text-[var(--color-magenta)]" aria-hidden="true" />
+                  Cookie Policy
+                </Link>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={handleAcceptAll}
+                  disabled={loading}
+                  className={`${PILL_BASE} bg-[var(--color-magenta)] text-white hover:brightness-110`}
+                  aria-label="Accept all cookies"
+                >
+                  <Check className="w-4 h-4" aria-hidden="true" />
+                  {loading ? 'Processing...' : mergedConfig.acceptAllText}
+                </button>
+                <button
+                  onClick={handleCustomize}
+                  disabled={loading}
+                  className={`${PILL_BASE} border border-[var(--color-magenta)] text-white bg-transparent hover:bg-white/5`}
+                  aria-label="Customize cookie preferences"
+                >
+                  <Settings className="w-4 h-4" aria-hidden="true" />
+                  {mergedConfig.customizeText}
+                </button>
+                <button
+                  onClick={handleRejectAll}
+                  disabled={loading}
+                  className={`${PILL_BASE} border border-white/20 text-white/75 bg-transparent hover:bg-white/5 hover:text-white`}
+                  aria-label="Reject all non-essential cookies"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                  {loading ? 'Processing...' : mergedConfig.rejectAllText}
+                </button>
+              </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <h3
-                ref={initialFocusSinkRef}
-                tabIndex={-1}
-                className="text-h4 text-white mb-2 outline-none focus-visible:outline-none"
-              >
-                {mergedConfig.title}
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed">{mergedConfig.description}</p>
-            </div>
           </div>
-
-          <div className="flex flex-wrap gap-x-5 gap-y-2 mb-6 pl-12">
-            <Link
-              href={mergedConfig.privacyPolicyUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-white/85 underline decoration-[var(--color-magenta)] decoration-2 underline-offset-4 hover:text-white transition-colors"
-            >
-              <Info className="w-3.5 h-3.5 text-[var(--color-magenta)]" aria-hidden="true" />
-              Privacy Policy
-            </Link>
-            <Link
-              href={mergedConfig.cookiePolicyUrl}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-white/85 underline decoration-[var(--color-magenta)] decoration-2 underline-offset-4 hover:text-white transition-colors"
-            >
-              <Shield className="w-3.5 h-3.5 text-[var(--color-magenta)]" aria-hidden="true" />
-              Cookie Policy
-            </Link>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <button
-              onClick={handleAcceptAll}
-              disabled={loading}
-              className={`${PILL_BASE} bg-[var(--color-magenta)] text-white hover:brightness-110`}
-              aria-label="Accept all cookies"
-            >
-              <Check className="w-4 h-4" aria-hidden="true" />
-              {loading ? 'Processing...' : mergedConfig.acceptAllText}
-            </button>
-            <button
-              onClick={handleCustomize}
-              disabled={loading}
-              className={`${PILL_BASE} border border-[var(--color-magenta)] text-white bg-transparent hover:bg-white/5`}
-              aria-label="Customize cookie preferences"
-            >
-              <Settings className="w-4 h-4" aria-hidden="true" />
-              {mergedConfig.customizeText}
-            </button>
-            <button
-              onClick={handleRejectAll}
-              disabled={loading}
-              className={`${PILL_BASE} border border-white/20 text-white/75 bg-transparent hover:bg-white/5 hover:text-white`}
-              aria-label="Reject all non-essential cookies"
-            >
-              <X className="w-4 h-4" aria-hidden="true" />
-              {loading ? 'Processing...' : mergedConfig.rejectAllText}
-            </button>
-          </div>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Customize modal */}
       {showCustomize && (

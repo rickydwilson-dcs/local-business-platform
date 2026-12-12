@@ -95,47 +95,53 @@ to branch on real behavior, it isn't a pair, however parallel the names look.
 
 ```typescript
 interface ConsentState {
-  essential: boolean; // Always true (required)
   analytics: boolean; // GA4, performance tracking
   marketing: boolean; // Facebook Pixel, Google Ads
+  functional: boolean; // Always true (required)
+  timestamp: number;
+  version: string; // "1.0"
 }
 ```
+
+The choice is stored in the `analytics_consent` cookie (URL-encoded JSON, 1-year expiry, `path=/`, `SameSite=Lax`, `Secure` in production) and mirrored to `localStorage` under the same key. **The cookie name and JSON shape are a compatibility contract** — the WordPress/WooCommerce port of this behaviour reads the same cookie, so change both together or neither. All reads and writes go through `packages/core-components/src/lib/analytics/consent-storage.ts`, which `ConsentManager` and the DCS fork share.
 
 ### Consent Banner Component
 
 ```tsx
-// components/analytics/ConsentManager.tsx
-export function ConsentManager({ enabled }: { enabled: boolean }) {
-  const pathname = usePathname();
-  const [showBanner, setShowBanner] = useState(false);
-
-  // Hide on policy pages
-  const isOnPolicyPages = pathname === "/privacy-policy" || pathname === "/cookie-policy";
-
-  useEffect(() => {
-    if (!enabled || isOnPolicyPages) {
-      setShowBanner(false);
-      return;
-    }
-    // Check for existing consent
-    const consent = localStorage.getItem("cookieConsent");
-    if (!consent) {
-      setShowBanner(true);
-    }
-  }, [enabled, isOnPolicyPages]);
-
-  // Banner UI...
-}
+// packages/core-components/src/components/analytics/ConsentManager.tsx
+<ConsentManager
+  enabled={process.env.NEXT_PUBLIC_FEATURE_CONSENT_BANNER === "true"}
+  config={{ privacyPolicyUrl: "/privacy-policy", cookiePolicyUrl: "/cookie-policy" }}
+  reloadOnConsent={false}
+/>
 ```
+
+On first visit (no stored choice, not a policy page) it shows the banner. Once a choice exists it shows a floating cookie icon instead.
 
 ### Smart Page Detection
 
-Consent banner automatically hides on:
+The first-visit **banner** is suppressed on:
 
 - `/privacy-policy`
 - `/cookie-policy`
 
-This prevents the banner from blocking access to policy information.
+This prevents the banner from blocking access to policy information. Only the banner is suppressed: the reopen control (icon and `open-cookie-settings` listener, below) stays active on these pages, because the cookie policy is exactly where a visitor goes to change their choice. A visitor who arrives on a policy page first sees no banner, and has no stored choice until they visit another page or use the settings control.
+
+### Reopening and Withdrawing Consent
+
+A visitor can change their choice at any time. Three entry points, all ending in the same "Cookie preferences" dialog:
+
+| Entry point                         | How                                                                                                                                                                                                                           |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Floating cookie icon                | Bottom-left, `aria-label="Cookie settings"`, a real `<button>` (keyboard accessible). Rendered once a choice is stored, on every page including policy pages.                                                                 |
+| `open-cookie-settings` window event | `window.dispatchEvent(new CustomEvent("open-cookie-settings"))`, or call `openCookieSettings()` from `lib/analytics/consent-storage`.                                                                                         |
+| `<CookieSettingsLink>`              | Button for server-rendered pages and footers: `import { CookieSettingsLink } from "@platform/core-components/components/analytics/CookieSettingsLink"`. Used in each site's cookie-policy page under "Managing Your Cookies". |
+
+The dialog is pre-ticked from the stored choice. Saving overwrites the cookie and `localStorage`, fires `consent-updated`, and keeps the focus trap (Escape closes; focus returns to whatever opened it). The DCS fork still lands initial banner focus on its non-interactive heading.
+
+**Withdrawal stops tracking by reloading.** GA4 and the Meta pixel cannot be unloaded once their scripts have run, so when analytics or marketing goes from on to off, `ConsentManager` removes the `_ga*`, `_gid`, `_gat*`, `_gcl_*`, `_fbp` and `_fbc` cookies (on the host and each parent domain) and reloads the page after 150ms. This happens regardless of `reloadOnConsent`, which still only governs the first-time and opt-in cases. After the reload `Analytics` renders none of the scripts. Turning a category on does not reload; the scripts mount in place.
+
+Sites that render a consent banner need no layout change to get the icon, because it lives inside `ConsentManager` / `DcsConsentManager`. A site without a `ConsentManager` in its layout (currently `dch-automotive` and `dj-fox-electrical`) has no reopen control, so its cookie-policy page deliberately does not mention one; migrate the layout first, then add the policy text.
 
 ### Site-Specific Presentation Forks
 
@@ -383,6 +389,9 @@ Before deploying analytics:
 - [ ] Privacy policy updated with tracking info
 - [ ] Cookie policy lists all cookies
 - [ ] Every tag initialises under its own consent category alone and triggers no CSP violation: run `sites/base-template/e2e/tracking-tags.spec.ts` after adding or changing a tag (see "Adding a tracking tag")
+- [ ] After accepting, the cookie icon appears bottom-left; it opens the dialog pre-ticked with the stored choice
+- [ ] Switching analytics or marketing off reloads the page, and no `googletagmanager` / `fbevents` requests or `_ga*` / `_fbp` cookies remain
+- [ ] Run `sites/base-template/e2e/cookie-consent.spec.ts` (see its header for the env vars) after changing consent or `Analytics` code
 
 ## Related Standards
 

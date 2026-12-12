@@ -11,6 +11,16 @@ import { usePathname } from "next/navigation";
 import { Shield, Settings, Check, X, Info, Cookie } from "lucide-react";
 import { ConsentState, ConsentBannerConfig, FeatureFlags } from "@/lib/analytics/types";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
+import {
+  CONSENT_COOKIE_NAME,
+  CONSENT_VERSION,
+  OPEN_COOKIE_SETTINGS_EVENT,
+  clearTrackingCookies,
+  consentWasWithdrawn,
+  openCookieSettings,
+  readStoredConsent,
+  writeStoredConsent,
+} from "../../lib/analytics/consent-storage";
 
 interface ConsentManagerProps {
   enabled?: boolean;
@@ -31,9 +41,6 @@ const defaultConfig: ConsentBannerConfig = {
   cookiePolicyUrl: "/cookie-policy",
 };
 
-const CONSENT_COOKIE_NAME = "analytics_consent";
-const CONSENT_VERSION = "1.0";
-
 export function ConsentManager({
   enabled = false,
   config = {},
@@ -45,6 +52,7 @@ export function ConsentManager({
   const [showBanner, setShowBanner] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [hasStoredConsent, setHasStoredConsent] = useState(false);
   const [featureFlags, setFeatureFlags] = useState<Partial<FeatureFlags>>({});
   const [customConsent, setCustomConsent] = useState({
     analytics: false,
@@ -82,66 +90,41 @@ export function ConsentManager({
     });
   }, []);
 
-  // Load consent from both cookie and localStorage
-  const loadConsentFromStorage = useCallback((): ConsentState | null => {
-    try {
-      // Try cookie first (server-side accessible)
-      if (typeof document !== "undefined") {
-        const cookieConsent = getCookie(CONSENT_COOKIE_NAME);
-        if (cookieConsent) {
-          return JSON.parse(decodeURIComponent(cookieConsent));
-        }
-
-        // Fallback to localStorage
-        const localConsent = localStorage.getItem(CONSENT_COOKIE_NAME);
-        if (localConsent) {
-          return JSON.parse(localConsent);
-        }
-      }
-    } catch (error) {
-      console.error("Error loading consent from storage:", error);
-    }
-
-    return null;
-  }, []);
-
   // Load existing consent on mount
   useEffect(() => {
-    if (!enabled || isOnPolicyPages) {
+    if (!enabled) {
       setShowBanner(false);
       return;
     }
 
-    const existingConsent = loadConsentFromStorage();
+    const existingConsent = readStoredConsent();
+    // The reopen control stays available on policy pages; only the banner is suppressed there
+    setHasStoredConsent(Boolean(existingConsent));
 
-    if (existingConsent) {
-      // Don't show banner if user has already consented
-      setShowBanner(false);
-    } else {
-      // Show banner if no consent found
-      setShowBanner(true);
-    }
-  }, [enabled, isOnPolicyPages, loadConsentFromStorage]);
+    // Show banner only when no consent is stored and we're not on a policy page
+    setShowBanner(!existingConsent && !isOnPolicyPages);
+  }, [enabled, isOnPolicyPages]);
 
-  // Save consent to both cookie and localStorage
-  const saveConsentToStorage = useCallback((consent: ConsentState) => {
-    try {
-      const consentString = JSON.stringify(consent);
+  // Reopen preferences on request (floating icon, footer link, policy page button)
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined") return;
 
-      // Save to cookie (server-side accessible, 1 year expiry)
-      if (typeof document !== "undefined") {
-        const expiryDate = new Date();
-        expiryDate.setFullYear(expiryDate.getFullYear() + 1);
-
-        document.cookie = `${CONSENT_COOKIE_NAME}=${encodeURIComponent(consentString)}; expires=${expiryDate.toUTCString()}; path=/; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`;
-
-        // Also save to localStorage as backup
-        localStorage.setItem(CONSENT_COOKIE_NAME, consentString);
+    const handleOpen = () => {
+      const stored = readStoredConsent();
+      if (stored) {
+        // Pre-tick the dialog with the stored choices
+        setCustomConsent({
+          analytics: Boolean(stored.analytics),
+          marketing: Boolean(stored.marketing),
+          functional: true,
+        });
       }
-    } catch (error) {
-      console.error("Error saving consent to storage:", error);
-    }
-  }, []);
+      setShowCustomize(true);
+    };
+
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpen);
+  }, [enabled]);
 
   // Handle consent acceptance
   const handleConsent = useCallback(
@@ -156,7 +139,11 @@ export function ConsentManager({
           version: CONSENT_VERSION,
         };
 
-        saveConsentToStorage(consent);
+        const previousConsent = readStoredConsent();
+        const withdrawn = consentWasWithdrawn(previousConsent, consent);
+
+        writeStoredConsent(consent);
+        setHasStoredConsent(true);
         setShowBanner(false);
         setShowCustomize(false);
 
@@ -167,8 +154,15 @@ export function ConsentManager({
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("consent-updated", { detail: consent }));
 
-          // Optional page reload after consent decision
-          if (reloadOnConsent) {
+          // Switching a category off must actually stop tracking. Loaded GA4/Meta
+          // scripts can't be unloaded, so remove their cookies and reload without them.
+          if (withdrawn) {
+            clearTrackingCookies();
+            setTimeout(() => {
+              window.location.reload();
+            }, 150);
+          } else if (reloadOnConsent) {
+            // Optional page reload after consent decision
             setTimeout(() => {
               window.location.reload();
             }, 500);
@@ -180,7 +174,7 @@ export function ConsentManager({
         setLoading(false);
       }
     },
-    [saveConsentToStorage, onConsentChange, reloadOnConsent]
+    [onConsentChange, reloadOnConsent]
   );
 
   // Accept all cookies
@@ -260,108 +254,110 @@ export function ConsentManager({
     return categories;
   };
 
-  // Get cookie value by name
-  function getCookie(name: string): string | null {
-    if (typeof document === "undefined") return null;
-
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) {
-      return parts.pop()?.split(";").shift() || null;
-    }
-    return null;
-  }
-
   // Don't render if disabled
   if (!enabled) {
     return null;
   }
 
-  // Don't render if banner shouldn't be shown
-  if (!showBanner) {
-    return null;
-  }
-
   return (
     <>
-      {/* Backdrop */}
-      <div className="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm z-40" />
+      {/* Persistent control to reopen preferences once a choice has been made */}
+      {hasStoredConsent && (
+        <button
+          type="button"
+          onClick={openCookieSettings}
+          aria-label="Cookie settings"
+          title="Cookie settings"
+          className="fixed bottom-4 left-4 z-40 w-11 h-11 bg-brand-primary text-white rounded-full shadow-lg flex items-center justify-center hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 transition-all duration-200"
+        >
+          <Cookie className="w-5 h-5" aria-hidden="true" />
+        </button>
+      )}
 
-      {/* Main consent banner */}
-      <div
-        ref={bannerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Cookie consent"
-        className={`fixed bottom-0 left-0 right-0 bg-surface-card border-t border-surface-subtle shadow-2xl z-50 ${className}`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-            {/* Content */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-start gap-3 mb-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-brand-primary rounded-full flex items-center justify-center mt-1">
-                  <Cookie className="w-4 h-4 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-surface-foreground mb-2">{mergedConfig.title}</h3>
-                  <p className="text-sm text-surface-secondary leading-relaxed mb-3">
-                    {mergedConfig.description}
-                  </p>
-                  <div className="flex flex-wrap gap-4 text-xs">
-                    <Link
-                      href={mergedConfig.privacyPolicyUrl}
-                      className="text-brand-primary hover:text-blue-800 underline font-medium"
-                    >
-                      <Info className="w-3 h-3 inline mr-1" />
-                      Privacy Policy
-                    </Link>
-                    <Link
-                      href={mergedConfig.cookiePolicyUrl}
-                      className="text-brand-primary hover:text-blue-800 underline font-medium"
-                    >
-                      <Shield className="w-3 h-3 inline mr-1" />
-                      Cookie Policy
-                    </Link>
+      {showBanner && (
+        <>
+          {/* Backdrop */}
+          <div className="fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm z-40" />
+
+          {/* Main consent banner */}
+          <div
+            ref={bannerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Cookie consent"
+            className={`fixed bottom-0 left-0 right-0 bg-surface-card border-t border-surface-subtle shadow-2xl z-50 ${className}`}
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="flex-shrink-0 w-8 h-8 bg-brand-primary rounded-full flex items-center justify-center mt-1">
+                      <Cookie className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-surface-foreground mb-2">
+                        {mergedConfig.title}
+                      </h3>
+                      <p className="text-sm text-surface-secondary leading-relaxed mb-3">
+                        {mergedConfig.description}
+                      </p>
+                      <div className="flex flex-wrap gap-4 text-xs">
+                        <Link
+                          href={mergedConfig.privacyPolicyUrl}
+                          className="text-brand-primary hover:text-blue-800 underline font-medium"
+                        >
+                          <Info className="w-3 h-3 inline mr-1" />
+                          Privacy Policy
+                        </Link>
+                        <Link
+                          href={mergedConfig.cookiePolicyUrl}
+                          className="text-brand-primary hover:text-blue-800 underline font-medium"
+                        >
+                          <Shield className="w-3 h-3 inline mr-1" />
+                          Cookie Policy
+                        </Link>
+                      </div>
+                    </div>
                   </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-col sm:flex-row gap-3 lg:ml-8 lg:flex-shrink-0">
+                  <button
+                    ref={rejectButtonRef}
+                    onClick={handleRejectAll}
+                    disabled={loading}
+                    className="px-6 py-3 text-sm font-medium text-surface-secondary bg-surface-subtle border border-surface-subtle rounded-lg hover:bg-surface-subtle hover:border-surface-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    aria-label="Reject all non-essential cookies"
+                  >
+                    <X className="w-4 h-4" />
+                    {loading ? "Processing..." : mergedConfig.rejectAllText}
+                  </button>
+                  <button
+                    onClick={handleCustomize}
+                    disabled={loading}
+                    className="px-6 py-3 text-sm font-medium text-surface-secondary bg-surface-card border border-surface-subtle rounded-lg hover:bg-surface-subtle hover:border-surface-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    aria-label="Customize cookie preferences"
+                  >
+                    <Settings className="w-4 h-4" />
+                    {mergedConfig.customizeText}
+                  </button>
+                  <button
+                    onClick={handleAcceptAll}
+                    disabled={loading}
+                    className="px-6 py-3 text-sm font-medium text-white bg-brand-primary rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    aria-label="Accept all cookies"
+                  >
+                    <Check className="w-4 h-4" />
+                    {loading ? "Processing..." : mergedConfig.acceptAllText}
+                  </button>
                 </div>
               </div>
             </div>
-
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-3 lg:ml-8 lg:flex-shrink-0">
-              <button
-                ref={rejectButtonRef}
-                onClick={handleRejectAll}
-                disabled={loading}
-                className="px-6 py-3 text-sm font-medium text-surface-secondary bg-surface-subtle border border-surface-subtle rounded-lg hover:bg-surface-subtle hover:border-surface-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                aria-label="Reject all non-essential cookies"
-              >
-                <X className="w-4 h-4" />
-                {loading ? "Processing..." : mergedConfig.rejectAllText}
-              </button>
-              <button
-                onClick={handleCustomize}
-                disabled={loading}
-                className="px-6 py-3 text-sm font-medium text-surface-secondary bg-surface-card border border-surface-subtle rounded-lg hover:bg-surface-subtle hover:border-surface-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                aria-label="Customize cookie preferences"
-              >
-                <Settings className="w-4 h-4" />
-                {mergedConfig.customizeText}
-              </button>
-              <button
-                onClick={handleAcceptAll}
-                disabled={loading}
-                className="px-6 py-3 text-sm font-medium text-white bg-brand-primary rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                aria-label="Accept all cookies"
-              >
-                <Check className="w-4 h-4" />
-                {loading ? "Processing..." : mergedConfig.acceptAllText}
-              </button>
-            </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Customize modal */}
       {showCustomize && (
@@ -414,7 +410,9 @@ export function ConsentManager({
                     <div className="flex items-start justify-between">
                       <div className="flex-1 pr-4">
                         <div className="flex items-center gap-2 mb-2">
-                          <h3 className="font-semibold text-surface-foreground">{category.title}</h3>
+                          <h3 className="font-semibold text-surface-foreground">
+                            {category.title}
+                          </h3>
                           {category.required && (
                             <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full font-medium">
                               Required
