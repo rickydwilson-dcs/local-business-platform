@@ -79,7 +79,8 @@ export function Analytics({
   const initializeGoogleAds = useCallback(() => {
     if (!window.gtag || !googleAdsId) return;
 
-    window.gtag("config", googleAdsId);
+    // Google Ads tags are addressed as AW-<id>, matching the script URL below
+    window.gtag("config", `AW-${googleAdsId}`);
 
     if (process.env.NODE_ENV !== "production" && debugMode) {
       console.log("Google Ads initialized with ID:", googleAdsId);
@@ -189,20 +190,29 @@ export function Analytics({
     return null;
   }
 
+  const ga4Active = Boolean(consent.analytics && featureFlags.FEATURE_GA4_ENABLED && gaId);
+  const adsActive = Boolean(consent.marketing && featureFlags.FEATURE_GOOGLE_ADS && googleAdsId);
+
   return (
     <>
-      {/* Google Analytics 4 */}
-      {consent.analytics && featureFlags.FEATURE_GA4_ENABLED && gaId && (
+      {/*
+        Shared gtag bootstrap. GA4 and Google Ads both run on gtag, so it is defined
+        whenever either is active. It used to live inside the GA4 branch, which left
+        Google Ads with no gtag at all unless the visitor had also allowed analytics.
+        gtag.js is loaded once (for whichever tag is active) and configures the other
+        by id, rather than being fetched twice.
+      */}
+      {(ga4Active || adsActive) && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${ga4Active ? gaId : `AW-${googleAdsId}`}`}
             strategy="afterInteractive"
             onLoad={() => {
-              setScriptsLoaded((prev) => ({ ...prev, ga4: true }));
+              setScriptsLoaded((prev) => ({ ...prev, ga4: true, googleAds: true }));
             }}
           />
           <Script
-            id="ga4-init"
+            id="gtag-init"
             strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
@@ -241,17 +251,6 @@ export function Analytics({
               fbq('init', ${JSON.stringify(facebookPixelId)});
               fbq('track', 'PageView');
             `,
-          }}
-        />
-      )}
-
-      {/* Google Ads */}
-      {consent.marketing && featureFlags.FEATURE_GOOGLE_ADS && googleAdsId && (
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=AW-${googleAdsId}`}
-          strategy="afterInteractive"
-          onLoad={() => {
-            setScriptsLoaded((prev) => ({ ...prev, googleAds: true }));
           }}
         />
       )}

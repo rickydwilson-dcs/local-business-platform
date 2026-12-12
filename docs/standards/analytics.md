@@ -254,6 +254,26 @@ Rendered by `Analytics` only when the visitor has given **marketing** consent, `
 - **CSP.** The pixel needs `*.facebook.net` in `script-src` (`fbevents.js` and `signals/config` load from `connect.facebook.net`) and `*.facebook.com` in `img-src` (the `/tr/` beacon is an image request). See "CSP Notes" in [security.md](./security.md).
 - **How to check it.** With consent given, `window.fbq.getState().pixels.length` is `1`, a `facebook.com/tr/?id=<id>&ev=PageView` image request goes out, and no `securitypolicyviolation` event fires. A site whose CSP lacks either host fails silently in the network tab; listen for the violation event instead.
 
+## Google Tags (GA4 and Google Ads)
+
+Both run on `gtag`, so `Analytics` renders one shared bootstrap (`#gtag-init`: defines `dataLayer` and `gtag`, sends `gtag('js')` and the consent defaults) whenever **either** tag is active, and loads `gtag.js` once, for whichever tag is active. The other is configured by id from the same page.
+
+- **Google Ads works on marketing consent alone.** `gtag` used to be defined only inside the GA4 branch, so a visitor who allowed marketing but not analytics got the Ads script and no `gtag`, and `config` was never called. Never define a shared global inside one tag's conditional.
+- **Ads tags are addressed as `AW-<id>`**, in the script URL and in `gtag('config', 'AW-<id>')`. Passing the bare id to `config` configures nothing.
+- `gtag.js` injects its own extra `gtag/js?...&cx=c` library script when `config` is called for a second id. That is normal and is not a second load by our component.
+- **CSP.** Ads needs `*.doubleclick.net` (`script-src`, `connect-src`, `img-src`), `www.google.com` (`connect-src`, `img-src`), and `*.googletagmanager.com` in `img-src` (GTM's own diagnostic pings, which fire intermittently). Observed by listening for `securitypolicyviolation`; conversion events may need further hosts such as `*.googleadservices.com`, which have not been exercised.
+
+## Adding a tracking tag
+
+Every tag follows the same rule, because three tags in a row were silently dead while looking fine (the Meta pixel's script CSP-blocked, then its init hung off an `onLoad` that an inline script never fires, and Google Ads had no `gtag` without analytics consent). **A tag that loads proves nothing: it has to initialise, under its own consent category alone.** Each failure hid the next, so check all of these:
+
+1. **Gate it on exactly one consent category** (`analytics` or `marketing`) and its own feature flag pair (`FEATURE_X` and `NEXT_PUBLIC_FEATURE_X`, registered in `validate-env.ts`).
+2. **Initialise it from its own snippet**, or from `onLoad` of a `<Script src=...>`. Never from `onLoad` of an inline (`dangerouslySetInnerHTML`) script: it never fires.
+3. **Do not rely on another tag's globals.** If the tag needs something another tag defines (`gtag`, `dataLayer`), move that into a shared bootstrap rendered when _any_ dependent tag is active. Test it with only that tag's consent granted.
+4. **Allow its hosts in every site's CSP** (`script-src`, `connect-src`, `img-src`, and `frame-src` if it embeds). Find them empirically, with the tag _initialised_: an uninitialised tag makes no beacons, so a CSP gap can stay hidden until the init is fixed. Listen for `securitypolicyviolation`; the network tab shows nothing for a blocked request.
+5. **Register it in two places**, or CI/the e2e run fails: add its flag to `KNOWN_TAG_FLAGS` in `packages/core-components/src/components/analytics/__tests__/tracking-tag-contract.test.ts`, and add one entry to `TAGS` in `sites/base-template/e2e/tracking-tags.spec.ts` (its consent category and an `initialised` check). That spec then tests it under every consent combination, with no CSP violations. Add its flag and id to the spec's run command.
+6. **Run that spec** (needs the flags set and network access; it is skipped otherwise, so it will not run in the default CI e2e job). The structural unit test runs everywhere.
+
 ## DataLayer Implementation
 
 ```typescript
@@ -362,6 +382,7 @@ Before deploying analytics:
 - [ ] Feature flags work correctly
 - [ ] Privacy policy updated with tracking info
 - [ ] Cookie policy lists all cookies
+- [ ] Every tag initialises under its own consent category alone and triggers no CSP violation: run `sites/base-template/e2e/tracking-tags.spec.ts` after adding or changing a tag (see "Adding a tracking tag")
 
 ## Related Standards
 

@@ -12,17 +12,20 @@ vi.mock("../ConsentManager", () => ({
 vi.mock("next/script", () => ({
   default: ({
     id,
+    src,
     children,
     dangerouslySetInnerHTML,
     onLoad,
   }: {
     id?: string;
+    src?: string;
     children?: React.ReactNode;
     dangerouslySetInnerHTML?: { __html: string };
     onLoad?: () => void;
   }) => {
-    // Simulate script loading
-    if (onLoad && typeof onLoad === "function") {
+    // Simulate script loading. Like a real browser, only a script with a `src` ever
+    // fires `load`: an inline script (dangerouslySetInnerHTML) never does.
+    if (src && onLoad && typeof onLoad === "function") {
       setTimeout(() => onLoad(), 0);
     }
 
@@ -72,7 +75,7 @@ describe("Analytics Component", () => {
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
       await waitFor(() => {
-        const ga4InitScript = container.querySelector("#ga4-init");
+        const ga4InitScript = container.querySelector("#gtag-init");
         expect(ga4InitScript).toBeTruthy();
 
         const scriptContent = ga4InitScript?.innerHTML || "";
@@ -138,7 +141,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeTruthy();
     });
 
@@ -212,7 +215,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeTruthy();
 
       const scriptContent = ga4InitScript?.innerHTML || "";
@@ -236,7 +239,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       const scriptContent = ga4InitScript?.innerHTML || "";
 
       // Count occurrences of 'granted'
@@ -281,7 +284,7 @@ describe("Analytics Component", () => {
 
       const { container } = render(<Analytics gaId="G-TEST123" />);
 
-      const ga4InitScript = container.querySelector("#ga4-init");
+      const ga4InitScript = container.querySelector("#gtag-init");
       expect(ga4InitScript).toBeNull();
     });
   });

@@ -45,6 +45,15 @@ describe('tgk CSP', () => {
     });
   }
 
+  it('allows Google Ads: doubleclick and google.com for script, connect and img; GTM for img', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const csp = await getCspHeaderValue();
+    expect(csp).toMatch(/script-src [^;]*\*\.doubleclick\.net/);
+    expect(csp).toMatch(/connect-src [^;]*www\.google\.com[^;]*\*\.doubleclick\.net/);
+    expect(csp).toMatch(/img-src [^;]*www\.google\.com[^;]*\*\.doubleclick\.net/);
+    expect(csp).toMatch(/img-src [^;]*\*\.googletagmanager\.com/);
+  });
+
   it('allows the Meta pixel: fbevents.js host in script-src and the /tr beacon in img-src', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     const csp = await getCspHeaderValue();
