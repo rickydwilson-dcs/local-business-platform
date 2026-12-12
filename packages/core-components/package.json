@@ -9,6 +9,7 @@
     "./components/ui/footer": "./src/components/ui/footer.tsx",
     "./components/ui/services-overview": "./src/components/ui/services-overview.tsx",
     "./components/analytics/ConsentManager": "./src/components/analytics/ConsentManager.tsx",
+    "./components/analytics/CookieSettingsLink": "./src/components/analytics/CookieSettingsLink.tsx",
     "./components/analytics/Analytics": "./src/components/analytics/Analytics.tsx",
     "./components/analytics/AnalyticsDebugPanel": "./src/components/analytics/AnalyticsDebugPanel.tsx",
     "./components/ui/town-finder-section": "./src/components/ui/town-finder-section.tsx",

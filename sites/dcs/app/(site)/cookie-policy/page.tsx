@@ -18,6 +18,7 @@
  */
 
 import type { Metadata } from 'next';
+import { CookieSettingsLink } from '@platform/core-components/components/analytics/CookieSettingsLink';
 import Link from 'next/link';
 import { siteConfig } from '@/site.config';
 import { BUSINESS_EMAIL } from '@/lib/contact-info';
@@ -192,7 +193,13 @@ export default function CookiePolicyPage() {
         <h3>Consent banner</h3>
         <p>
           When you first visit our site, you can choose which cookie categories to accept using our
-          consent banner.
+          consent banner. You can review or change that choice at any time with the cookie icon at
+          the bottom left of every page, or{' '}
+          <CookieSettingsLink className="underline underline-offset-2 font-medium">
+            reopen cookie settings
+          </CookieSettingsLink>{' '}
+          here. Switching analytics or marketing cookies off takes effect immediately: the page
+          reloads without those scripts and we remove the related cookies we set.
         </p>
         <h3>Browser settings</h3>
         <p>Most browsers allow you to manage cookies through their settings:</p>

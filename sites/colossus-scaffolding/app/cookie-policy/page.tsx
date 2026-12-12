@@ -2,6 +2,7 @@ import Link from "next/link";
 import { absUrl } from "@/lib/site";
 import { Metadata } from "next";
 import { Breadcrumbs } from "@platform/core-components";
+import { CookieSettingsLink } from "@platform/core-components/components/analytics/CookieSettingsLink";
 import { PHONE_DISPLAY, BUSINESS_EMAIL, ADDRESS } from "@/lib/contact-info";
 import { siteConfig } from "@/site.config";
 
@@ -346,7 +347,13 @@ export default function CookiePolicyPage() {
                     <li>Accept all cookies for the best experience</li>
                     <li>Reject optional cookies (analytics and marketing)</li>
                     <li>Customize your preferences by cookie category</li>
-                    <li>Change your preferences at any time</li>
+                    <li>
+                      Change your preferences at any time with the cookie icon at the bottom left of
+                      every page, or <CookieSettingsLink>reopen cookie settings</CookieSettingsLink>{" "}
+                      here. Switching analytics or marketing cookies off takes effect immediately:
+                      the page reloads without those scripts and we remove the related cookies we
+                      set.
+                    </li>
                   </ul>
                 </div>
 
