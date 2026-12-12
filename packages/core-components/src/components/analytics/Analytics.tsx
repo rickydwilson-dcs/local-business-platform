@@ -35,7 +35,6 @@ export function Analytics({
   const { consent, loading } = useConsent();
   const [scriptsLoaded, setScriptsLoaded] = useState({
     ga4: false,
-    facebook: false,
     googleAds: false,
   });
 
@@ -71,34 +70,19 @@ export function Analytics({
       page_referrer: document.referrer || undefined,
     });
 
-    if (process.env.NODE_ENV !== 'production' && debugMode) {
+    if (process.env.NODE_ENV !== "production" && debugMode) {
       console.log("GA4 initialized with ID:", gaId, "and initial page view sent");
     }
   }, [gaId, consent, debugMode]);
-
-  // Initialize Facebook Pixel
-  const initializeFacebookPixel = useCallback(() => {
-    if (!window.fbq || !facebookPixelId) return;
-
-    window.fbq("init", facebookPixelId, {
-      external_id: undefined, // Could be set to user ID if available
-    });
-
-    // Track initial page view
-    window.fbq("track", "PageView");
-
-    if (process.env.NODE_ENV !== 'production' && debugMode) {
-      console.log("Facebook Pixel initialized with ID:", facebookPixelId);
-    }
-  }, [facebookPixelId, debugMode]);
 
   // Initialize Google Ads
   const initializeGoogleAds = useCallback(() => {
     if (!window.gtag || !googleAdsId) return;
 
-    window.gtag("config", googleAdsId);
+    // Google Ads tags are addressed as AW-<id>, matching the script URL below
+    window.gtag("config", `AW-${googleAdsId}`);
 
-    if (process.env.NODE_ENV !== 'production' && debugMode) {
+    if (process.env.NODE_ENV !== "production" && debugMode) {
       console.log("Google Ads initialized with ID:", googleAdsId);
     }
   }, [googleAdsId, debugMode]);
@@ -118,16 +102,7 @@ export function Analytics({
       initializeGA4();
     }
 
-    // Initialize Facebook Pixel if consented and enabled
-    if (
-      consent.marketing &&
-      featureFlags.FEATURE_FACEBOOK_PIXEL &&
-      facebookPixelId &&
-      scriptsLoaded.facebook &&
-      window.fbq
-    ) {
-      initializeFacebookPixel();
-    }
+    // Facebook Pixel is initialised by its own inline snippet (see render below)
 
     // Initialize Google Ads if consented and enabled
     if (
@@ -139,17 +114,7 @@ export function Analytics({
     ) {
       initializeGoogleAds();
     }
-  }, [
-    consent,
-    featureFlags,
-    gaId,
-    facebookPixelId,
-    googleAdsId,
-    scriptsLoaded,
-    initializeGA4,
-    initializeFacebookPixel,
-    initializeGoogleAds,
-  ]);
+  }, [consent, featureFlags, gaId, googleAdsId, scriptsLoaded, initializeGA4, initializeGoogleAds]);
 
   // Initialize analytics when consent is available
   useEffect(() => {
@@ -225,20 +190,29 @@ export function Analytics({
     return null;
   }
 
+  const ga4Active = Boolean(consent.analytics && featureFlags.FEATURE_GA4_ENABLED && gaId);
+  const adsActive = Boolean(consent.marketing && featureFlags.FEATURE_GOOGLE_ADS && googleAdsId);
+
   return (
     <>
-      {/* Google Analytics 4 */}
-      {consent.analytics && featureFlags.FEATURE_GA4_ENABLED && gaId && (
+      {/*
+        Shared gtag bootstrap. GA4 and Google Ads both run on gtag, so it is defined
+        whenever either is active. It used to live inside the GA4 branch, which left
+        Google Ads with no gtag at all unless the visitor had also allowed analytics.
+        gtag.js is loaded once (for whichever tag is active) and configures the other
+        by id, rather than being fetched twice.
+      */}
+      {(ga4Active || adsActive) && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${ga4Active ? gaId : `AW-${googleAdsId}`}`}
             strategy="afterInteractive"
             onLoad={() => {
-              setScriptsLoaded((prev) => ({ ...prev, ga4: true }));
+              setScriptsLoaded((prev) => ({ ...prev, ga4: true, googleAds: true }));
             }}
           />
           <Script
-            id="ga4-init"
+            id="gtag-init"
             strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
@@ -264,9 +238,6 @@ export function Analytics({
         <Script
           id="facebook-pixel"
           strategy="afterInteractive"
-          onLoad={() => {
-            setScriptsLoaded((prev) => ({ ...prev, facebook: true }));
-          }}
           dangerouslySetInnerHTML={{
             __html: `
               !function(f,b,e,v,n,t,s)
@@ -277,18 +248,9 @@ export function Analytics({
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init', ${JSON.stringify(facebookPixelId)});
+              fbq('track', 'PageView');
             `,
-          }}
-        />
-      )}
-
-      {/* Google Ads */}
-      {consent.marketing && featureFlags.FEATURE_GOOGLE_ADS && googleAdsId && (
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=AW-${googleAdsId}`}
-          strategy="afterInteractive"
-          onLoad={() => {
-            setScriptsLoaded((prev) => ({ ...prev, googleAds: true }));
           }}
         />
       )}

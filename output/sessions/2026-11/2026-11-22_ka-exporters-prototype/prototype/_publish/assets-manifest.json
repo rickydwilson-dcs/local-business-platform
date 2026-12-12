@@ -1,0 +1,145 @@
+{
+  "slug": "2026-11-22_ka-exporters-prototype",
+  "bucket": "local-business-platform",
+  "prefix": "prototypes/2026-11-22_ka-exporters-prototype/",
+  "publicBase": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev",
+  "totalBytes": 5788396,
+  "assets": [
+    {
+      "relativePath": "assets/img/hf/auction-pickup.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 458398,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/hf/crate-clock.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/crate-clock.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/crate-clock.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 325788,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/hf/pallet-wrap.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/pallet-wrap.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/pallet-wrap.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 439688,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/hf/wrap-painting.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/wrap-painting.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/wrap-painting.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 362515,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/blanket-wrapped.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/blanket-wrapped.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/blanket-wrapped.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 499515,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/container-hgv.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/container-hgv.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/container-hgv.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 356356,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/crew-wrapping.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crew-wrapping.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crew-wrapping.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 101046,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/depot-unit1.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/depot-unit1.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/depot-unit1.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 360887,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/fleet-three-vans.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/fleet-three-vans.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/fleet-three-vans.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 498588,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/forklift-container.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/forklift-container.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/forklift-container.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 307851,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/hgv-shed.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/hgv-shed.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/hgv-shed.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 324575,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/storage-bay.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 474867,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/storage-crates.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-crates.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-crates.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 411540,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/two-vans.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/two-vans.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/two-vans.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 128268,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/van-country-house.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/van-country-house.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/van-country-house.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 364304,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/vans-road.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/vans-road.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/vans-road.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 343003,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/logo/kae-logo.svg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg",
+      "contentType": "image/svg+xml",
+      "bytes": 31207,
+      "archive": false
+    }
+  ]
+}
