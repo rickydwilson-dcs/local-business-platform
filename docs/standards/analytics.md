@@ -143,8 +143,6 @@ The dialog is pre-ticked from the stored choice. Saving overwrites the cookie an
 
 Sites that render a consent banner need no layout change to get the icon, because it lives inside `ConsentManager` / `DcsConsentManager`. A site without a `ConsentManager` in its layout (currently `dch-automotive` and `dj-fox-electrical`) has no reopen control, so its cookie-policy page deliberately does not mention one; migrate the layout first, then add the policy text.
 
-**Known gap:** the pixel loads from `connect.facebook.net`, but no site's `next.config.ts` lists that host in `script-src` (base-template allows `*.facebook.com`, which does not cover `.net`), so the browser blocks the pixel script before it reaches the network. Observed in base-template's dev server; not checked against a production build. Withdrawal is unaffected, but marketing consent does not currently produce a working pixel on those sites.
-
 ### Site-Specific Presentation Forks
 
 `ConsentManager` is a shared component, but its visual design doesn't have to be. `sites/dcs/components/dcs-consent-manager.tsx` is a presentation-only fork: same consent state machine, storage, `useFocusTrap` hook and event dispatch as the shared component, restyled as a floating card with DCS's own brand colors instead of the shared full-width footer bar. Restyling one site's banner means forking the component into that site's own `components/` directory and swapping the import in its `layout.tsx` — never editing the shared `ConsentManager` for a single site's look, since every other site imports it too. This mirrors the same divergence pattern already used for `Header`/`Footer` (see "Self-contained sites" in root `CLAUDE.md`), just scoped to one component instead of a whole site.

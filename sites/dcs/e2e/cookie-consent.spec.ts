@@ -72,9 +72,8 @@ test.describe('Cookie consent withdrawal', () => {
 
     // Tracking loads after consent
     await expect.poll(() => requests.some((u) => /googletagmanager/.test(u))).toBe(true);
-    // The pixel is checked in the DOM, not on the wire: the shipped CSP allows
-    // *.facebook.com but the pixel loads from connect.facebook.net, so the browser
-    // blocks that fetch before it reaches the network layer.
+    // The pixel is checked through window.fbq rather than a network request, so the
+    // assertion does not depend on Meta's hosts being reachable from the test run.
     await expect
       .poll(() => page.evaluate(() => typeof (window as unknown as { fbq?: unknown }).fbq))
       .toBe('function');
