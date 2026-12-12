@@ -45,6 +45,13 @@ describe('tgk CSP', () => {
     });
   }
 
+  it('allows the Meta pixel: fbevents.js host in script-src and the /tr beacon in img-src', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    const csp = await getCspHeaderValue();
+    expect(csp).toMatch(/script-src [^;]*\*\.facebook\.net/);
+    expect(csp).toMatch(/img-src [^;]*\*\.facebook\.com/);
+  });
+
   it("includes 'unsafe-eval' in script-src only in development", async () => {
     vi.stubEnv('NODE_ENV', 'development');
     expect(await getCspHeaderValue()).toContain("'unsafe-eval'");
