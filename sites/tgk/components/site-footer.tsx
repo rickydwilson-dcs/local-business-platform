@@ -36,6 +36,7 @@ export interface SiteFooterProps {
   quoteHref: string;
   towns: FooterTown[];
   instagram?: string;
+  facebook?: string;
   kingsFamily: KingsFamilyMember[];
   copyright: string;
   disclaimer: string;
@@ -66,6 +67,7 @@ export function SiteFooter({
   quoteHref,
   towns,
   instagram,
+  facebook,
   kingsFamily,
   copyright,
   disclaimer,
@@ -87,6 +89,11 @@ export function SiteFooter({
             {instagram && (
               <a className="f-mail" href={instagram} rel="noopener">
                 Instagram
+              </a>
+            )}
+            {facebook && (
+              <a className="f-mail" href={facebook} rel="noopener">
+                Facebook
               </a>
             )}
             <address>

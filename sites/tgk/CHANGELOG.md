@@ -4,6 +4,20 @@ Site-level history for `sites/tgk`. Platform-level changes are in the root `CHAN
 
 ---
 
+## 2026-12-06
+
+### Changed
+
+- **The old Mad Graphics / Mad Group name is gone from the site**, at the client's request. The
+  footer copyright reads "The Graphic Kings. All rights reserved." and the About page no longer
+  says the business was renamed.
+- **Three "Our work" photos removed (80 down to 77)** because they show Mad Group branding:
+  `Bz3b-pqhWHw`, `BJnMjNuAU0P` and `BUKWnbuF9__` (the last is a "Design & Print" decal carrying the
+  old number, not confirmed to say MAD). The files are still in R2. The prototype-comparison tests
+  now allow exactly these differences.
+- **Social links updated.** Instagram is `thegraphickings.co.uk`; the Facebook page is new, in the
+  footer and the schema `sameAs`.
+
 ## 2026-12-05
 
 ### Performance

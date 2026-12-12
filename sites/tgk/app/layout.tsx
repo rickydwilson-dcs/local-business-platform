@@ -91,6 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           quoteHref={siteConfig.cta.primary.href}
           towns={towns}
           instagram={siteConfig.business.socialMedia.instagram}
+          facebook={siteConfig.business.socialMedia.facebook}
           kingsFamily={footer.kingsFamily ?? []}
           copyright={footer.copyright}
           disclaimer={footer.disclaimer ?? ''}

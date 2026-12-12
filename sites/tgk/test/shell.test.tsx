@@ -65,7 +65,8 @@ const route = (href: string) =>
         .replace(/\.html$/, '')
         .replace(/^(?!\/|https?:|tel:|mailto:)/, '/');
 
-const INSTAGRAM = 'https://www.instagram.com/mad_graphicssussex/';
+const INSTAGRAM = 'https://www.instagram.com/thegraphickings.co.uk/';
+const FACEBOOK = 'https://www.facebook.com/Thegraphickings.co.uk';
 
 function renderHeader() {
   return render(
@@ -92,6 +93,7 @@ async function renderFooter() {
       quoteHref={siteConfig.cta.primary.href}
       towns={towns}
       instagram={siteConfig.business.socialMedia.instagram}
+      facebook={siteConfig.business.socialMedia.facebook}
       kingsFamily={f.kingsFamily ?? []}
       copyright={f.copyright}
       disclaimer={f.disclaimer ?? ''}
@@ -232,6 +234,13 @@ describe('SiteFooter matches the prototype footer', () => {
     expect(norm(ig?.textContent)).toBe('Instagram');
   });
 
+  it('Facebook link', async () => {
+    const { container } = await renderFooter();
+    const fb = container.querySelector(`a[href="${FACEBOOK}"]`);
+    expect(fb).not.toBeNull();
+    expect(norm(fb?.textContent)).toBe('Facebook');
+  });
+
   it('Kings family row: heading, labels, hrefs and logos', async () => {
     const { container } = await renderFooter();
     expect(texts(container, '.kings-h')).toEqual(texts(pFooter, '.kings-h'));
@@ -270,7 +279,14 @@ describe('SiteFooter matches the prototype footer', () => {
   it('legal row, DCS credit and the AI-imagery disclaimer', async () => {
     const { container } = await renderFooter();
     const legal = texts(container, '.legal span');
-    expect(legal[0]).toBe(norm(pFooter.querySelector('.legal span')?.textContent));
+    // The prototype reads "... Formerly Mad Graphics."; the client asked for that reference to go
+    // (December 2026), so the only difference allowed is that sentence becoming "All rights reserved."
+    expect(legal[0]).toBe(
+      norm(pFooter.querySelector('.legal span')?.textContent).replace(
+        'Formerly Mad Graphics.',
+        'All rights reserved.'
+      )
+    );
     expect(legal[1]).toBe('This site uses AI-generated imagery.');
     // Privacy and cookie policy links sit in their own <nav> so the two spans keep their places.
     const legalLinks = [...container.querySelectorAll('.legal nav.legal-links a')].map((a) => [

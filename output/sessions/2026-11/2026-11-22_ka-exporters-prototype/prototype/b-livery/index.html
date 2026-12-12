@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>K.A. Exporters — Direction B: Livery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2D3077;--ink:#101238;--red:#E30613;--sky:#E8ECFA;--wrap:1260px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.h{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.98}
+header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dfe3f3}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+.bar img{height:48px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
+nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.tel{background:var(--navy);color:#fff;font-weight:600;padding:12px 20px;border-radius:99px;text-decoration:none;font-size:14px}
+section{min-height:100svh;display:flex;align-items:center;padding:98px 0 40px;position:relative}
+/* hero: livery slab */
+.hero{overflow:hidden}
+.slab{position:absolute;inset:0 38% 0 0;background:var(--navy);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.slab::after{content:"";position:absolute;inset:0;background:var(--red);clip-path:polygon(88.5% 0,90.5% 0,72.5% 100%,70.5% 100%);opacity:0}
+.stripe{position:absolute;top:0;bottom:0;left:0;width:62%;pointer-events:none}
+.stripe i{position:absolute;top:0;bottom:0;width:14px;background:var(--red);transform:skewX(-10deg);left:calc(62% - 78px)}
+.hg{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(44px,min(6vw,9.6vh),92px);color:#fff;max-width:9.5ch}
+.hero h1 b{color:#fff;position:relative;white-space:nowrap}
+.hero h1 b::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.1em;background:var(--red)}
+.hero .lede{color:#dfe3ff;font-size:18px;max-width:430px;margin:22px 0 28px}
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.r{background:var(--red);color:#fff}.btn.w{background:#fff;color:var(--navy)}.btn.n{background:var(--navy);color:#fff}
+.photos{position:relative;height:min(70svh,620px)}
+.photos figure{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(16,18,56,.28);background:#ccd}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.p1{left:8%;top:0;width:58%;height:78%}
+.p2{right:0;top:14%;width:42%;height:40%}
+.p3{right:6%;bottom:0;width:48%;height:38%}
+.photos figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--navy);font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px}
+/* operation bento */
+.op{background:var(--sky)}
+.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:24px}
+.top h2{font-size:clamp(38px,4.2vw,60px);color:var(--navy);max-width:14ch}
+.top p{max-width:420px;font-size:15px;opacity:.8}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:12px;height:min(54vh,500px)}
+.b{position:relative;border-radius:14px;overflow:hidden;background:var(--navy);color:#fff}
+.b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,18,56,.85),transparent 50%)}
+.b span{position:absolute;left:16px;bottom:14px;z-index:1;font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;line-height:1.05}
+.b small{display:block;font-family:Inter;font-weight:400;font-size:12px;opacity:.85;margin-top:3px}
+.b1{grid-column:1/4;grid-row:1/3}.b2{grid-column:4/6}.b3{grid-column:6/7}.b4{grid-column:4/5}.b5{grid-column:5/7}
+/* services list with thumbs */
+.sv{background:#fff}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.item{display:grid;grid-template-columns:38px 1fr 120px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #c9cfe9;text-decoration:none}
+.item:hover{background:var(--sky)}
+.item .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;color:var(--red);padding-left:8px}
+.item h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(20px,2vw,27px);color:var(--navy);letter-spacing:-.01em}
+.item p{font-size:13.5px;opacity:.78;margin-top:3px}
+.item img{width:120px;height:70px;object-fit:cover;border-radius:8px;display:block}
+.il{font-size:10px;background:var(--red);color:#fff;padding:2px 7px;border-radius:99px;margin-left:8px;vertical-align:middle;letter-spacing:.06em;text-transform:uppercase;font-family:Inter;font-weight:600}
+/* runs */
+.runs{background:var(--navy);color:#fff}
+.rg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.runs h2{font-size:clamp(38px,4.6vw,66px)}
+.runs p.t{margin:20px 0 26px;opacity:.88;max-width:430px}
+.sheet{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden}
+.sheet header{all:unset;display:flex;justify-content:space-between;padding:14px 22px;background:var(--red);color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.sheet li{list-style:none;display:grid;grid-template-columns:92px 1fr auto;gap:14px;padding:14px 22px;border-top:1px solid #e1e5f5;font-size:15px;align-items:center}
+.sheet li:first-of-type{border-top:0}
+.sheet li b{font-family:'Bricolage Grotesque';font-weight:800;color:var(--navy)}
+.sheet li em{font-style:normal;font-size:11px;background:var(--sky);color:var(--navy);padding:3px 10px;border-radius:99px;font-weight:600}
+.sheet small{display:block;padding:12px 22px;font-size:11px;opacity:.6;border-top:1px solid #e1e5f5}
+/* end */
+.fin{background:#fff}
+.fg{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.fg h2{font-size:clamp(36px,4.4vw,60px);color:var(--navy);margin-bottom:18px}
+.fg p{margin-bottom:14px;max-width:520px;opacity:.88}
+.card{background:var(--navy);color:#fff;padding:34px;border-radius:16px}
+.card h3{font-size:32px;margin-bottom:16px}
+.card dl{display:grid;grid-template-columns:76px 1fr;gap:12px;font-size:15px;margin-bottom:22px}
+.card dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;padding-top:3px}
+.card a{font-weight:600;text-decoration:none}
+.todo{background:#fff3b0;color:#4a3d00;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:500}
+footer{background:var(--ink);color:#fff;padding:20px 0;font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.85}
+@media(max-width:900px){.list{grid-template-columns:1fr}section{min-height:auto}.slab{inset:0;clip-path:none}.hg,.rg,.fg{grid-template-columns:1fr}.photos{height:60vw}nav{display:none}.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.b{aspect-ratio:4/3}.b1,.b2,.b3,.b4,.b5{grid-column:auto;grid-row:auto}.item{grid-template-columns:1fr;gap:6px}.item img{width:100%;height:120px}.top{flex-direction:column;align-items:start}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a href="#"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg" alt="K.A. Exporters"></a>
+ <nav><ul><li><a href="services.html">Services</a></li><li><a href="runs.html">On the road</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+ <a class="tel" href="tel:+447738726774">07738 726774</a>
+</div></header>
+
+<section class="hero">
+ <div class="slab"></div><div class="stripe"><i></i></div>
+ <div class="wrap hg">
+  <div>
+   <h1 class="h">We move <b>antiques</b> across the UK &amp; Europe.</h1>
+   <p class="lede">Auction collections, antique fairs, crating, containers and storage, run from our own depot in Pevensey.</p>
+   <a class="btn r" href="contact.html">Get a quote</a> <a class="btn w" href="runs.html">Where our vans are</a>
+  </div>
+  <div class="photos">
+   <figure class="p1"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/depot-unit1.jpg" alt="K.A. Exporters depot"><figcaption>Our depot, Pevensey</figcaption></figure>
+   <figure class="p2"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/fleet-three-vans.jpg" alt="Three K.A. Exporters vans"><figcaption>The vans</figcaption></figure>
+   <figure class="p3"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/container-hgv.jpg" alt="Container being delivered to the depot"><figcaption>Container shipping</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sv" id="services"><div class="wrap">
+ <div class="top"><h2 class="h">What we do</h2><p>Eight services, one team. <span class="todo">Service pages to be built</span></p></div>
+ <div class="list">
+  <a class="item" href="service-auction-collections.html"><span class="n">01</span><div><h3>Auction collections<span class="il">Illustrative</span></h3><p>Bought online or in the room, collected and delivered.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg" alt=""></a>
+  <a class="item" href="service-uk-europe-transport.html"><span class="n">02</span><div><h3>UK &amp; Europe transport</h3><p>Regular runs, including Belgium and France.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/van-country-house.jpg" alt=""></a>
+  <a class="item" href="service-container-packing.html"><span class="n">03</span><div><h3>Container packing</h3><p>20ft to 40ft, packed for shipping worldwide.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/forklift-container.jpg" alt=""></a>
+  <a class="item" href="service-crating.html"><span class="n">04</span><div><h3>Crating<span class="il">Illustrative</span></h3><p>Bespoke wooden crates for valuable pieces.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/crate-clock.jpg" alt=""></a>
+  <a class="item" href="service-fine-art-packing.html"><span class="n">05</span><div><h3>Fine art packing<span class="il">Illustrative</span></h3><p>Paintings, mirrors and delicate pieces, protected.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/wrap-painting.jpg" alt=""></a>
+  <a class="item" href="service-palletised-loads.html"><span class="n">06</span><div><h3>Palletised loads<span class="il">Illustrative</span></h3><p>Wrapped and secured for freight. <span class="todo">confirm</span></p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/pallet-wrap.jpg" alt=""></a>
+  <a class="item" href="service-storage.html"><span class="n">07</span><div><h3>Storage</h3><p>Clean, dry warehouse storage in Pevensey.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg" alt=""></a>
+  <a class="item" href="service-removals-clearances.html"><span class="n">08</span><div><h3>Removals &amp; clearances</h3><p>Full or part house clearances and removals.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/blanket-wrapped.jpg" alt=""></a>
+ </div>
+</div></section>
+<section class="op" id="operation"><div class="wrap">
+ <div class="top"><h2 class="h">Full service, start to finish</h2><p>Vans, a depot, containers and crews who wrap and load every day. <span class="todo">Confirm fleet size before stating a number</span></p></div>
+ <div class="bento">
+  <div class="b b1"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/forklift-container.jpg" alt="Forklift loading a container"><span>Container loading<small>20ft and 40ft, packed and braced</small></span></div>
+  <div class="b b2"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/two-vans.jpg" alt="Two vans"><span>Vans on the road<small>London, Midlands, West Country, Scotland, Europe</small></span></div>
+  <div class="b b3"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crew-wrapping.jpg" alt="Crew wrapping furniture"><span>Our crews</span></div>
+  <div class="b b4"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-crates.jpg" alt="Storage crates"><span>Storage</span></div>
+  <div class="b b5"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/hgv-shed.jpg" alt="HGV at the depot"><span>HGV container deliveries<small>Straight into the depot</small></span></div>
+ </div>
+</div></section>
+
+<section class="runs" id="runs"><div class="wrap rg">
+ <div>
+  <h2 class="h">Where our vans are this week</h2>
+  <p class="t">We announce our routes in advance, often with space on the way back. If it's on our route, we can collect it. <span class="todo">Build: daily Instagram feed, hidden when stale</span></p>
+  <a class="btn w" href="contact.html">Ask about a route</a>
+ </div>
+ <div class="sheet">
+  <header><span>This week</span><span>Sample data</span></header>
+  <ul>
+   <li><b>Mon–Tue</b><span>Liverpool, Leeds, Peterborough, Nottingham</span><em>UK run</em></li>
+   <li><b>Wed</b><span>Edinburgh auction, back via the A1</span><em>Space available</em></li>
+   <li><b>Thu</b><span>Ardingly Antiques &amp; Collectors Fair</span><em>Fair</em></li>
+   <li><b>Fri</b><span>London, inside the M25</span><em>London</em></li>
+   <li><b>Monthly</b><span>Belgium and France</span><em>Europe</em></li>
+  </ul>
+  <small>Illustrative: adapted from real @kaexporters Instagram posts. Not a live schedule.</small>
+ </div>
+</div></section>
+
+<section class="fin" id="about"><div class="wrap fg">
+ <div>
+  <h2 class="h">Run by people from the antiques trade</h2>
+  <p>K.A. Exporters Ltd was established in 2006. The founders spent more than thirty years buying and selling quality antiques internationally before setting it up, so they know how a piece should be handled.</p>
+  <p>We've shipped to Japan, Korea, America, Australia and India, and move antiques and fine art around the UK every week. <span class="todo">Client to confirm experience wording</span></p>
+ </div>
+ <div class="card" id="contact">
+  <h3 class="h">Ask for a quote</h3>
+  <dl><dt>Phone</dt><dd><a href="tel:+447738726774">07738 726774</a><br><a href="tel:+447561711366">07561 711366</a></dd>
+  <dt>Email</dt><dd><a href="mailto:info@kaexporters.co.uk">info@kaexporters.co.uk</a></dd>
+  <dt>Depot</dt><dd>Unit 1, Lapwing Business Park, Wartling Road, Pevensey, East Sussex BN24 5BW</dd></dl>
+  <a class="btn r" href="tel:+447738726774">Call us</a>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© K.A. Exporters Ltd. Prototype for review, not live. "Illustrative" images are AI-generated.</span><span>Website by Digital Consulting Services Limited</span></div></footer>
+</body>
+</html>
