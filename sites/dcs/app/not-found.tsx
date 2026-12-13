@@ -99,7 +99,9 @@ export default function NotFound() {
         <h2 className="res">Try one of these.</h2>
 
         <div className="work">
-          {PRIMARY_LINKS.map((link) => {
+          {/* Only the design's six routes have 404 copy; site additions such as
+              /plugins are in the nav and footer but not in this prototype list. */}
+          {PRIMARY_LINKS.filter((link) => ROUTE_META[link.label]).map((link) => {
             const copy = ROUTE_META[link.label];
             return (
               <Link key={link.href} className="row" href={link.href}>
