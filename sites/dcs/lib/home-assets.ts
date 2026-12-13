@@ -1,7 +1,7 @@
 /**
  * DCS homepage media — single source of truth for R2 asset URLs.
  *
- * These 18 URLs were produced by `tools/copy-dcs-home-assets.ts`, which copied
+ * The first 18 URLs were produced by `tools/copy-dcs-home-assets.ts`, which copied
  * 17 objects from the r9 prototype's R2 prefix
  * (`prototypes/2026-08-17_dcs-homepage-redesign/assets/`) to a production
  * prefix (`dcs/home/`) via server-side S3 CopyObject calls, plus one asset
@@ -92,6 +92,13 @@ export const HOME_ASSETS = {
   },
   'web-sector-office': {
     url: 'https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/dcs/home/img/web/sector-office.jpg',
+    contentType: 'image/jpeg',
+  },
+  // Not from `copy-dcs-home-assets.ts`: uploaded directly on 2026-12-13 for the
+  // site-added WordPress plugins card (composed from real plugin UI renders).
+  // It is deliberately absent from that tool's recorded manifest.
+  'web-wordpress-plugins': {
+    url: 'https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/dcs/home/img/web/wordpress-plugins.jpg',
     contentType: 'image/jpeg',
   },
 } as const satisfies Record<string, HomeAsset>;
