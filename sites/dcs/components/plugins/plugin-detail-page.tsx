@@ -35,7 +35,7 @@ export function PluginDetailPage({ plugin }: { plugin: Plugin }) {
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/plugins">Plugins</Link>
+              <Link href="/projects#plugins">Work</Link>
             </li>
             <li>
               <span aria-current="page">{plugin.name}</span>

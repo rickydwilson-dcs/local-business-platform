@@ -7,10 +7,11 @@ import type { Metadata } from 'next';
 import { Schema } from '@platform/core-components';
 import { ProjectsListPage } from '@/components/projects/projects-list-page';
 import { getProjects, getTestimonials } from '@/lib/content';
+import { getPlugins } from '@/lib/plugins';
 import { absUrl } from '@/lib/site';
 import { siteConfig } from '@/site.config';
 
-export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Our Portfolio | Case Studies | ${siteConfig.business.name}`,
@@ -26,11 +27,15 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const [projects, testimonials] = await Promise.all([getProjects(), getTestimonials()]);
+  const [projects, testimonials, plugins] = await Promise.all([
+    getProjects(),
+    getTestimonials(),
+    getPlugins(),
+  ]);
 
   return (
     <>
-      <ProjectsListPage projects={projects} testimonials={testimonials} />
+      <ProjectsListPage projects={projects} testimonials={testimonials} plugins={plugins} />
 
       <Schema
         org={{

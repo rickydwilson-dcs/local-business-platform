@@ -10,9 +10,11 @@ import type { Metadata } from 'next';
 import type { SiteConfigSummary } from '@platform/core-components';
 import { Schema, type FAQItem, type AboutContent } from '@platform/core-components';
 import { SiteServiceDetailPage } from '@/components/pages/ServiceDetailPage';
+import { PluginExamples } from '@/components/plugins/plugin-examples';
 import { ServiceProse } from '@/components/services/service-prose';
 import { getServices, getService, getTestimonialsByService } from '@/lib/content';
 import { getImageUrl } from '@/lib/image';
+import { getPlugins } from '@/lib/plugins';
 import { absUrl } from '@/lib/site';
 import { siteConfig } from '@/site.config';
 import { PHONE_DISPLAY } from '@/lib/contact-info';
@@ -116,6 +118,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       }
     : null;
 
+  // The plugin service shows the plugins themselves as examples of the work.
+  const extraSection =
+    slug === 'wordpress-plugins' ? <PluginExamples plugins={await getPlugins()} /> : null;
+
   const heroImage = fm.hero?.image || fm.heroImage;
   const faqs = fm.faqs || [];
 
@@ -177,6 +183,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         faqs: fm.faqs,
       }}
       mdxContent={mdxContent}
+      extraSection={extraSection}
       breadcrumbs={breadcrumbItems}
       schemaNodes={schemaNodes}
     />

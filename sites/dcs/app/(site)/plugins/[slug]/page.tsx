@@ -60,7 +60,7 @@ export default async function PluginPage({ params }: { params: Promise<Params> }
         org={{ name: siteConfig.business.name, url: '/', logo: '/logo.svg' }}
         breadcrumbs={[
           { name: 'Home', url: '/' },
-          { name: 'Plugins', url: '/plugins' },
+          { name: 'Work', url: '/projects' },
           { name: plugin.name, url: `/plugins/${slug}` },
         ]}
         webpage={{

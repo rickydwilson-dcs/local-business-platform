@@ -70,7 +70,7 @@ export const metadata: Metadata = {
  *  is the prototype's own, keyed by label. */
 const ROUTE_META: Record<string, { meta: string; detail: string }> = {
   Work: { meta: 'Eleven builds', detail: 'With the story behind each one' },
-  Services: { meta: 'Six of them', detail: 'Websites, shops, SEO, management' },
+  Services: { meta: 'Seven of them', detail: 'Websites, shops, SEO, management' },
   Pricing: { meta: 'Published, in full', detail: 'Monthly or upfront' },
   Blog: { meta: 'Twenty-one posts', detail: 'Mostly about getting found' },
   About: { meta: 'One person', detail: 'Which is the whole point' },
@@ -99,9 +99,7 @@ export default function NotFound() {
         <h2 className="res">Try one of these.</h2>
 
         <div className="work">
-          {/* Only the design's six routes have 404 copy; site additions such as
-              /plugins are in the nav and footer but not in this prototype list. */}
-          {PRIMARY_LINKS.filter((link) => ROUTE_META[link.label]).map((link) => {
+          {PRIMARY_LINKS.map((link) => {
             const copy = ROUTE_META[link.label];
             return (
               <Link key={link.href} className="row" href={link.href}>
