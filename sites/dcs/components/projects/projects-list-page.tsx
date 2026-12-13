@@ -29,13 +29,17 @@ import { capitalise, numberWord } from '@/lib/project-sectors';
 import { PROJECT_CARDS, PROJECT_ORDER } from '@/lib/project-cards';
 import type { Project, Testimonial } from '@/lib/content';
 import { ProjectsFilterSection } from './projects-filter-section';
+import { PluginsSection } from '@/components/plugins/plugins-section';
+import type { Plugin } from '@/lib/plugins';
 
 export interface ProjectsListPageProps {
   projects: Project[];
   testimonials: Testimonial[];
+  /** Rendered as the `#plugins` band after the case-study grid. */
+  plugins?: Plugin[];
 }
 
-export function ProjectsListPage({ projects, testimonials }: ProjectsListPageProps) {
+export function ProjectsListPage({ projects, testimonials, plugins = [] }: ProjectsListPageProps) {
   const total = projects.length;
   const sectorCount = new Set(projects.map((p) => PROJECT_CARDS[p.slug]?.sector).filter(Boolean))
     .size;
@@ -121,6 +125,9 @@ export function ProjectsListPage({ projects, testimonials }: ProjectsListPagePro
 
         <ProjectsFilterSection projects={cards} />
       </section>
+
+      {/* ===== 2b. WORDPRESS PLUGINS — paper ===== */}
+      <PluginsSection plugins={plugins} />
 
       {/* ===== 3. TESTIMONIALS — aqua ===== */}
       {/* Rendered only when there is real feedback to show — the panel's copy

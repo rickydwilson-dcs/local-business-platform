@@ -42,7 +42,13 @@
 import Link from 'next/link';
 import type { ServiceDetailPageTemplateProps } from '@platform/core-components';
 import { CONTACT } from '@/components/home/home-data';
-import { SERVICE_CARDS, SERVICE_HERO_STATS, getServiceCardMeta } from '@/lib/service-card-meta';
+import type { ReactNode } from 'react';
+import {
+  SERVICE_CARDS,
+  SERVICE_HERO_STATS,
+  countWord,
+  getServiceCardMeta,
+} from '@/lib/service-card-meta';
 
 export interface ServiceTestimonial {
   text: string;
@@ -51,7 +57,7 @@ export interface ServiceTestimonial {
 }
 
 export interface SiteServiceDetailPageProps extends ServiceDetailPageTemplateProps {
-  /** The current service's own slug — needed to build "the other five" and
+  /** The current service's own slug — needed to build "the other N" and
    *  to look up this service's `SERVICE_CARDS` entry. Not part of the shared
    *  `ServiceDetailPageTemplateProps` (other sites' service pages have no
    *  such list), so it is added here rather than widening that shared type. */
@@ -70,6 +76,9 @@ export interface SiteServiceDetailPageProps extends ServiceDetailPageTemplatePro
    */
   heroHeading?: string;
   heroSubheading?: string;
+  /** Optional full-width content after the prose body (inside the white
+   *  section), e.g. the plugin example cards on /services/wordpress-plugins. */
+  extraSection?: ReactNode;
 }
 
 function ArrowIcon() {
@@ -109,6 +118,7 @@ export function SiteServiceDetailPage({
   testimonial,
   heroHeading,
   heroSubheading,
+  extraSection,
 }: SiteServiceDetailPageProps) {
   const meta = getServiceCardMeta(slug);
   const otherServices = SERVICE_CARDS.filter((c) => c.slug !== slug);
@@ -180,6 +190,7 @@ export function SiteServiceDetailPage({
             </blockquote>
           )}
         </article>
+        {extraSection}
       </section>
 
       {/* ===== 3. INCLUDED + QUESTIONS — ink =============================== */}
@@ -234,7 +245,7 @@ export function SiteServiceDetailPage({
       {/* ===== 4. THE OTHER FIVE SERVICES — aqua =========================== */}
       <section className="sec p--aqua" data-ground="aqua">
         <p className="eyeless">More services</p>
-        <h2 className="res">The other five.</h2>
+        <h2 className="res">The other {countWord(otherServices.length).toLowerCase()}.</h2>
         <p className="lead">
           Every one of them is something I already do for the sites I look after. Nothing here is a
           bolt-on somebody else delivers.

@@ -21,7 +21,7 @@ export const dynamic = 'force-static';
 // here.
 const PAGE_TITLE = `Services — ${siteConfig.business.name}`;
 const PAGE_DESCRIPTION =
-  'Six services, all delivered by one person: websites, local SEO, ongoing management, online shops, plain-English reporting and business email.';
+  'Seven services, all delivered by one person: websites, local SEO, ongoing management, online shops, custom WordPress plugins, plain-English reporting and business email.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

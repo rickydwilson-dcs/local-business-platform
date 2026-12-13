@@ -49,7 +49,6 @@ const INDEXABLE_STATIC_PATHS = new Set<string>([
   '/contact',
   '/cookie-policy',
   '/locations',
-  '/plugins',
   '/pricing',
   '/privacy-policy',
   '/projects',
@@ -393,5 +392,19 @@ describe('dcs indexability — opted-in sections indexable, everything else noin
       unexpected,
       `URLs in the sitemap that are not opted in (or are stale): ${JSON.stringify(unexpected)}`
     ).toEqual([]);
+  });
+
+  it('/plugins is a permanent redirect to the Work page, which carries the #plugins section', async () => {
+    const res = await fetch(`${BASE_URL}/plugins`, { redirect: 'manual' });
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe('/projects#plugins');
+
+    const work = await fetch(`${BASE_URL}/projects`);
+    expect(work.status).toBe(200);
+    const html = await work.text();
+    expect(html).toMatch(/<section[^>]*id="plugins"/);
+    for (const slug of pluginSlugs()) {
+      expect(html, `Work page does not link to /plugins/${slug}`).toContain(`/plugins/${slug}`);
+    }
   });
 });

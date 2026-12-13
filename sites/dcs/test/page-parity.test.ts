@@ -413,6 +413,10 @@ const TEST_SITE_CONFIG: SiteConfigSummary = {
   cta: { primary: { label: 'Get a free quote', href: '/contact' }, phone: { show: true } },
 };
 
+/** Services the site has that the approved design (six services) never had.
+ *  Declared so every count assertion stays exact rather than loosened. */
+const SITE_ADDED_SERVICE_SLUGS = ['wordpress-plugins'];
+
 describe('/services matches the approved design (prototype/services-list.html)', () => {
   const protoHtml = fs.readFileSync(SERVICES_LIST_PROTO_PATH, 'utf-8');
   const proto = new DOMParser().parseFromString(protoHtml, 'text/html').body;
@@ -459,7 +463,7 @@ describe('/services matches the approved design (prototype/services-list.html)',
     ).toEqual([]);
   });
 
-  it('renders exactly one <h1> and six .svccard entries, matching the prototype', async () => {
+  it('renders exactly one <h1> and the six prototype .svccard entries plus any site-added services', async () => {
     const protoH1 = protoMain.querySelectorAll('h1');
     expect(protoH1.length).toBe(1);
     const protoCards = protoMain.querySelectorAll('.svccard');
@@ -467,7 +471,12 @@ describe('/services matches the approved design (prototype/services-list.html)',
 
     const container = await renderPage();
     expect(container.querySelectorAll('h1').length).toBe(1);
-    expect(container.querySelectorAll('.svccard').length).toBe(6);
+    // The design has six services; the site has since added custom WordPress
+    // plugins (2026-12-13). Anything beyond the prototype's six must be a
+    // declared site addition, so an accidental extra card still fails.
+    expect(container.querySelectorAll('.svccard').length).toBe(
+      protoCards.length + SITE_ADDED_SERVICE_SLUGS.length
+    );
   });
 
   it('every .svccard links to a real /services/<slug> route', async () => {
@@ -640,10 +649,10 @@ describe('/services/web-design matches the approved design (prototype/service-de
     expect(quote!.querySelector('cite')?.textContent).toContain(testimonials[0].customerName);
   });
 
-  it('renders exactly 5 "other services" rows, none of them web-design itself', async () => {
+  it('renders every other service as a row (five design services plus site additions), none of them web-design itself', async () => {
     const container = await renderPage();
     const rows = [...container.querySelectorAll('.work .row')];
-    expect(rows.length).toBe(5);
+    expect(rows.length).toBe(5 + SITE_ADDED_SERVICE_SLUGS.length);
     for (const row of rows) {
       expect(row.getAttribute('href')).not.toBe('/services/web-design');
     }
