@@ -105,14 +105,17 @@ export type ServiceColor = 'ink' | 'magenta' | 'white' | 'navy' | 'aqua';
 
 export type ServiceMedia =
   | { kind: 'video'; video: HomeAssetName; poster: HomeAssetName }
-  | { kind: 'image'; image: HomeAssetName };
+  | { kind: 'image'; image: HomeAssetName }
+  /** A site-added card's own image, served from /public rather than R2. */
+  | { kind: 'static'; src: string };
 
 export interface ServiceCard {
   index: string;
   /**
-   * The `/services/<slug>` page this card opens. All six map 1:1 onto
+   * The `/services/<slug>` page this card opens. Each maps 1:1 onto
    * `content/services/*.mdx`; the labels below are the card's own, the paths
-   * are the site's routes.
+   * are the site's routes. The first six are the r9 design's; later cards are
+   * site additions (see `SITE_ADDED_SERVICE_TITLES` in `home-data.test.ts`).
    *
    * Until 2026-09-25 every one of these pointed at `#end` (the on-page contact
    * chapter) because the service pages did not exist when the homepage shipped.
@@ -185,6 +188,19 @@ export const SERVICES: ServiceCard[] = [
     linkLabel: 'How business email works →',
     color: 'white',
     media: { kind: 'image', image: 'web-sector-office' },
+  },
+  // Site addition (2026-12-13), not in the r9 design. The image is composed from real
+  // plugin UI renders and lives with the plugin showcase assets. Last in the stack, so the
+  // design's six keep their order and colour rhythm.
+  {
+    index: '07 — CUSTOM BUILDS',
+    href: '/services/wordpress-plugins',
+    title: 'WordPress plugins',
+    description:
+      'When an off-the-shelf plugin almost does the job, I build the one that fits. Lighter, easier to look after, and updated from your WordPress admin like any other.',
+    linkLabel: "See what I've built →",
+    color: 'ink',
+    media: { kind: 'static', src: '/plugins/wordpress-plugins-card.png' },
   },
 ];
 

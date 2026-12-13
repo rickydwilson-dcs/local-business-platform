@@ -18,18 +18,28 @@ const ARROW = (
   </svg>
 );
 
-export function PluginsCta() {
+interface PluginsCtaProps {
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+  label?: string;
+}
+
+export function PluginsCta({
+  eyebrow = 'Commission one',
+  heading = 'Need a WordPress plugin built for your site?',
+  lead = 'If an off-the-shelf plugin gets you most of the way there, tell us what is missing.',
+  label = 'Talk to us',
+}: PluginsCtaProps = {}) {
   return (
     <section className="sec p--ink" data-ground="ink" id="build-one">
       <div className="measure">
-        <p className="eyeless">Commission one</p>
-        <h2 className="res">Need a WordPress plugin built for your site?</h2>
-        <p className="lead">
-          If an off-the-shelf plugin gets you most of the way there, tell us what is missing.
-        </p>
+        <p className="eyeless">{eyebrow}</p>
+        <h2 className="res">{heading}</h2>
+        <p className="lead">{lead}</p>
         <div className="plug__cta">
           <Link className="btn" href="/contact">
-            Talk to us
+            {label}
             {ARROW}
           </Link>
         </div>
