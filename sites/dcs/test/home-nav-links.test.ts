@@ -82,16 +82,11 @@ describe('the homepage links into the inner pages', () => {
 
   it('links to every service page, from the service cards themselves', () => {
     const hrefs = homepageHrefs();
-    // The six cards map 1:1 onto the six routes in SERVICE_LINKS.
+    // Every service route, including site-added ones, has its own homepage card.
     const cardHrefs = SERVICES.map((s) => s.href);
     expect(new Set(cardHrefs).size, 'two service cards share an href').toBe(SERVICES.length);
 
-    // Services the site added after the homepage design (which has six cards)
-    // are reachable from the footer and /services, not from a homepage card.
-    const SITE_ADDED_SERVICE_HREFS = ['/services/wordpress-plugins'];
-    const missing = SERVICE_LINKS.filter(
-      (link) => !cardHrefs.includes(link.href) && !SITE_ADDED_SERVICE_HREFS.includes(link.href)
-    );
+    const missing = SERVICE_LINKS.filter((link) => !cardHrefs.includes(link.href));
     expect(
       missing.map((l) => l.href),
       'service pages not reachable from a homepage card'
