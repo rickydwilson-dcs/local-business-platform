@@ -34,13 +34,11 @@ export interface ChromeLink {
   href: string;
 }
 
-/** The primary routes, in the design's order (the six from the design plus
- *  `/plugins`, added after Services 2026-12-13). Used by the overlay nav
+/** The six primary routes, in the design's order. Used by the overlay nav
  *  and by the footer's "Pages" column. */
 export const PRIMARY_LINKS: readonly ChromeLink[] = [
   { label: 'Work', href: '/projects' },
   { label: 'Services', href: '/services' },
-  { label: 'Plugins', href: '/plugins' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -54,6 +52,7 @@ export const SERVICE_LINKS: readonly ChromeLink[] = [
   { label: 'Local SEO', href: '/services/local-seo' },
   { label: 'Ongoing management', href: '/services/monthly-management' },
   { label: 'eCommerce', href: '/services/ecommerce' },
+  { label: 'WordPress plugins', href: '/services/wordpress-plugins' },
   { label: 'Analytics & reporting', href: '/services/analytics' },
   { label: 'Google Workspace email', href: '/services/google-workspace' },
 ] as const;

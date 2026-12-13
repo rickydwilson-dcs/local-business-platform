@@ -147,6 +147,10 @@ const nextConfig: NextConfig = {
 
     return [
       { source: '/privacy-policy/', destination: '/privacy-policy', permanent: true },
+      // /plugins was an index page; plugins now live under Work. The /plugins/<slug>
+      // detail pages keep their URLs (the live update feed links to them).
+      { source: '/plugins', destination: '/projects#plugins', permanent: true },
+      { source: '/plugins/', destination: '/projects#plugins', permanent: true },
       { source: '/contact-us', destination: '/contact', permanent: true },
       { source: '/contact-us/', destination: '/contact', permanent: true },
       ...projectRedirects,
