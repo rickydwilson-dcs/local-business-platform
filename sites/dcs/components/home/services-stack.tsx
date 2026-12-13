@@ -1,6 +1,7 @@
 /**
  * The r9 prototype's services chapter — the `#services` chapter opener plus
- * the `.svcstack` of six `.svccard` cards. Ported class-name for class-name
+ * the `.svcstack` of `.svccard` cards (six from the design, plus a seventh
+ * site-added WordPress plugins card). Ported class-name for class-name
  * from lines 870-945 of
  * `output/sessions/2026-08/2026-08-17_dcs-homepage-redesign/prototype/r9-kota-level.html`.
  *
@@ -39,7 +40,7 @@ export function ServicesStack() {
           actually needs online.
         </h2>
         <p className="lead">
-          Six things. You need some of them, not all of them — and I&apos;ll tell you which.
+          Seven things. You need some of them, not all of them — and I&apos;ll tell you which.
         </p>
       </ChapterPanel>
 
@@ -64,6 +65,8 @@ export function ServicesStack() {
                   src={HOME_ASSETS[svc.media.video].url}
                   poster={HOME_ASSETS[svc.media.poster].url}
                 />
+              ) : svc.media.kind === 'static' ? (
+                <Image src={svc.media.src} alt="" fill sizes="100vw" loading="lazy" />
               ) : (
                 <Image
                   src={HOME_ASSETS[svc.media.image].url}

@@ -22,6 +22,40 @@ export const PLUGINS_MANIFEST_URL =
 
 export type PluginKind = 'general' | 'client-specific';
 
+export interface PluginRequirements {
+  /** Minimum WordPress version. */
+  requires: string;
+  tested: string;
+  php: string;
+  /** WooCommerce rows only appear for plugins that declare them. */
+  wc: string;
+  wcTested: string;
+}
+
+export interface PluginRelease {
+  version: string;
+  /** ISO date, only where git history gives a reliable one. */
+  date: string;
+  notes: string[];
+}
+
+export interface PluginScreen {
+  /** Same-origin path under /public/plugins/<slug>/. */
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+/** Extra public detail, present for general plugins only. */
+export interface PluginDetail {
+  requirements: PluginRequirements;
+  about: { problem: string; how: string; audience: string } | null;
+  featureGroups: { title: string; items: string[] }[];
+  compatibility: string[];
+  releases: PluginRelease[];
+  screens: PluginScreen[];
+}
+
 export interface Plugin {
   slug: string;
   name: string;
@@ -37,11 +71,69 @@ export interface Plugin {
   /** Same-origin paths under /public/plugins/<slug>/. */
   iconSrc: string;
   bannerSrc: string;
+  /** Null for plugins whose manifest entry carries no detail (client-specific builds). */
+  detail: PluginDetail | null;
 }
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const strs = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length > 0) : [];
+
+const isoDate = (v: unknown): string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+
+/** Parse the optional detail block. Anything malformed is dropped, never thrown. */
+function normaliseDetail(slug: string, r: Record<string, unknown>): PluginDetail | null {
+  const req = (
+    r.requirements && typeof r.requirements === 'object' ? r.requirements : null
+  ) as Record<string, unknown> | null;
+  const aboutRaw = (r.about && typeof r.about === 'object' ? r.about : null) as Record<
+    string,
+    unknown
+  > | null;
+  const groups = Array.isArray(r.featureGroups) ? r.featureGroups : [];
+  const releases = Array.isArray(r.releases) ? r.releases : [];
+  const screens = Array.isArray(r.screens) ? r.screens : [];
+  if (!req && !aboutRaw && !groups.length && !releases.length) return null;
+
+  const about =
+    aboutRaw && str(aboutRaw.problem) && str(aboutRaw.how) && str(aboutRaw.audience)
+      ? { problem: str(aboutRaw.problem), how: str(aboutRaw.how), audience: str(aboutRaw.audience) }
+      : null;
+
+  return {
+    requirements: {
+      requires: str(req?.requires),
+      tested: str(req?.tested),
+      php: str(req?.php),
+      wc: str(req?.wc),
+      wcTested: str(req?.wcTested),
+    },
+    about,
+    featureGroups: groups
+      .map((g) => {
+        const o = (g && typeof g === 'object' ? g : {}) as Record<string, unknown>;
+        return { title: str(o.title), items: strs(o.items) };
+      })
+      .filter((g) => g.title && g.items.length > 0),
+    compatibility: strs(r.compatibility),
+    releases: releases
+      .map((x) => {
+        const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+        return { version: str(o.version), date: isoDate(o.date), notes: strs(o.notes) };
+      })
+      .filter((x) => x.version && x.notes.length > 0),
+    screens: screens
+      .map((x) => {
+        const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+        const file = str(o.file);
+        // File names become URL segments: lowercase png only, no path separators.
+        if (!/^[a-z0-9][a-z0-9-]*\.png$/.test(file)) return null;
+        return { src: `/plugins/${slug}/${file}`, alt: str(o.alt), caption: str(o.caption) };
+      })
+      .filter((x): x is PluginScreen => x !== null && x.alt.length > 0),
+  };
+}
 
 /** Validate one manifest entry; returns null (entry dropped) if unusable. */
 function normalise(raw: unknown): Plugin | null {
@@ -65,6 +157,7 @@ function normalise(raw: unknown): Plugin | null {
     updated: /^\d{4}-\d{2}-\d{2}/.test(str(r.updated)) ? str(r.updated).slice(0, 10) : '',
     iconSrc: `/plugins/${slug}/icon-256x256.png`,
     bannerSrc: `/plugins/${slug}/banner-1544x500.png`,
+    detail: normaliseDetail(slug, r),
   };
 }
 

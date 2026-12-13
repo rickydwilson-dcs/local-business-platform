@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T02:25:27.634Z",
+  "generated": "2026-12-13T12:47:00.906Z",
   "host": "https://plugins.digitalconsultingservices.co.uk",
   "plugins": [
     {
@@ -17,9 +17,95 @@
         "A ready-made cookie table for your privacy policy"
       ],
       "version": "0.2.0",
-      "updated": "2026-12-13",
+      "updated": "2026-12-12",
       "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/icon-256x256.png",
-      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/banner-1544x500.png"
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/banner-1544x500.png",
+      "requirements": {
+        "requires": "5.8",
+        "tested": "6.7",
+        "php": "7.4"
+      },
+      "about": {
+        "problem": "UK and EU sites need to ask before setting analytics or marketing cookies, but many consent plugins are heavy, break behind page caching, or quietly load tracking scripts before the visitor has agreed.",
+        "how": "A small banner lets visitors accept all, reject optional cookies or choose by category. Analytics and marketing scripts are registered with the plugin and only load after the visitor consents, and they stop again if consent is withdrawn. The banner is built in the browser, so every visitor receives identical page HTML and it is safe behind any cache.",
+        "audience": "Business and shop sites that run analytics or advertising tags and want a straightforward, fast consent banner. It is a tool for compliance, not legal advice: what counts as essential is the site owner's decision."
+      },
+      "featureGroups": [
+        {
+          "title": "For visitors",
+          "items": [
+            "Accept all, reject optional, or choose by category",
+            "A small floating icon lets visitors change or withdraw their choice at any time",
+            "The banner stays out of the way on your privacy and cookie policy pages"
+          ]
+        },
+        {
+          "title": "For the site owner",
+          "items": [
+            "Works out of the box, with settings for your policy pages, icon position and wording",
+            "A shortcode adds a Cookie settings button anywhere, such as the footer",
+            "A ready-made cookie table for your cookie policy",
+            "WooCommerce cookies are listed automatically on shops, and payment cookies when WooCommerce Payments is active",
+            "Changing the policy version asks returning visitors again"
+          ]
+        },
+        {
+          "title": "Consent and speed",
+          "items": [
+            "Optional scripts are not loaded, or even referenced in the page, until the visitor agrees",
+            "Tracking cookies are removed when a visitor withdraws consent",
+            "Identical HTML for every visitor, so it works with full-page caching",
+            "No external services and no dependencies"
+          ]
+        }
+      ],
+      "compatibility": [
+        "Works with any theme and page builder",
+        "Listings for WooCommerce cookies appear automatically when WooCommerce is active; WooCommerce is not required",
+        "Google Consent Mode is not supported in this version"
+      ],
+      "releases": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-12",
+          "notes": [
+            "Updates now arrive in the WordPress admin like any other plugin, with auto-updates available."
+          ]
+        },
+        {
+          "version": "0.1.3",
+          "notes": [
+            "Visitors' choices can be reopened from a button or link anywhere on the site.",
+            "Fixed tracking cookies that could survive a withdrawal of consent."
+          ]
+        },
+        {
+          "version": "0.1.2",
+          "notes": ["Fixed WooCommerce Payments cookies not being listed."]
+        },
+        {
+          "version": "0.1.1",
+          "notes": [
+            "Payment and fraud-prevention cookies are listed when WooCommerce Payments is active."
+          ]
+        },
+        {
+          "version": "0.1.0",
+          "notes": ["First release."]
+        }
+      ],
+      "screens": [
+        {
+          "file": "consent-banner.png",
+          "alt": "The cookie banner with Reject all, Customise and Accept all buttons and links to the privacy and cookie policies",
+          "caption": "The banner: accept, reject or customise, with links to your policies."
+        },
+        {
+          "file": "consent-preferences.png",
+          "alt": "The cookie preferences dialog with an always-on Essential section and Analytics and Marketing switches",
+          "caption": "Visitors choose by category. Essential is always on."
+        }
+      ]
     },
     {
       "slug": "dcs-filter",
@@ -36,9 +122,106 @@
         "Filter sets are managed from the WordPress admin"
       ],
       "version": "0.7.0",
-      "updated": "2026-12-13",
+      "updated": "2026-12-12",
       "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/icon-256x256.png",
-      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/banner-1544x500.png"
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/banner-1544x500.png",
+      "requirements": {
+        "requires": "6.4",
+        "tested": "6.7",
+        "php": "7.4",
+        "wc": "9.0",
+        "wcTested": "9.5"
+      },
+      "about": {
+        "problem": "Big WooCommerce catalogues are hard to browse. Shoppers land on a category with hundreds of products and no quick way to narrow them, and the premium filter plugins that solve it tend to be heavy, slow the page down and cost a licence every year.",
+        "how": "You build named filter sets in the WordPress admin, choosing which product attributes appear and in what order. A shortcode drops the resulting bar onto any shop, category or archive page. Shoppers open a dropdown, tick what they want and apply. Each filtered view gets its own clean web address that can be bookmarked and shared, and filtered pages are kept out of search results so they don't compete with the main category page.",
+        "audience": "Shops with a large or varied catalogue, such as yarn, fabric, parts or components, that want a lighter, easier-to-maintain alternative to a premium filter plugin. Not aimed at small shops that only need a handful of categories."
+      },
+      "featureGroups": [
+        {
+          "title": "For shoppers",
+          "items": [
+            "A horizontal filter bar with a dropdown for each attribute",
+            "Filter by product attributes and by stock availability",
+            "Choose several values within one filter",
+            "Removable chips show what is currently applied, with a one-click reset",
+            "On phones and tablets the bar becomes a single Filter button that opens a slide-in drawer, with a count of what is applied"
+          ]
+        },
+        {
+          "title": "For the shop owner",
+          "items": [
+            "Filter sets are created and ordered in the WordPress admin, with no code",
+            "Give any filter a friendlier label for the bar",
+            "Different filter sets for different product branches, such as yarn, patterns and accessories",
+            "Switches a parent category from its subcategory grid to a product list while a filter is applied"
+          ]
+        },
+        {
+          "title": "Search and speed",
+          "items": [
+            "Filtered pages point back to the main category page and are marked so search engines don't index near-duplicates",
+            "Works with Rank Math, with a built-in fallback if it isn't installed",
+            "Every filtered view is a normal page, so it works with full-page caching",
+            "Light on the page, with no heavy front-end framework"
+          ]
+        }
+      ],
+      "compatibility": [
+        "Built for WooCommerce shop, category and archive pages",
+        "Placed with a shortcode, so it works in the block editor, a classic template or a page builder such as Breakdance",
+        "Designed to sit alongside Rank Math",
+        "Not a replacement for WooCommerce's own price slider or search"
+      ],
+      "releases": [
+        {
+          "version": "0.7.0",
+          "date": "2026-12-12",
+          "notes": [
+            "Updates now arrive in the WordPress admin like any other plugin, with auto-updates available."
+          ]
+        },
+        {
+          "version": "0.6.0",
+          "notes": [
+            "Any filter can now have its own display label, so long attribute names no longer get cut off in the dropdown."
+          ]
+        },
+        {
+          "version": "0.5.5",
+          "notes": [
+            "Tablets now get the same Filter button and drawer as phones, instead of a bar with truncated labels."
+          ]
+        },
+        {
+          "version": "0.5.2",
+          "notes": [
+            "A tidier filter bar: one control per filter instead of a box inside a box, and the bar stays on one line.",
+            "Apply and Clear buttons are styled to match the filters, whatever the theme does."
+          ]
+        },
+        {
+          "version": "0.5.0",
+          "notes": ["Mobile filter drawer, with a count of the filters applied."]
+        }
+      ],
+      "screens": [
+        {
+          "file": "filter-dropdown.png",
+          "alt": "The filter bar on a product category page, with the Brand dropdown open showing three brands, each with a product count",
+          "caption": "Each filter opens a dropdown of values, with a count of matching products."
+        },
+        {
+          "file": "filter-applied.png",
+          "alt": "The filter bar with two brands and one weight selected, shown as removable chips beneath the bar, alongside Apply and Clear filters buttons",
+          "caption": "Applied filters appear as removable chips, with Apply and Clear filters alongside."
+        },
+        {
+          "file": "filter-mobile-drawer.png",
+          "alt": "The mobile filter drawer, with Brand, Weight, Colour and Availability sections, a selected brand chip, and full-width Apply and Clear filters buttons",
+          "caption": "On phones and tablets the bar becomes a slide-in drawer."
+        }
+      ]
     },
     {
       "slug": "dcs-store-tweaks",
