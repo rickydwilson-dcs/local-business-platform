@@ -105,9 +105,7 @@ export type ServiceColor = 'ink' | 'magenta' | 'white' | 'navy' | 'aqua';
 
 export type ServiceMedia =
   | { kind: 'video'; video: HomeAssetName; poster: HomeAssetName }
-  | { kind: 'image'; image: HomeAssetName }
-  /** A site-added card's own image, served from /public rather than R2. */
-  | { kind: 'static'; src: string };
+  | { kind: 'image'; image: HomeAssetName };
 
 export interface ServiceCard {
   index: string;
@@ -190,7 +188,7 @@ export const SERVICES: ServiceCard[] = [
     media: { kind: 'image', image: 'web-sector-office' },
   },
   // Site addition (2026-12-13), not in the r9 design. The image is composed from real
-  // plugin UI renders and lives with the plugin showcase assets. Last in the stack, so the
+  // plugin UI renders and lives on R2 like the others. Last in the stack, so the
   // design's six keep their order and colour rhythm.
   {
     index: '07 — CUSTOM BUILDS',
@@ -200,7 +198,7 @@ export const SERVICES: ServiceCard[] = [
       'When an off-the-shelf plugin almost does the job, I build the one that fits. Lighter, easier to look after, and updated from your WordPress admin like any other.',
     linkLabel: "See what I've built →",
     color: 'ink',
-    media: { kind: 'static', src: '/plugins/wordpress-plugins-card.png' },
+    media: { kind: 'image', image: 'web-wordpress-plugins' },
   },
 ];
 
