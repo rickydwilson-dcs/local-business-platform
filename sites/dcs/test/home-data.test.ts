@@ -194,7 +194,7 @@ describe('sites/dcs/components/home/home-data.ts is a verbatim transcription of 
       expect(svc?.index).toBe('07 — CUSTOM BUILDS');
       expect(svc?.href).toBe('/services/wordpress-plugins');
       expect(svc?.linkLabel).toBe("See what I've built →");
-      expect(svc?.media).toEqual({ kind: 'static', src: '/plugins/wordpress-plugins-card.png' });
+      expect(svc?.media).toEqual({ kind: 'image', image: 'web-wordpress-plugins' });
     });
 
     it('every field appears verbatim in the prototype', () => {

@@ -65,8 +65,6 @@ export function ServicesStack() {
                   src={HOME_ASSETS[svc.media.video].url}
                   poster={HOME_ASSETS[svc.media.poster].url}
                 />
-              ) : svc.media.kind === 'static' ? (
-                <Image src={svc.media.src} alt="" fill sizes="100vw" loading="lazy" />
               ) : (
                 <Image
                   src={HOME_ASSETS[svc.media.image].url}
