@@ -14,6 +14,7 @@ import { siteConfig } from '@/site.config';
  * - /locations/sitemap.xml
  * - /blog/sitemap.xml
  * - /projects/sitemap.xml
+ * - /plugins/sitemap.xml
  */
 
 // Phase 5 (2026-09-18) of the inner-pages port opted /services, /locations,
@@ -26,6 +27,7 @@ const SITEMAP_PATHS = [
   '/locations/sitemap.xml',
   '/blog/sitemap.xml',
   '/projects/sitemap.xml',
+  '/plugins/sitemap.xml',
 ];
 
 async function discoverSitemaps(): Promise<string[]> {

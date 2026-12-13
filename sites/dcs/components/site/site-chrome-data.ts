@@ -34,11 +34,13 @@ export interface ChromeLink {
   href: string;
 }
 
-/** The six primary routes, in the design's order. Used by the overlay nav
+/** The primary routes, in the design's order (the six from the design plus
+ *  `/plugins`, added after Services 2026-12-13). Used by the overlay nav
  *  and by the footer's "Pages" column. */
 export const PRIMARY_LINKS: readonly ChromeLink[] = [
   { label: 'Work', href: '/projects' },
   { label: 'Services', href: '/services' },
+  { label: 'Plugins', href: '/plugins' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },

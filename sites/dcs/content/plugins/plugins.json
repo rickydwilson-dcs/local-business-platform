@@ -1,0 +1,101 @@
+{
+  "generated": "2026-12-13T02:25:27.634Z",
+  "host": "https://plugins.digitalconsultingservices.co.uk",
+  "plugins": [
+    {
+      "slug": "dcs-cookie-consent",
+      "name": "Cookie Consent",
+      "fullName": "DCS Cookie Consent",
+      "kind": "general",
+      "clients": [],
+      "headline": "Cookie consent that doesn't slow the page down",
+      "summary": "A fast, cache-friendly cookie banner and preference centre. Visitors choose what they accept, and analytics and marketing scripts stay switched off until they agree.",
+      "highlights": [
+        "Built to work with full-page caching, so it doesn't cost you speed",
+        "Optional scripts load only after a visitor consents",
+        "Visitors can change or withdraw their choice at any time",
+        "A ready-made cookie table for your privacy policy"
+      ],
+      "version": "0.2.0",
+      "updated": "2026-12-13",
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/banner-1544x500.png"
+    },
+    {
+      "slug": "dcs-filter",
+      "name": "Filter",
+      "fullName": "DCS Filter",
+      "kind": "general",
+      "clients": [],
+      "headline": "A faster way for shoppers to narrow a big catalogue",
+      "summary": "A clean filter bar for WooCommerce category and archive pages, built to replace a heavy premium filter plugin with something lighter and easier to look after.",
+      "highlights": [
+        "Drops into any archive page with a simple shortcode",
+        "Filtered pages have clean, shareable web addresses",
+        "Lightweight on the page, with no heavy front-end baggage",
+        "Filter sets are managed from the WordPress admin"
+      ],
+      "version": "0.7.0",
+      "updated": "2026-12-13",
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/banner-1544x500.png"
+    },
+    {
+      "slug": "dcs-store-tweaks",
+      "name": "Store Tweaks",
+      "fullName": "DCS Store Tweaks",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "headline": "The finishing touches an off-the-shelf plugin can't give you",
+      "summary": "A single plugin that carries a shop's storefront and admin refinements, replacing scattered theme code with something versioned, maintainable and easy to update.",
+      "highlights": [
+        "Replaces loose theme code with one maintainable plugin",
+        "One codebase with a separate profile for each store",
+        "Refinements to how products and prices are presented",
+        "Small admin improvements that save the team time"
+      ],
+      "version": "1.1.0",
+      "updated": "2026-12-13",
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-store-tweaks/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-store-tweaks/banner-1544x500.png"
+    },
+    {
+      "slug": "dcs-pim-bridge",
+      "name": "PIM Bridge",
+      "fullName": "DCS PIM Bridge",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "headline": "Keeps a shop in step with its product information system",
+      "summary": "The secure link between a WooCommerce store and the system that holds its product data, so the catalogue stays accurate without manual re-entry.",
+      "highlights": [
+        "A protected connection between the store and the source of truth",
+        "Keeps product data consistent as the catalogue grows",
+        "A trading-pause switch for when stock can't be promised",
+        "Built-in checks that flag problems inside WordPress"
+      ],
+      "version": "1.4.0",
+      "updated": "2026-12-13",
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-bridge/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-bridge/banner-1544x500.png"
+    },
+    {
+      "slug": "dcs-pim-audit",
+      "name": "PIM Audit",
+      "fullName": "DCS PIM Audit",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "headline": "A clear history of what changed in a catalogue",
+      "summary": "Records changes to products, such as price, stock and status, so an unexpected edit is easy to trace back to when and how it happened.",
+      "highlights": [
+        "Logs price, stock, status and category changes",
+        "Shows whether a change came from automation or a person",
+        "Sits quietly in the background and never gets in the way of saving products",
+        "Reads in WooCommerce's own log screen, no new tools to learn"
+      ],
+      "version": "1.1.0",
+      "updated": "2026-12-13",
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-audit/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-audit/banner-1544x500.png"
+    }
+  ]
+}

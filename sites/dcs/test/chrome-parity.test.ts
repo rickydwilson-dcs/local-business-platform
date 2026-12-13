@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { render } from '@testing-library/react';
 import React from 'react';
+import { PRIMARY_LINKS } from '@/components/site/site-chrome-data';
 
 /**
  * Golden-fixture parity gate for Phase 1 of the inner-pages port
@@ -24,6 +25,10 @@ import React from 'react';
  *     from the render
  *   - 0 elements compared
  */
+
+/** The six primary routes the approved design carries. Anything else in
+ *  PRIMARY_LINKS is a site addition (see the footer-map test). */
+const DESIGN_PRIMARY_HREFS = ['/projects', '/services', '/pricing', '/blog', '/about', '/contact'];
 
 const DESIGN_DIR = path.resolve(
   __dirname,
@@ -233,7 +238,15 @@ describe('sites/dcs (site) chrome matches the approved r9 design (_chrome.html)'
       heading: col.querySelector('.eyeless')!.textContent!.trim(),
       links: col.querySelectorAll('li a').length,
     }));
-    expect(shape).toEqual(protoShape);
+    // The site adds routes the design never had (currently just /plugins,
+    // 2026-12-13) to PRIMARY_LINKS, which feeds the "Pages" column. Allow
+    // exactly those extra links there and nowhere else, so the other three
+    // columns, every heading and the column count still match the prototype.
+    const siteAdded = PRIMARY_LINKS.filter((l) => !DESIGN_PRIMARY_HREFS.includes(l.href)).length;
+    const expected = protoShape.map((col) =>
+      col.heading === 'Pages' ? { ...col, links: col.links + siteAdded } : col
+    );
+    expect(shape).toEqual(expected);
   });
 
   it('the footer renders the prototype’s closing block and microcopy row', () => {

@@ -49,6 +49,7 @@ const INDEXABLE_STATIC_PATHS = new Set<string>([
   '/contact',
   '/cookie-policy',
   '/locations',
+  '/plugins',
   '/pricing',
   '/privacy-policy',
   '/projects',
@@ -62,6 +63,7 @@ const INDEXABLE_DYNAMIC_PATTERNS = new Set<string>([
   '/blog/[slug]',
   '/blog/category/[slug]',
   '/locations/[slug]',
+  '/plugins/[slug]',
   '/projects/[slug]',
   '/services/[slug]',
 ]);
@@ -155,10 +157,19 @@ function firstSlug(contentDir: string): string {
   return files[0]!.replace(/\.mdx$/, '');
 }
 
+// Plugin slugs come from the checked-in manifest snapshot (the live host is
+// not reachable from the test, so the build used the same snapshot).
+function pluginSlugs(): string[] {
+  const file = path.join(SITE_ROOT, 'content', 'plugins', 'plugins.json');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8')) as { plugins: { slug: string }[] };
+  return data.plugins.map((p) => p.slug);
+}
+
 function resolveDynamicPage(pagePath: string): string {
   if (pagePath === '/blog/[slug]') return `/blog/${firstSlug('blog')}`;
   if (pagePath === '/blog/category/[slug]') return `/blog/category/${TOPIC_ORDER[0]}`;
   if (pagePath === '/locations/[slug]') return `/locations/${firstSlug('locations')}`;
+  if (pagePath === '/plugins/[slug]') return `/plugins/${pluginSlugs()[0]}`;
   if (pagePath === '/projects/[slug]') return `/projects/${firstSlug('projects')}`;
   if (pagePath === '/services/[slug]') return `/services/${firstSlug('services')}`;
   throw new Error(`Unhandled dynamic route in indexability test: ${pagePath}`);
@@ -354,6 +365,9 @@ describe('dcs indexability — opted-in sections indexable, everything else noin
     }
     for (const slug of allSlugs('projects')) {
       expectedPageLocs.add(`${siteConfig.url}/projects/${slug}`);
+    }
+    for (const slug of pluginSlugs()) {
+      expectedPageLocs.add(`${siteConfig.url}/plugins/${slug}`);
     }
 
     const missing = [...expectedPageLocs].filter((loc) => !allPageLocs.has(loc));
