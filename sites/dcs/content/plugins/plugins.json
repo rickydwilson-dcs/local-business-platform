@@ -1,0 +1,308 @@
+{
+  "generated": "2026-12-13T02:08:03.638Z",
+  "host": "https://plugins.digitalconsultingservices.co.uk",
+  "plugins": [
+    {
+      "slug": "dcs-cookie-consent",
+      "name": "Cookie Consent",
+      "fullName": "DCS Cookie Consent",
+      "summary": "Lightweight, page-cache-safe cookie consent banner with a client-side consent record and a registry for optional analytics and marketing scripts.",
+      "kind": "general",
+      "clients": [],
+      "version": "0.2.0",
+      "requires": "5.8",
+      "requiresPhp": "7.4",
+      "tested": "6.7",
+      "updated": "2026-12-13 02:08:03",
+      "license": "GPL-2.0-or-later",
+      "tags": ["cookies", "consent", "privacy", "gdpr", "banner"],
+      "description": "DCS Cookie Consent prints one inert JSON config block in the footer and loads a small script and stylesheet. The banner is rendered in the browser, so the HTML is identical for every visitor and safe behind any page cache.\n\n* Nothing optional is emitted before consent. No scripts, inline bootstrap, pixels, preloads, preconnects or noscript fallbacks. Registered resources exist only as data in the JSON config and are injected by the script after the visitor consents.\n* The choice is stored client-side in the `analytics_consent` cookie (1 year) as `{\"analytics\":bool,\"marketing\":bool,\"functional\":true,\"timestamp\":ms,\"version\":\"1.0\"}`. PHP never reads it.\n* A cookie table shortcode lists the cookies your site sets. The WooCommerce Order Attribution (`sbjs_*`) cookies are listed as `marketing`: gate them behind marketing consent (the plugin expires them on withdrawal).\n* Defaults work with zero configuration. Settings are under Settings > Cookie Consent.\n\nGoogle Consent Mode is out of scope for v1. Use the `dcs_consent_config` filter if you need to alter the config.",
+      "changelog": [
+        {
+          "version": "0.2.0",
+          "notes": "* New: updates from the WordPress admin. The plugin now declares an `Update URI` and bundles a small updater, so new versions appear under Dashboard → Updates with \"View details\", and the Plugins screen offers Enable auto-updates. Nothing about the site is sent; the updater only reads a public `info.json`."
+        },
+        {
+          "version": "0.1.3",
+          "notes": "* New: `open-cookie-settings` event reopens the preferences dialog.\n* Fix: tracking cookies re-created by a tag's unload handler during withdrawal are now removed on the next page load."
+        },
+        {
+          "version": "0.1.2",
+          "notes": "* Fix: WooCommerce Payments detection now matches the real plugin file name, so its cookie rows are listed."
+        },
+        {
+          "version": "0.1.1",
+          "notes": "* Lists WooCommerce Payments payment and fraud-prevention cookies as essential when that plugin is active."
+        },
+        {
+          "version": "0.1.0",
+          "notes": "* Initial release."
+        }
+      ],
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/banner-1544x500.png",
+      "zip": "https://plugins.digitalconsultingservices.co.uk/dcs-cookie-consent/dcs-cookie-consent-0.2.0.zip",
+      "sha256": "1a3ce526d06d714ee25dd680a78cd66cab5a4ad1ed857ba293a2ee5b489c6774"
+    },
+    {
+      "slug": "dcs-filter",
+      "name": "Filter",
+      "fullName": "DCS Filter",
+      "summary": "Shortcode-driven horizontal attribute filter bar for WooCommerce archive pages. In-house replacement for YITH WooCommerce AJAX Product Filter Premium. Deployed to CPF + OMR.",
+      "kind": "general",
+      "clients": [],
+      "version": "0.7.0",
+      "requires": "6.4",
+      "requiresPhp": "7.4",
+      "tested": "6.7",
+      "updated": "2026-12-13 02:08:03",
+      "license": "GPL-2.0-or-later",
+      "tags": ["woocommerce", "filter", "attribute", "archive"],
+      "description": "Shortcode-driven horizontal attribute filter bar for WooCommerce archive pages. In-house replacement for YITH WooCommerce AJAX Product Filter Premium.\n\nUse the [dcs_filter_bar preset=\"…\"] shortcode inside a Breakdance template (or any WC archive layout) to render a horizontal row of collapsible attribute filters. Manage filter presets under WooCommerce → Filter Presets.\n\nFilter URL scheme matches YITH's verbatim (?filter_<short>=value) so existing bookmarks, share links, and crawler-cached URLs continue to work after cutover.\n\nCompanion shortcodes:\n\n* [dcs_active_filters] — chips for currently-applied filters, each removable.\n* [dcs_reset_filters label=\"Clear all\"] — single link back to the unfiltered archive.\n\nNo AJAX in v1 — full page reload on submit. SiteGround page cache caches each filtered URL for anonymous traffic.\n\nSource of truth is the dcs-wp-plugins repository.",
+      "changelog": [
+        {
+          "version": "0.7.0",
+          "notes": "* New: updates from the WordPress admin. The plugin now declares an `Update URI` and bundles a small updater, so new versions appear under Dashboard → Updates with \"View details\", and the Plugins screen offers Enable auto-updates. Nothing about the site is sent; the updater only reads a public `info.json`."
+        },
+        {
+          "version": "0.6.0",
+          "notes": "Preset attribute entries now accept an optional custom display label: `short:Custom Label` (e.g. `needle-diameter:Diameter`) in the admin \"Final order\" textarea. Overrides the taxonomy's own registered `singular_name` for that panel's heading only — the underlying slug, URL param, and query logic are unchanged. Added for the \"needles\" preset, whose taxonomy labels (\"Needle: Diameter\", \"Accessory: Type\", ...) were too long for the filter bar's dropdown width and got visually truncated. `stock_status` also accepts a custom label the same way. See `DCS_Filter_Presets::split_attribute_entry()`."
+        },
+        {
+          "version": "0.5.5",
+          "notes": "Mobile-drawer breakpoint raised from 768px to 991px, matching YITH's own modal breakpoint (and the `body.filters-in-modal` rule that 0.5.4 works around).\n\nWith the bar visible below 992px for the first time (see 0.5.4), the 769–991px band rendered six inline filters in ~860px: technically one line, but every label truncated to \"Bra…\", \"Colo…\", \"Button: S…\". A tablet visitor is better served by the same \"Filter\" CTA + drawer that phones get. The JS dropdown-flip guard moved to `(min-width: 992px)` to match."
+        },
+        {
+          "version": "0.5.4",
+          "notes": "Fixes a pre-existing breakage found while verifying the 0.5.3 restyle on a narrow viewport: **the filter bar was hidden outright below 992px on CPF**, and had been since the mobile drawer shipped in 0.5.0.\n\nYITH ships `@media (max-width: 991px) { body.filters-in-modal .yith-wcan-filters { display: none } }`, and CPF has the `filters-in-modal` body class set. Our bar borrows that class name, so it inherited the hide: no filters at all for tablet visitors (769–991px), and on phones the drawer's backdrop dimmed the page over a zero-width panel — the CTA appeared to do nothing. The bar now sets `display: block` at (0,3,0), above YITH's (0,2,1); the drawer and its open state were re-armoured to stay above that.\n\nVerified live at 420px after the fix: drawer slides in, panels stack as accordions with dividers, Apply full-width."
+        },
+        {
+          "version": "0.5.3",
+          "notes": "Follow-up to 0.5.2: the h4 reset did not actually win on a live CPF page, so the outer box, the 200px panel floor and the 300px dropdown survived the upgrade. Cause was specificity plus load order, measured live rather than assumed — YITH's stylesheet is enqueued AFTER ours, so an equal-weight selector loses:\n\n* `.yith-wcan-filters.horizontal:not(.filters-modal) .yith-wcan-filter` is (0,4,0) — `display:inline-block; min-width:200px; margin-bottom:8px`.\n* `…same… .filter-title.collapsable` is (0,6,0) — the 1px #d7d7d7 border, 4px radius, `margin-right:15px` and `10px 40px 10px 20px` padding that drew the outer box.\n* `…same… .filter-title.collapsable + .filter-content` is (0,7,0) — `min-width:300px`, `padding:20px` and its own border/radius on the dropdown.\n\nThe 0.5.2 reset selectors were (0,6,0), (0,4,0) and (0,2,0) respectively: one tie and two losses. Overrides now repeat our own class names to clear each weight — `.dcs-filter-bar.dcs-filter-bar.dcs-filter-bar .dcs-filter-panel.dcs-filter-panel` and so on, with the arithmetic written next to each block. Repeating our own classes rather than chaining YITH's keeps the armour valid even if the YITH class names are one day dropped from the markup, and makes it independent of stylesheet load order. The mobile drawer's panel and accordion-content rules were re-weighted to stay above the new desktop values.\n\nNet effect: one box per filter (the button), each panel exactly as wide as its own control, and the dropdown at the plugin's own 13rem floor instead of YITH's 300px."
+        },
+        {
+          "version": "0.5.2",
+          "notes": "Filter-bar restyle. No behaviour change to filtering, URLs or SEO handling — presentation only, plus one small JS addition for dropdown alignment.\n\n* **Fixes the double-bordered, double-chevron control on any site where YITH is still active.** The markup deliberately reuses YITH's class names so its stylesheet keeps cascading, but on CPF (verified live 2026-08-15) `shortcodes.css` styles the `<h4 class=\"filter-title\">` wrapper itself — 1px #d7d7d7 border, 10px 40px 10px 20px padding, 15px right margin and a background-image chevron at right:15px — on top of our own bordered `.dcs-filter-toggle` button and its CSS chevron. Every filter rendered as a box inside a box with two arrows. The `<button>` is now the only control and the `<h4>` is reset to a bare wrapper; the reset selectors carry six classes because YITH's most specific rule on that element is five, so we win regardless of stylesheet load order.\n* **The bar no longer wraps onto a second row.** YITH pinned each panel to `min-width: 200px`, so six filters plus Apply needed ~1,280px inside a 1,080px bar. Panels now size to their own label and shrink from there (`flex-wrap: nowrap`), ellipsising the label rather than wrapping the row. Verified one-line down to a 780px bar; below 769px the mobile drawer takes over as before.\n* **Apply and Clear are styled explicitly** instead of relying on the theme's `.button` class — on CPF that class is scoped to other containers, so the submit button was rendering as the raw browser default (2px outset border, #efefef fill). Both now match the filter controls' height.\n* **New `--dcs-filter-accent` / `--dcs-filter-border` / `--dcs-filter-border-hover` custom properties.** Accent defaults to a neutral `#111` (also used by the mobile CTA) rather than a brand colour, since the plugin runs on two stores with different palettes. Override per site with e.g. `--dcs-filter-accent: #7f3695;` in Customizer CSS.\n* **Dropdowns flip to right-aligned when they would spill past the bar.** Panels are now only as wide as their label, so a dropdown on one of the rightmost panels can be wider than its own panel; the JS measures on open and adds `.dcs-filter-content-flipped`. Desktop only — inside the mobile drawer the content is `position: static` and opens inline."
+        },
+        {
+          "version": "0.5.1",
+          "notes": "Security + WordPress-Coding-Standards hardening pass. No functional changes — same behaviour as 0.5.0 from a shopper / operator perspective. Specifically:\n\n* Admin preset save/delete path now sanitises `$_POST['preset_slug']`, `$_POST['preset_label']`, `$_POST['preset_attributes_text']`, `$_POST['preset_attributes_checkbox']` and `$_GET['preset_slug']` via `sanitize_text_field` / `sanitize_textarea_field` before they reach the custom slug normaliser. Was already nonce-guarded via `check_admin_referer` and capability-gated; this closes the gap that PHPCS flagged on the trip from POST through to `DCS_Filter_Presets::save()`.\n* Admin list view escapes `$new_url`, `$edit_url`, `$back_url` and the `$attr_pills` HTML at the point of output rather than at construction (so escaping is visible to a reviewer reading the echo line). `$checked` is now emitted via WordPress core's `checked()` helper instead of a hand-built string fragment.\n* `DCS_Filter_Active::base_url()` wraps `$_SERVER['REQUEST_URI']` in `wp_unslash()` + `sanitize_text_field()` before deriving the canonical archive URL.\n* The filter_* / query_type_* sidecar in dcs-filter.php now applies `wp_unslash()` + `sanitize_text_field()` to every value before writing it into `$GLOBALS['dcs_filter_request']` (defence in depth — downstream consumers also sanitise).\n* `DCS_Filter_Terms::get_stock_status_count()` and `count_terms_over_products()` now inline `$wpdb->prepare()` inside the `$wpdb->get_var()` / `$wpdb->get_results()` calls so the prepared statement is visible at the query point.\n* New `phpcs.xml.dist` ships in the plugin root with the project's ruleset (WordPress + WordPress-Extra minus the opinionated style sniffs that conflict with the codebase's 4-space / short-array / non-Yoda house style). Run `~/.composer/vendor/bin/phpcs` or `phpcbf` from the plugin directory for ongoing enforcement. `manage_woocommerce` is whitelisted as a known capability and `DCS_Filter_Presets::sanitize_slug` as a custom sanitiser.\n* phpcbf auto-fix pass applied across the whole plugin: ~2100 mechanical fixes (operator spacing, array brace spacing, function-call signatures, control-structure spacing). No semantic changes."
+        },
+        {
+          "version": "0.5.0",
+          "notes": "Phase 6: mobile filter drawer. On viewports ≤768px the inline horizontal filter bar is hidden and replaced with a single \"Filter\" CTA button (with a count badge showing how many filter terms are currently applied across all attributes). Tapping the CTA slides `.dcs-filter-bar` in from the right edge as a fixed full-height drawer; the attribute panels stack vertically and open inline as accordions instead of as floating dropdowns. Apply and Clear actions are full-width buttons at the bottom of the drawer. Close via the × button in the drawer header, tapping the dimmed backdrop, the Esc key, or Apply (which submits the form and full-reloads the page). Body scroll is locked while the drawer is open so background content doesn't scroll under finger drag. Hover-out auto-close on desktop is now gated behind `(hover: hover) and (pointer: fine)` so it doesn't fire on touch devices that synthesise mouseout on tap-release. Desktop layout is untouched — the mobile-only DOM (CTA button, close ×, backdrop) is `display: none` outside the breakpoint. Replicates the YITH WooCommerce AJAX Product Filter mobile flyout pattern so cutover doesn't change UX for mobile shoppers."
+        },
+        {
+          "version": "0.4.0",
+          "notes": "Phase 5: SEO guards. Faceted-navigation URLs (`?filter_brand=…&filter_yarn-weight=…`) expand the crawlable surface multiplicatively — N attributes with M terms each yields up to M^N near-duplicates of the unfiltered archive. Letting Googlebot / Amazonbot / Bingbot index them burns crawl budget and dilutes the canonical category page's authority. New class `DCS_Filter_SEO` sets `robots = noindex,nofollow` and a canonical pointing at the unfiltered archive whenever `dcs_filter_has_active()` is true. Both CPF and OMR run Rank Math, so we filter `rank_math/frontend/{robots,canonical}` directly. A WP-core fallback (`wp_robots` + a hand-emitted `<link rel=\"canonical\">` on `wp_head` priority 1) covers the brief window if Rank Math is ever deactivated; both fallback paths short-circuit when Rank Math is detected so we never emit duplicate tags."
+        },
+        {
+          "version": "0.3.15",
+          "notes": "Expand the v0.3.13 display-mode override to also intercept the per-category `display_type` term-meta, which wins over the global option when set. Also adds debug-log entries so `?dcs_debug=1` shows whether each display-mode hook fires and what it intercepted — useful for diagnosing widgets that bypass WC's display-mode pipeline entirely (in which case the Display-Conditions-on-two-widgets workaround is needed)."
+        },
+        {
+          "version": "0.3.14",
+          "notes": "Add `dcs_filter_current_category_matches($slug, $include_descendants = true)` helper for use in Breakdance \"Code (PHP)\" Display Conditions. Walks the current archive term and (optionally) its ancestors, returns true if any of them matches the given product-category slug. Lets the operator decide which filter-bar preset shortcode renders on which category branch (yarn vs patterns vs anything else) with one line of PHP per Display Condition. The HTTP-referer dynamic data source is NOT the right fit — that's the URL the visitor came from, often empty."
+        },
+        {
+          "version": "0.3.13",
+          "notes": "Make filters work on parent-category templates that normally show subcategories (e.g. `/l/wool-yarn/` rendering brand subcategories instead of yarn products). New class `DCS_Filter_Display_Mode` hooks `woocommerce_get_loop_display_mode` (and the underlying option reads as belt-and-braces) to return `''` (products only) when any filter is on the URL. Breakdance's Shop widget reads from `wc_get_loop_display_mode()` so it switches itself to product mode automatically — no template edit, no Display Condition wiring needed. When filters are cleared, the subcategory grid is back. v0.3.12's `dcs_filter_has_active()` helper and `body.dcs-filter-active` class are still available as escape hatches if any template needs finer control."
+        },
+        {
+          "version": "0.3.12",
+          "notes": "Add two helpers so Breakdance category templates can switch between subcategory grid and product loop based on whether filters are active. Global PHP function `dcs_filter_has_active()` returns true when any filter is on the URL — usable from a Breakdance \"Code (PHP)\" Display Condition. Body class `dcs-filter-active` applied to `<body>` automatically when any filter is on the URL — usable from CSS or any visibility condition that targets body classes. The previous filter layers (`pre_get_posts`, `posts_clauses`, `the_posts`) are unchanged; this release just exposes state so templates can change which loop element renders."
+        },
+        {
+          "version": "0.3.11",
+          "notes": "Diagnostic mode for debugging filter-not-narrowing reports. Append `?dcs_debug=1` to any URL (in addition to whatever filter params you already have) and the plugin appends a block of `<!-- DCS Filter Debug -->` HTML comments in the page source, showing the parsed sidecar, the active filters returned by the parser, the resolved taxonomies per filter, and a timeline of which hooks fired with what they saw and did. Lets us pinpoint in seconds whether the issue is sidecar parsing, taxonomy resolution, query targeting, or a query path that bypasses all three filter layers. Zero overhead when the `dcs_debug` URL param is absent."
+        },
+        {
+          "version": "0.3.10",
+          "notes": "Add a third filter layer at the very end of the query lifecycle — `the_posts` filter — that re-checks each returned post against active filters at PHP level. Acts as a final safety net for any query path that bypasses both `pre_get_posts` and `posts_clauses` (e.g. if a page builder swaps in a different query mechanism, or a future WC release moves where its query interception runs). Adjusts `found_posts`, `post_count`, and `$query->posts` so downstream pagination renders the right number. No behavioural change when the SQL hooks already narrowed correctly — the PHP check is a no-op in that case."
+        },
+        {
+          "version": "0.3.9",
+          "notes": "Panels now always render closed after Apply, regardless of how many of their terms are selected. Selected terms appear as small removable chips immediately below the panel's title; clicking the × on a chip removes just that one term. Replaces the previous auto-open-when-selected behaviour, which was distracting when a filter was active across multiple attributes. Panel root gets a `dcs-has-selected` class when any of its terms are active, so themes can style the title differently if desired."
+        },
+        {
+          "version": "0.3.8",
+          "notes": "Fix hover-out auto-close on Breakdance pages. The v0.3.7 implementation attached `mouseenter`/`mouseleave` listeners to each `.dcs-filter-panel` at DOMContentLoaded; on pages where Breakdance inserts the panels into the DOM after our script runs, the listeners never attached. Rewritten with document-level `mouseover`/`mouseout` event delegation so it works regardless of when panels appear. Per-panel pending-close timers in a WeakMap (so hovering panel B no longer cancels panel A's pending close). Forgiveness window bumped from 150ms to 300ms — the 4px CSS margin between a panel's title and its absolutely-positioned content was clipping the previous window when the cursor crossed it."
+        },
+        {
+          "version": "0.3.7",
+          "notes": "Open panels auto-close when the cursor leaves them. 150ms forgiveness window so accidentally clipping the panel edge doesn't slam it shut; mouseenter cancels a pending close. Click-to-open and click-outside-to-close behaviours retained."
+        },
+        {
+          "version": "0.3.6",
+          "notes": "Filter actually narrows the Breakdance Products Loop now. v0.3.5 took WC's ProductFilters out of the picture but exposed that our `pre_get_posts` hook wasn't reaching Breakdance's loop query — Breakdance was clobbering our tax_query later in the request, so the loop rendered every product. Added a `posts_clauses` filter at priority 99 that injects equivalent SQL directly into the WHERE clause. `posts_clauses` is the last filter point before query execution, so nothing can override it. The existing `pre_get_posts` hook stays as the idiomatic path for WC native archives and the `[products]` shortcode; the SQL injector is the bulletproof safety net. Internal term-count queries set `dcs_filter_skip=true` to bypass both, preserving layered-nav semantics."
+        },
+        {
+          "version": "0.3.5",
+          "notes": "Fix multi-select within a single attribute (e.g. ticking 2-ply AND 3-ply on Yarn Weight returning zero products instead of the union). Root cause: WooCommerce's `Internal\\ProductFilters\\QueryClauses` was parsing `?filter_yarn-weight=2ply,3ply` as a single literal term slug \"2ply,3ply\", finding no match, and injecting a zero-results tax_query that ANDed with our correct (`IN [2ply,3ply]`) clause — zero-set intersection. v0.3.2 normalised array form to comma form to stop a fatal but didn't address the semantic collision. v0.3.5 moves all `filter_*` and `query_type_*` keys out of `$_GET` and `$_REQUEST` at plugin-file-load time into a sidecar (`$GLOBALS['dcs_filter_request']`) that only our code reads. WC's QueryClauses sees nothing and stops contributing. Address-bar URLs and bookmarks are unchanged."
+        },
+        {
+          "version": "0.3.4",
+          "notes": "Two interaction-polish fixes following first OMR end-to-end test:\n* Layered-nav term lists. Each panel now shows every term in the unfiltered archive (so other options stay visible after a filter is applied — shoppers can switch selection without first clearing). Counts still reflect every OTHER active filter, so \"(N)\" tells you how many products would appear if you swapped to that term. Implemented via a 'dcs_filter_skip' query var that tells our own pre_get_posts hook to leave the term-count's archive-scope query alone while DCS_Filter_Terms applies the appropriate filters explicitly.\n* \"Clear filters\" button rendered next to \"Apply\" when any filter is active. Single click takes the shopper back to the canonical archive URL with all filters dropped. rel=\"nofollow noopener\"."
+        },
+        {
+          "version": "0.3.3",
+          "notes": "Align filter-bar term counts with what the loop actually shows. The archive-product-IDs query now excludes products tagged `product_visibility=exclude-from-catalog` (always) and `product_visibility=outofstock` (when the WC \"Hide out of stock items\" setting is enabled). Previously these were counted but not displayed, so e.g. \"3 Ply (2)\" would show but only one product would appear after filtering."
+        },
+        {
+          "version": "0.3.2",
+          "notes": "Emergency mitigation for a WooCommerce ProductFilters fatal. WC's `Internal\\ProductFilters\\QueryClauses` calls `trim()` directly on raw `$_GET['filter_<short>']` values; when a value arrives as an array (e.g. our v0.3.0–0.3.1 `?filter_brand[]=king-cole` form) WC throws a TypeError and the page 500s. Plugin now normalises array-form `filter_*` and `query_type_*` querystring values to comma form at file-load time, before any WC code runs. Also wraps `pre_get_posts` apply() in try/catch so a future regression can't take the site down."
+        },
+        {
+          "version": "0.3.1",
+          "notes": "Two Phase 2 follow-ups based on first OMR test:\n* Filter now applies to Breakdance Products Loop. The pre_get_posts hook previously gated on `is_main_query()`, which made it a no-op for Breakdance archive pages (where the loop runs as a secondary WP_Query). Now applies to any product-targeted query when filter params are present.\n* Availability filter now has both \"In stock\" and \"On backorder\" as separate multi-select checkboxes; URL key `filter_stock_status` supports comma or array form and the query injector uses an IN clause. Active-filter chips render one per selected status."
+        },
+        {
+          "version": "0.3.0",
+          "notes": "Phase 2: actual filter rendering. `[dcs_filter_bar preset=\"…\"]` renders a horizontal row of collapsible attribute panels matching the captured YITH DOM (same CSS class names so existing styling cascades). Each panel shows checkboxes for the terms-in-current-archive with per-archive counts. Form submits via GET → `?filter_<short>[]=value&filter_stock_status=instock` URL → `pre_get_posts` hook narrows the product loop via tax_query + meta_query. `[dcs_active_filters]` renders a removable chip per active term; `[dcs_reset_filters]` clears all filters. Companion CSS + JS (panel toggle, click-outside-to-close, Esc-to-close) ships under `assets/`."
+        },
+        {
+          "version": "0.2.0",
+          "notes": "Rename from `cpf-filter` to `dcs-filter` — plugin slug, classes, constants, option key, shortcodes, text domain all updated. On activation, presets are migrated from the legacy `cpf_filter_presets` option to `dcs_filter_presets` if the operator is upgrading. Shortcodes change: `[cpf_filter_bar]` → `[dcs_filter_bar]`, `[cpf_active_filters]` → `[dcs_active_filters]`, `[cpf_reset_filters]` → `[dcs_reset_filters]`. Update any Breakdance templates referencing the old shortcodes."
+        },
+        {
+          "version": "0.1.1",
+          "notes": "Declare WC HPOS (custom_order_tables) and cart_checkout_blocks compatibility so WC admin stops flagging the plugin as incompatible. No behavioural change."
+        },
+        {
+          "version": "0.1.0",
+          "notes": "Phase 1 scaffold: plugin bootstrap, preset storage in wp_options, settings page, seed defaults on activation. Shortcodes registered as stubs (Phase 2 fills in the render)."
+        }
+      ],
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/banner-1544x500.png",
+      "zip": "https://plugins.digitalconsultingservices.co.uk/dcs-filter/dcs-filter-0.7.0.zip",
+      "sha256": "af45f6045e1aea7836ad5a33c22e3371cc8e70c8a5923672c123abd9b714e65f"
+    },
+    {
+      "slug": "dcs-store-tweaks",
+      "name": "Store Tweaks",
+      "fullName": "DCS Store Tweaks",
+      "summary": "The CPF/OMR storefront and admin customisations that used to live loose in each theme's functions.php. One codebase, per-site profiles.",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "version": "1.1.0",
+      "requires": "6.0",
+      "requiresPhp": "7.4",
+      "tested": "6.6",
+      "updated": "2026-12-13 02:08:03",
+      "license": "GPL-2.0-or-later",
+      "tags": ["woocommerce", "storefront"],
+      "description": "The CPF/OMR storefront and admin customisations that used to sit loose in each\ntheme's `functions.php`, as one versioned plugin with per-site profiles. Source\nof truth is the dcs-wp-plugins repository.\n\nShared by both stores:\n\n* Product dimensions table hidden on single-product pages.\n* Sale badge reads \"Offer\" instead of \"Sale!\".\n* wp-admin variations pane page size — 20 on CPF, 50 on OMR.\n\nCPF only:\n\n* Zero-rated tax lines shown in cart and on orders.\n* `cart_subtotal` row removed from order totals (penny disagreement with the\n  invoice total on mixed-rate orders).\n* Subcategory \"(N)\" counts suppressed on category pages, and the page title\n  forced on.\n* Quantity input hidden on Measurement Price Calculator products, and their\n  cart quantity rendered blank.\n\nOMR only:\n\n* Checkout \"Order notes\" field removed.",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "notes": "* New: updates from the WordPress admin. The plugin now declares an `Update URI` and bundles a small updater, so new versions appear under Dashboard → Updates with \"View details\", and the Plugins screen offers Enable auto-updates. Nothing about the site is sent; the updater only reads a public `info.json`."
+        },
+        {
+          "version": "1.0.0",
+          "notes": "Initial release. Behaviour-identical to the functions.php blocks it replaces,\nwith these differences: the dead Yoast breadcrumb filter is dropped rather than\nported; the superseded `register_meta( '_visibility' )` call is dropped (the CPF\nPIM Bridge plugin owns variation visibility now); all previously-global function names are now static methods on prefixed\nclasses (`update_variations_number`, `remove_order_notes`,\n`woocommerce_custom_sale_text` were unprefixed globals defined identically in\nboth themes); and the variations-per-page value is configuration with a\ndocumented coupling to the Playwright save pass."
+        }
+      ],
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-store-tweaks/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-store-tweaks/banner-1544x500.png",
+      "zip": "https://plugins.digitalconsultingservices.co.uk/dcs-store-tweaks/dcs-store-tweaks-1.1.0.zip",
+      "sha256": "58fd2955a1f989b55730b84c1c6f4ad088c11f0f1c9632411428d3bbbb000fad"
+    },
+    {
+      "slug": "dcs-pim-bridge",
+      "name": "PIM Bridge",
+      "fullName": "DCS PIM Bridge",
+      "summary": "Custom REST routes under cpf-pim/v1 that the CPF PIM Python side depends on (variation visibility, variable-parent sync, diagnostics). Replaces the functions.php / Code Snippets copies.",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "version": "1.4.0",
+      "requires": "6.0",
+      "requiresPhp": "7.4",
+      "tested": "6.6",
+      "updated": "2026-12-13 02:08:03",
+      "license": "GPL-2.0-or-later",
+      "tags": ["woocommerce", "rest-api", "pim"],
+      "description": "Registers the custom REST routes under the `cpf-pim/v1` namespace that the CPF\nPIM Python side calls. Replaces the copies of\n`docs/wp-snippets/cpf-pim-visibility-endpoint.php` that were previously pasted\ninto each site's theme `functions.php` (and, on CPF, additionally into Code\nSnippets). Source of truth is the dcs-wp-plugins repository, folder\n`dcs-pim-bridge/`.\n\nRoutes (all guarded by an `X-CPF-PIM-Secret` header):\n\n* `GET  /cpf-pim/v1/status` — what version is installed, whether the secret is\n  set, which routes are enabled. Assert against this rather than inferring\n  from a route listing.\n* `GET  /cpf-pim/v1/variation/{id}/inspect` — read-only diagnostic dump.\n* `POST /cpf-pim/v1/parent/{id}/sync` — `WC_Product_Variable::sync()` plus\n  visibility-term reconciliation, term recount and cache purge.\n* `POST /cpf-pim/v1/variation/{id}/visibility` — Iconic sites only.\n* `POST /cpf-pim/v1/variations/normalize-visibility` — Iconic sites only.\n\nThe last two register only where Iconic Show Single Variations is active\n(CPF), or wherever `CPF_PIM_ENABLE_VISIBILITY_ROUTES` forces the question.",
+      "changelog": [
+        {
+          "version": "1.4.0",
+          "notes": "* New: updates from the WordPress admin. The plugin now declares an `Update URI` and bundles a small updater, so new versions appear under Dashboard → Updates with \"View details\", and the Plugins screen offers Enable auto-updates. Nothing about the site is sent; the updater only reads a public `info.json`."
+        },
+        {
+          "version": "1.3.2",
+          "notes": "* Catalogue hiding now also covers Relevanssi search results (CPF runs Relevanssi, which replaces the query's results so `posts_where` never saw them), via `relevanssi_hits_filter`."
+        },
+        {
+          "version": "1.3.1",
+          "notes": "* Catalogue hiding now covers Breakdance loops and CPF search results (any front-end product listing query), not only WooCommerce-built ones. One `posts_where` filter replaces the `woocommerce_product_query_meta_query` filter, for scoped and store-wide freezes alike."
+        },
+        {
+          "version": "1.3.0",
+          "notes": "* Backorder holiday mode can be scoped to chosen brands and categories (new \"Backorder holiday scope\" setting). Empty scope keeps the store-wide behaviour of 1.1.0."
+        },
+        {
+          "version": "1.2.2",
+          "notes": "* Product page titles show the ` | ` separators inside the product name as commas, for every product whose name contains them, with or without a trailing code."
+        },
+        {
+          "version": "1.2.1",
+          "notes": "* Fix: the title filter matched on the SKU as a trailing segment of the name, but the SKU is the whole name, so 1.2.0 never changed any title. It now matches on the product's `_woosea_mpn` meta."
+        },
+        {
+          "version": "1.2.0",
+          "notes": "* Strip the trailing supplier code from product page titles via `rank_math/frontend/title` (no effect; see 1.2.1)."
+        },
+        {
+          "version": "1.1.0",
+          "notes": "Adds backorder holiday mode — a store-wide, write-free switch that makes every\nbackorder-only product behave as if it were out of stock for the duration of a\nshop closure, with a checkbox under WooCommerce → Settings → Products →\nInventory. See the section above."
+        },
+        {
+          "version": "1.0.1",
+          "notes": "Security fix: cache-prevention headers on every `cpf-pim/v1` response. A 200\nfrom `GET /status` had been cached by the SiteGround CDN and served to\nunauthenticated callers; the same mechanism would have exposed a successful\n`variation/{id}/inspect` postmeta dump. WordPress only sends REST no-cache\nheaders when `is_user_logged_in()`, which is never true for these\nshared-secret calls."
+        },
+        {
+          "version": "1.0.0",
+          "notes": "Initial release. Behaviour-identical to the newest snippet copy\n(`docs/wp-snippets/cpf-pim-visibility-endpoint.php`) with four changes:\nno fallback `define()` for the secret; the Iconic routes gate on the Iconic\nplugin being active; the normalize-visibility category roots become\nconfiguration rather than hardcoded CPF term IDs; adds `GET /status` and a\nSite Health check covering unset/weak secrets and leftover duplicate route\nregistrations."
+        }
+      ],
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-bridge/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-bridge/banner-1544x500.png",
+      "zip": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-bridge/dcs-pim-bridge-1.4.0.zip",
+      "sha256": "b3ea69c9dda1974726cfd091cbea4dcd9d5ad81775a014c495a3be05d1149479"
+    },
+    {
+      "slug": "dcs-pim-audit",
+      "name": "PIM Audit",
+      "fullName": "DCS PIM Audit",
+      "summary": "Daily audit log of WooCommerce product/variation changes for CPF PIM ops.",
+      "kind": "client-specific",
+      "clients": ["Cuddle Plush Fabrics", "One More Row"],
+      "version": "1.1.0",
+      "requires": "6.0",
+      "requiresPhp": "7.4",
+      "tested": "6.6",
+      "updated": "2026-12-13 02:08:03",
+      "license": "GPL-2.0-or-later",
+      "tags": ["woocommerce", "audit", "logging"],
+      "description": "Writes a daily audit log of product and variation changes — backorder state, stock quantity, prices, status, and category assignments — via WooCommerce's logger. View logs under WooCommerce → Status → Logs (source: wc-pim). Formerly `wc-pim` (WC PIM Audit). The log source is still `wc-pim` so existing log queries keep working.",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "notes": "* New: updates from the WordPress admin. The plugin now declares an `Update URI` and bundles a small updater, so new versions appear under Dashboard → Updates with \"View details\", and the Plugins screen offers Enable auto-updates. Nothing about the site is sent; the updater only reads a public `info.json`."
+        },
+        {
+          "version": "1.0.1",
+          "notes": "WordPress-Coding-Standards housekeeping pass. No behavioural changes — same audit-log output as 1.0.0. Adds `phpcs.xml.dist` (inherits the same WordPress + WordPress-Extra base used by dcs-filter, with prefixes/text-domain tailored to this plugin). Auto-fix pass via phpcbf applied (~370 mechanical changes: operator/array/parens spacing, control-structure spacing). Hand fixes: renamed reserved-keyword `$new` parameter on `WC_PIM_Hooks::on_transition()` to `$new_status`; added trailing full stops to the three inline comments WPCS now requires; gated the `error_log()` calls inside the hook callbacks' try/catch blocks behind a file-level phpcs-disable with reason (failure channel for the audit logger itself — production logging, not debug code). Repo's pre-commit hook (scripts/hooks/pre-commit) now lints staged .php under this plugin against `phpcs.xml.dist` automatically."
+        },
+        {
+          "version": "1.0.0",
+          "notes": "Initial release."
+        }
+      ],
+      "icon": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-audit/icon-256x256.png",
+      "banner": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-audit/banner-1544x500.png",
+      "zip": "https://plugins.digitalconsultingservices.co.uk/dcs-pim-audit/dcs-pim-audit-1.1.0.zip",
+      "sha256": "f11026a55c94fbe552a5b09664fb20d16332e19be7b8bd232df5e99df5474b35"
+    }
+  ]
+}

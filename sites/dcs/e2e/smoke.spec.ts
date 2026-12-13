@@ -56,4 +56,16 @@ test.describe('Smoke Tests - Page Load Only', () => {
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   });
+
+  test('plugins page loads', async ({ page }) => {
+    const response = await page.goto('/plugins');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toBeVisible();
+  });
+
+  test('sample plugin page loads', async ({ page }) => {
+    const response = await page.goto('/plugins/dcs-filter');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toBeVisible();
+  });
 });
