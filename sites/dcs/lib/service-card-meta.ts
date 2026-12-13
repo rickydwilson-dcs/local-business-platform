@@ -140,6 +140,18 @@ export const SERVICE_CARDS: readonly ServiceCardMeta[] = [
     otherRow: { meta: 'One-off setup', sub: 'Google bills you directly' },
   },
   {
+    slug: 'wordpress-plugins',
+    ground: 'ink',
+    wide: true,
+    displayTitle: 'Custom WordPress plugins',
+    stats: [
+      { fig: 'Built to fit', label: 'Not a template' },
+      { fig: 'One-click updates', label: 'From your WordPress admin' },
+    ],
+    linkLabel: 'What a plugin can solve',
+    otherRow: { meta: 'Built to fit', sub: 'Versioned and updated like any plugin' },
+  },
+  {
     slug: 'monthly-management',
     ground: 'aqua',
     wide: true,

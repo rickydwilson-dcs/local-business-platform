@@ -123,9 +123,9 @@ export function SiteServicesPage({ services }: ServicesPageTemplateProps) {
           It ends with someone looking after it.
         </h2>
         <p className="lead">
-          Between those two sit four services that attach to one or the other — an online shop, the
-          local search work, the reporting, and business email. Some are included as standard, some
-          are a one-off. All of them are mine.
+          Between those two sit five services that attach to one or the other — an online shop, the
+          local search work, the reporting, business email, and custom WordPress plugins. Some are
+          included as standard, some are a one-off. All of them are mine.
         </p>
 
         <div className="svcgrid">
