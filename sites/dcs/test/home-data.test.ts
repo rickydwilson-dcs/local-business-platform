@@ -172,13 +172,33 @@ describe('sites/dcs/components/home/home-data.ts is a verbatim transcription of 
     'Business email': 'How business email works →',
   };
 
+  /**
+   * Cards the site has added beyond the r9 design's six (2026-12-13). They are
+   * declared here so every count stays exact: an accidental extra card still
+   * fails, and the verbatim-transcription checks keep covering the design's own.
+   * They have no prototype source, so they are checked by exact value below.
+   */
+  const SITE_ADDED_SERVICE_TITLES = ['WordPress plugins'];
+  const PROTOTYPE_SERVICES = SERVICES.filter((s) => !SITE_ADDED_SERVICE_TITLES.includes(s.title));
+
   describe('SERVICES', () => {
-    it('has exactly 6 cards', () => {
-      expect(SERVICES).toHaveLength(6);
+    it("has the design's 6 cards plus the declared site additions", () => {
+      expect(PROTOTYPE_SERVICES).toHaveLength(6);
+      expect(SERVICES).toHaveLength(6 + SITE_ADDED_SERVICE_TITLES.length);
+      // Additions follow the design's six, so their order is untouched.
+      expect(SERVICES.slice(6).map((s) => s.title)).toEqual(SITE_ADDED_SERVICE_TITLES);
+    });
+
+    it('the site-added WordPress plugins card is exactly as authored', () => {
+      const svc = SERVICES.find((s) => s.title === 'WordPress plugins');
+      expect(svc?.index).toBe('07 — CUSTOM BUILDS');
+      expect(svc?.href).toBe('/services/wordpress-plugins');
+      expect(svc?.linkLabel).toBe("See what I've built →");
+      expect(svc?.media).toEqual({ kind: 'static', src: '/plugins/wordpress-plugins-card.png' });
     });
 
     it('every field appears verbatim in the prototype', () => {
-      for (const svc of SERVICES) {
+      for (const svc of PROTOTYPE_SERVICES) {
         checkedString(svc.index, `SERVICES[${svc.title}].index`);
         checkedString(svc.title, `SERVICES[${svc.title}].title`);
         checkedString(svc.description, `SERVICES[${svc.title}].description`);
@@ -205,7 +225,7 @@ describe('sites/dcs/components/home/home-data.ts is a verbatim transcription of 
     });
 
     it('colour modifiers match the prototype order: ink, magenta, white, navy, aqua, white', () => {
-      expect(SERVICES.map((s) => s.color)).toEqual([
+      expect(PROTOTYPE_SERVICES.map((s) => s.color)).toEqual([
         'ink',
         'magenta',
         'white',
@@ -373,7 +393,7 @@ describe('sites/dcs/components/home/home-data.ts is a verbatim transcription of 
         );
       }
     }
-    for (const svc of SERVICES) {
+    for (const svc of PROTOTYPE_SERVICES) {
       allStrings.push(
         { value: svc.index, label: `SERVICES.${svc.title}.index` },
         { value: svc.title, label: `SERVICES.${svc.title}.title` },
