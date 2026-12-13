@@ -25,11 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const plugin = await getPlugin(slug);
   if (!plugin) return { title: 'Plugin not found', robots: { index: false, follow: false } };
 
-  const title = `${plugin.fullName} | WordPress Plugin | ${siteConfig.business.name}`;
+  const title = `${plugin.fullName}: ${plugin.headline} | ${siteConfig.business.name}`;
   return {
     title,
     description: plugin.summary,
-    keywords: plugin.tags,
     robots: { index: true, follow: true },
     openGraph: {
       title: plugin.fullName,

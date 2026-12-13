@@ -13,13 +13,13 @@ import { siteConfig } from '@/site.config';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `WordPress Plugins | ${siteConfig.business.name}`,
+  title: `Custom WordPress Plugins | ${siteConfig.business.name}`,
   description:
-    'WordPress plugins built in-house by Digital Consulting Services: a cookie consent banner, a WooCommerce filter, and client-specific store plugins. One-click and automatic updates from the WordPress admin.',
+    'Custom WordPress plugins built by Digital Consulting Services: a cookie consent banner, a WooCommerce filter, and plugins made for individual stores. Need one built for your site? Talk to us.',
   robots: { index: true, follow: true },
   openGraph: {
     title: `WordPress Plugins | ${siteConfig.business.name}`,
-    description: 'WordPress plugins built in-house, with one-click and automatic updates.',
+    description: 'Custom WordPress plugins, built to order by Digital Consulting Services.',
     url: '/plugins',
     type: 'website',
   },

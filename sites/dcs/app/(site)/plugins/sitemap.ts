@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...plugins.map((p) => ({
       url: `${siteConfig.url}/plugins/${p.slug}`,
-      lastModified: new Date(p.updated.replace(' ', 'T') + 'Z'),
+      lastModified: p.updated ? new Date(`${p.updated}T00:00:00Z`) : new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

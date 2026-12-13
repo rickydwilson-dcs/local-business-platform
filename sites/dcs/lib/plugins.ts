@@ -1,12 +1,14 @@
 /**
  * Plugin showcase data.
  *
- * The plugins repo (`dcs-wp-plugins`) publishes `plugins.json` next to the
- * update feed at `PLUGINS_MANIFEST_URL`. We read it at build / ISR time
- * (revalidated hourly) and fall back to the checked-in snapshot in
+ * The plugins repo (`dcs-wp-plugins`) publishes `plugins.json` at
+ * `PLUGINS_MANIFEST_URL`. It carries marketing copy only (headline, summary,
+ * highlights, version, last-updated), by design: nothing technical about a
+ * plugin is published here. We read it at build / ISR time (revalidated
+ * hourly) and fall back to the checked-in snapshot in
  * `content/plugins/plugins.json`, so a build never fails because the host is
  * down or not live yet. Icons and banners are served from `public/plugins/`
- * (copied from the repo) rather than hotlinked from the update host.
+ * rather than hotlinked; the manifest's own image URLs are ignored.
  *
  * Refresh the snapshot and images with `scripts/sync-plugins-snapshot.sh`.
  */
@@ -20,37 +22,26 @@ export const PLUGINS_MANIFEST_URL =
 
 export type PluginKind = 'general' | 'client-specific';
 
-export interface PluginChangelogEntry {
-  version: string;
-  notes: string;
-}
-
 export interface Plugin {
   slug: string;
   name: string;
   fullName: string;
-  summary: string;
   kind: PluginKind;
   clients: string[];
+  headline: string;
+  summary: string;
+  highlights: string[];
   version: string;
-  requires: string;
-  requiresPhp: string;
-  tested: string;
+  /** ISO date, YYYY-MM-DD (a full timestamp is accepted and trimmed). */
   updated: string;
-  license: string;
-  tags: string[];
-  description: string;
-  changelog: PluginChangelogEntry[];
-  zip: string;
-  sha256: string;
   /** Same-origin paths under /public/plugins/<slug>/. */
   iconSrc: string;
   bannerSrc: string;
 }
 
-const str = (v: unknown, fallback = ''): string => (typeof v === 'string' ? v : fallback);
+const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const strs = (v: unknown): string[] =>
-  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length > 0) : [];
 
 /** Validate one manifest entry; returns null (entry dropped) if unusable. */
 function normalise(raw: unknown): Plugin | null {
@@ -58,38 +49,20 @@ function normalise(raw: unknown): Plugin | null {
   const r = raw as Record<string, unknown>;
   const slug = str(r.slug);
   // Slugs become URL segments and file paths, so keep them strict.
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || !str(r.version) || !str(r.name)) return null;
-  const zip = str(r.zip);
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || !str(r.name) || !str(r.headline) || !str(r.summary)) {
+    return null;
+  }
   return {
     slug,
     name: str(r.name),
-    fullName: str(r.fullName, str(r.name)),
-    summary: str(r.summary),
+    fullName: str(r.fullName) || str(r.name),
     kind: r.kind === 'client-specific' ? 'client-specific' : 'general',
     clients: strs(r.clients),
+    headline: str(r.headline),
+    summary: str(r.summary),
+    highlights: strs(r.highlights),
     version: str(r.version),
-    requires: str(r.requires),
-    requiresPhp: str(r.requiresPhp),
-    tested: str(r.tested),
-    updated: str(r.updated),
-    license: str(r.license),
-    tags: strs(r.tags),
-    description: str(r.description),
-    changelog: Array.isArray(r.changelog)
-      ? r.changelog
-          .map((c) =>
-            c && typeof c === 'object'
-              ? {
-                  version: str((c as Record<string, unknown>).version),
-                  notes: str((c as Record<string, unknown>).notes),
-                }
-              : null
-          )
-          .filter((c): c is PluginChangelogEntry => !!c && !!c.version)
-      : [],
-    // Only https links to the plugins host are offered as downloads.
-    zip: zip.startsWith('https://') ? zip : '',
-    sha256: /^[a-f0-9]{64}$/i.test(str(r.sha256)) ? str(r.sha256) : '',
+    updated: /^\d{4}-\d{2}-\d{2}/.test(str(r.updated)) ? str(r.updated).slice(0, 10) : '',
     iconSrc: `/plugins/${slug}/icon-256x256.png`,
     bannerSrc: `/plugins/${slug}/banner-1544x500.png`,
   };
@@ -127,8 +100,8 @@ export async function getPlugin(slug: string): Promise<Plugin | null> {
 }
 
 export function formatPluginDate(value: string): string {
-  const d = new Date(value.replace(' ', 'T') + (value.includes('T') ? '' : 'Z'));
-  if (Number.isNaN(d.getTime())) return '';
+  const d = new Date(`${value}T00:00:00Z`);
+  if (!value || Number.isNaN(d.getTime())) return '';
   return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
     month: 'long',

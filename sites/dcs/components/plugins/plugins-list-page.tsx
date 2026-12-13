@@ -7,6 +7,7 @@
 import Link from 'next/link';
 import '@/styles/plugins.css';
 import { joinClients, type Plugin } from '@/lib/plugins';
+import { PluginsCta } from './plugins-cta';
 
 const ARROW = (
   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -30,13 +31,13 @@ function PluginCard({ plugin }: { plugin: Plugin }) {
       </div>
       <div className="plug__body">
         <div className="card__t">{plugin.fullName}</div>
-        <p className="card__s">{plugin.summary}</p>
+        <p className="card__s">{plugin.headline}</p>
         {plugin.kind === 'client-specific' && plugin.clients.length > 0 ? (
           <p className="plug__clients">Built for {joinClients(plugin.clients)}</p>
         ) : null}
         <p className="plug__meta">Version {plugin.version}</p>
         <span className="card__link">
-          Details and download
+          Read more
           {ARROW}
         </span>
       </div>
@@ -66,19 +67,19 @@ export function PluginsListPage({ plugins }: { plugins: Plugin[] }) {
       <header className="mast p--ink" data-ground="ink">
         <p className="eyeless">WordPress plugins</p>
         <h1>
-          Plugins we build,
+          WordPress plugins,
           <br />
-          and keep updated.
+          built to order.
         </h1>
         <p className="lead">
-          Small, single-purpose WordPress plugins written in-house. Some are general tools anyone
-          can use; others were built for a specific client&rsquo;s store. All of them update from
-          the WordPress admin like any commercial plugin, with one-click and automatic updates.
+          When an off-the-shelf plugin gets close but not close enough, we write the one that fits.
+          Here is a selection of what we have built: general tools, and plugins made for a single
+          store. Ours update themselves from the WordPress admin, just like commercial plugins.
         </p>
         <div className="mast__meta">
           <div>
             <b>{plugins.length}</b>
-            <span>Plugins</span>
+            <span>Plugins built</span>
           </div>
           <div>
             <b>{general.length}</b>
@@ -86,11 +87,7 @@ export function PluginsListPage({ plugins }: { plugins: Plugin[] }) {
           </div>
           <div>
             <b>{specific.length}</b>
-            <span>Client builds</span>
-          </div>
-          <div>
-            <b>GPL-2.0+</b>
-            <span>Licence</span>
+            <span>Made for one store</span>
           </div>
         </div>
       </header>
@@ -112,9 +109,8 @@ export function PluginsListPage({ plugins }: { plugins: Plugin[] }) {
           <p className="eyeless">Client-specific builds</p>
           <h2 className="res">Made for one store.</h2>
           <p className="lead">
-            These run on particular client stores and are tied to how those stores work. They are
-            listed here for transparency and so the stores can update them the same way; they are
-            not general-purpose plugins.
+            Built around how a particular shop runs, and used only on that shop. They show what a
+            bespoke plugin looks like in practice; they are not available to download.
           </p>
           <div className="cards cards--3">
             {specific.map((p) => (
@@ -123,6 +119,8 @@ export function PluginsListPage({ plugins }: { plugins: Plugin[] }) {
           </div>
         </section>
       )}
+
+      <PluginsCta />
     </>
   );
 }
