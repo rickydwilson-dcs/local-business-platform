@@ -1,8 +1,8 @@
 # KA Exporters: post-meeting research, sitemap and client docs: handoff
 
-**Status:** in-progress. Research, recommendation and both client docs are done and the client docs are live. Nothing is committed. No site build has started. We are waiting on the client's Part 1 answers.
-**Branch:** `develop` at `a82bdc25` (unrelated DCS merge). Nothing on a feature branch, nothing pushed.
-**Commits:** 0 for this work.
+**Status:** in-progress. Research, recommendation and both client docs are done and the client docs are live. Committed locally on `develop` (378c1810), not pushed. No site build has started. We are waiting on the client's Part 1 answers.
+**Branch:** `develop`. Commit `378c1810` holds this work; it is local only, not pushed, not merged to staging or main.
+**Commits:** 1 (`378c1810`, 2026-12-23). The skill edits in `~/Sites/claude-skills` are still uncommitted.
 **Working tree:** dirty. These files will not survive a fresh clone (verified with `git status --porcelain` on 2026-12-23):
 
 - `docs-site/ka-exporters/cd5e8222/index.html` and `docs-site/ka-exporters/aca1b6bf/index.html` (modified; these are what is deployed)
@@ -61,7 +61,7 @@ Client docs (source in `.../2026-11-22_ka-exporters-prototype/client-docs/`):
 
 ## What was NOT done
 
-- **Nothing is committed or pushed.** No branch created. Ricky has not asked for a commit.
+- **Pushed or promoted: no.** The commit is local on `develop`. Nothing has gone to origin, staging or main. This file's own post-commit edit is uncommitted.
 - **No site code exists.** No `sites/ka-exporters` build, no admin screen, no reckoner, no MDX content. The prototype is still the November one; the Vercel project is `ka-exporters-proto`.
 - **The client has not answered anything.** Her saved answers, if any, were under old keys (`v1`, `v2`) and will not appear on the new page.
 - **Client facts are unconfirmed.** Storage sizes, security and insurance, house-move handling, the 2022 leaflet claims, the £200 and London rule details, size bands, distance, whether prices cover only UK van runs.
