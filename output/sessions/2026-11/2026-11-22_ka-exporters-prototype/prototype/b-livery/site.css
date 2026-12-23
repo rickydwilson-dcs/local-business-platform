@@ -57,6 +57,11 @@ footer{background:var(--ink);color:#fff;padding:20px 0;font-size:12px}footer .wr
 .faqpage{background:var(--sky)}.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px}.fgrp h2{font-size:clamp(24px,2.4vw,34px);color:var(--navy);margin-bottom:14px}.fgrp .ticks a{text-decoration:none;font-weight:600;color:var(--navy)}.fgrp .ticks a:hover{color:var(--red)}
 .faqpage .top h1{font-size:clamp(40px,4.6vw,66px);color:var(--navy)}
 nav ul{gap:20px}.tel{background:var(--red)}
+.stripe{position:absolute;top:0;bottom:0;left:0;width:62%;pointer-events:none;z-index:1}.stripe i{position:absolute;top:0;bottom:0;width:14px;background:var(--red);transform:skewX(-10deg);left:calc(62% - 78px)}
+.phero h1,.rhero h1{font-size:clamp(44px,min(6vw,9.6vh),92px);max-width:9.5ch;color:#fff}.rhero h1{max-width:11ch}.phero h1 b,.rhero h1 b{position:relative;white-space:nowrap}.phero h1 b::after,.rhero h1 b::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.1em;background:var(--red)}
+.phero h1.md{font-size:clamp(40px,min(5.2vw,8.4vh),80px)}.phero h1.lg{font-size:clamp(34px,min(4vw,6.8vh),62px)}
+.rhero{position:relative;overflow:hidden}.rhero .rhg{position:relative;z-index:2}
+
 .mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;padding:10px 14px;border:1px solid #c9cfe9;border-radius:99px;color:var(--navy)}.mnav summary::-webkit-details-marker{display:none}.mnav ul{position:absolute;right:0;top:48px;background:#fff;border:1px solid #dfe3f3;border-radius:12px;padding:8px;list-style:none;min-width:230px;box-shadow:0 16px 40px rgba(16,18,56,.18)}.mnav li a{display:block;padding:11px 14px;text-decoration:none;font-weight:500}
 .calc .res{background:var(--sky);border-radius:12px;padding:16px 18px}.calc .res span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block}.calc .res b{font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;color:var(--navy)}.calc .res small{display:block;opacity:.7;font-size:12px;margin-top:4px}
 .chk{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important}.chk input{width:auto}

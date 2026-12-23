@@ -122,7 +122,8 @@ def cta():
 
 def page_hero(kicker, h1, lead, img, ill=False):
     tag = '<span class="il">Illustrative</span>' if ill else ""
-    return f"""<section class="phero"><div class="slab"></div><div class="wrap phg"><div><p class="kick">{kicker}</p><h1 class="h">{h1}</h1><p class="lede">{lead}</p></div>
+    w = h1.rsplit(" ",1); h1u = (w[0]+" <b>"+w[1]+"</b>") if len(w)==2 else f"<b>{h1}</b>"
+    return f"""<section class="phero"><div class="slab"></div><div class="stripe"><i></i></div><div class="wrap phg"><div><p class="kick">{kicker}</p><h1 class="h{" lg" if len(h1)>34 else (" md" if len(h1)>20 else "")}">{h1u}</h1><p class="lede">{lead}</p></div>
 <figure class="pfig"><img src="{IMG}{img}" alt="">{tag}</figure></div></section>"""
 
 # ---------- service pages ----------
@@ -366,7 +367,7 @@ RUNS=[("Mon to Tue","Liverpool, Leeds, Peterborough, Nottingham","UK run",None),
 rows="".join(f'<li><b>{d}</b><span>{r}{" · <a href=\'"+m+"\'>See the route</a>" if m else ""}</span><em>{t}</em></li>' for d,r,t,m in RUNS)
 reg = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in regular)
 runs2 = head("Where our vans are this week") + f"""
-<section class="rhero"><div class="wrap rhg"><div><p class="kick"><a href="service-uk-europe-transport.html">UK and Europe</a> / Van runs</p><h1 class="h">Where our vans are this week</h1><p class="lede">We announce our routes in advance, often with space on the way back. If it's on our route, we can collect it. {todo("Fed from a simple admin screen the client updates: see admin-vans.html")}</p><a class="btn r" href="contact.html">Ask about a route</a></div>
+<section class="rhero"><div class="wrap rhg"><div><p class="kick"><a href="service-uk-europe-transport.html">UK and Europe</a> / Van runs</p><h1 class="h">Where our vans are this <b>week</b></h1><p class="lede">We announce our routes in advance, often with space on the way back. If it's on our route, we can collect it. {todo("Fed from a simple admin screen the client updates: see admin-vans.html")}</p><a class="btn r" href="contact.html">Ask about a route</a></div>
 <div class="sheet"><div class="sh"><span>This week</span><span>Last updated: Mon 21 Dec</span></div><ul>{rows}</ul>
 <small>Sample data for the prototype. Runs drop off automatically after their end date. A "See the route" link appears when the client attaches a Google Maps share link.</small></div></div></section>
 <section class="regular"><div class="wrap rgg"><div><h2 class="h">When there is nothing posted</h2><p class="body">If no runs are listed, this is our usual pattern.</p><ul class="reg">{reg}</ul><p class="fine">{todo("Frequencies come from Instagram posts: client to confirm")}</p></div>
@@ -468,6 +469,11 @@ footer{background:var(--ink);color:#fff;padding:20px 0;font-size:12px}footer .wr
 .faqpage{background:var(--sky)}.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px}.fgrp h2{font-size:clamp(24px,2.4vw,34px);color:var(--navy);margin-bottom:14px}.fgrp .ticks a{text-decoration:none;font-weight:600;color:var(--navy)}.fgrp .ticks a:hover{color:var(--red)}
 .faqpage .top h1{font-size:clamp(40px,4.6vw,66px);color:var(--navy)}
 nav ul{gap:20px}.tel{background:var(--red)}
+.stripe{position:absolute;top:0;bottom:0;left:0;width:62%;pointer-events:none;z-index:1}.stripe i{position:absolute;top:0;bottom:0;width:14px;background:var(--red);transform:skewX(-10deg);left:calc(62% - 78px)}
+.phero h1,.rhero h1{font-size:clamp(44px,min(6vw,9.6vh),92px);max-width:9.5ch;color:#fff}.rhero h1{max-width:11ch}.phero h1 b,.rhero h1 b{position:relative;white-space:nowrap}.phero h1 b::after,.rhero h1 b::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.1em;background:var(--red)}
+.phero h1.md{font-size:clamp(40px,min(5.2vw,8.4vh),80px)}.phero h1.lg{font-size:clamp(34px,min(4vw,6.8vh),62px)}
+.rhero{position:relative;overflow:hidden}.rhero .rhg{position:relative;z-index:2}
+
 .mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;padding:10px 14px;border:1px solid #c9cfe9;border-radius:99px;color:var(--navy)}.mnav summary::-webkit-details-marker{display:none}.mnav ul{position:absolute;right:0;top:48px;background:#fff;border:1px solid #dfe3f3;border-radius:12px;padding:8px;list-style:none;min-width:230px;box-shadow:0 16px 40px rgba(16,18,56,.18)}.mnav li a{display:block;padding:11px 14px;text-decoration:none;font-weight:500}
 .calc .res{background:var(--sky);border-radius:12px;padding:16px 18px}.calc .res span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block}.calc .res b{font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;color:var(--navy)}.calc .res small{display:block;opacity:.7;font-size:12px;margin-top:4px}
 .chk{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important}.chk input{width:auto}
