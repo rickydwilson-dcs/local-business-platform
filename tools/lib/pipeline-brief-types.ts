@@ -19,19 +19,6 @@ export const BrandColorsSchema = z.object({
   accent: z.string().optional(),
 });
 
-export const StitchConfigSchema = z.object({
-  designMd: z.string().optional(),
-  tasteSkill: z.string().optional(),
-  tasteDials: z
-    .object({
-      creativity: z.number().min(1).max(10),
-      density: z.number().min(1).max(10),
-      variance: z.number().min(1).max(10),
-      motion: z.number().min(1).max(10),
-    })
-    .optional(),
-});
-
 export const JobBriefSchema = z.object({
   id: z.string().uuid(),
   createdAt: z.string().datetime(),
@@ -39,7 +26,6 @@ export const JobBriefSchema = z.object({
 
   source: z.discriminatedUnion("type", [
     z.object({ type: z.literal("url"), value: z.string().url() }),
-    z.object({ type: z.literal("stitch"), stitchConfig: StitchConfigSchema }),
     z.object({
       type: z.literal("design-skill"),
       skill: z.string(),
@@ -93,4 +79,3 @@ export const JobBriefSchema = z.object({
 export type JobBrief = z.infer<typeof JobBriefSchema>;
 export type Address = z.infer<typeof AddressSchema>;
 export type BrandColors = z.infer<typeof BrandColorsSchema>;
-export type StitchConfig = z.infer<typeof StitchConfigSchema>;

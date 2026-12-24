@@ -678,9 +678,7 @@ After staging verification:
 
 ```bash
 # Merge to production
-git checkout main
-git merge staging
-git push origin main
+gh pr create --base main --head staging --fill  # main is protected: merge the PR once its check passes
 
 # Monitor production deployment
 gh run watch

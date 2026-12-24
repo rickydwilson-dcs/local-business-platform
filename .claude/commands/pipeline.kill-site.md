@@ -1,6 +1,6 @@
 # Pipeline Kill Site
 
-Remove a test site created by `/pipeline.ingest` or `/pipeline.stitch-design`.
+Remove a test site created by `/pipeline.ingest` (or by the retired Stitch pipeline, which used `sites/<name>-test/`).
 
 **Usage:** `/pipeline.kill-site test-<theme-name>` or `/pipeline.kill-site <theme-name>`
 **Options:** `--force` — remove even if `.pipeline-test-site.json` marker is missing
@@ -16,10 +16,12 @@ git branch --show-current
 Must be on `develop`. If not, STOP: "Switch to develop branch first."
 
 Parse `$ARGUMENTS` for:
+
 - Site name (required) — e.g., `test-lyra` or just `lyra`
 - `--force` (optional) — skip marker check
 
 Normalize the site name:
+
 1. If the argument matches an existing directory directly (e.g. `lyra-test` → `sites/lyra-test/`): use it as-is
 2. If the argument starts with `test-` (e.g. `test-lyra`): use as-is → `sites/test-lyra/`
 3. If the argument ends with `-test` (e.g. `lyra-test`): use as-is → `sites/lyra-test/`
@@ -30,6 +32,7 @@ Normalize the site name:
 ## Step 2: Validate
 
 Check the site exists:
+
 ```bash
 ls -d sites/<name>/ 2>/dev/null
 ```
@@ -37,6 +40,7 @@ ls -d sites/<name>/ 2>/dev/null
 If not found: "Site `sites/<name>/` not found — nothing to remove." STOP (this is success — idempotent).
 
 Check for the marker file:
+
 ```bash
 ls sites/<name>/.pipeline-test-site.json 2>/dev/null
 ```

@@ -96,7 +96,7 @@ Meta-orchestrator
     │
     ├─ Phase 2: run /fix.findings [scope] --auto ──→ fixes-applied.md
     │
-    └─ Phase 3: run /deploy.changes ───────────────→ commit on main
+    └─ Phase 3: ask the user to type /deploy.changes
 ```
 
 **When to use Pattern B:**
@@ -145,7 +145,7 @@ Check git status after — if no changes, inform user and STOP.
 
 ## Phase 3: Deploy
 
-Run /deploy.changes.
+Ask the user to type /deploy.changes (only the user can start it).
 
 ## Phase 4: Report
 ```
@@ -388,11 +388,11 @@ Orchestrator
 
 1. Phase boundaries are explicit — each phase ends with a verification gate that must pass before Phase B begins
 2. Phase A subagents write to the session directory (disjoint files); Phase C orchestrator reads those files
-3. Stitch MCP calls are an exception: keep them in the orchestrator even for long pipeline skills — MCP context is session-bound and lost when a subagent is spawned
+3. Stateful MCP calls are an exception: keep them in the orchestrator even for long pipeline skills — MCP context is session-bound and lost when a subagent is spawned
 
 **Pitfalls:**
 
-- Do not delegate stateful Stitch MCP calls to subagents — they lose MCP session context
+- Do not delegate stateful MCP calls to subagents — they lose MCP session context
 - Each phase transition is a synchronization point — make it explicit in the skill with a check before continuing
 
 ---
@@ -469,7 +469,7 @@ See `.claude/commands/plan.to.yolo.md` for the full schema specification.
 
 5. **Do not skip the verification gate between phases.** The gate is the synchronisation barrier. Without it, Phase N+1 starts on corrupted output from Phase N and produces misleading results.
 
-6. **Do not delegate Stitch MCP calls to subagents.** MCP context is session-bound. A subagent that inherits a Stitch session description cannot make new Stitch API calls — the MCP connection belongs to the orchestrator's session only.
+6. **Do not delegate stateful MCP calls to subagents.** MCP context is session-bound. A subagent that inherits an MCP session description cannot make new calls in that session — the MCP connection belongs to the orchestrator's session only.
 
 7. **Do not run build or test in parallel with type-check or lint.** Build and test write to the filesystem (`.next/`, `dist/`, test-results). Running them concurrently with type-check causes filesystem races. The correct grouping: (type-check + lint) in parallel, then (build + test) sequentially — as documented in `/deploy.changes` Groups 3a and 3b.
 
@@ -502,7 +502,7 @@ The divergence is protected by force's `just sync-skills` target, which explicit
 - `.claude/commands/review.code.md` — canonical Pattern C example
 - `.claude/commands/fix.findings.md` — canonical Pattern D example
 - `.claude/commands/pipeline.ingest.md` — canonical Pattern E example (after 2026-04-10)
-- `.claude/commands/deploy.changes.md` — canonical Pattern A example
+- `/deploy.changes` (global skill, `claude-skills` repo) — canonical Pattern A example; this repo's settings are in `.claude/deploy.md`
 - `.claude/commands/review.fix.deploy.md` — canonical Pattern B example
 - `.claude/commands/plan.to.yolo.md` — YOLO brief schema including the `## Parallel execution groups` block
 - `docs/architecture/how-build-pipeline-works.md` — Turborepo build graph (separate concern but related)

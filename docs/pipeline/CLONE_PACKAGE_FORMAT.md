@@ -1,6 +1,6 @@
 # Clone Package Format (CPF) v0.1
 
-The Clone Package Format is the intermediate representation produced by Stage 1 (Clone) and consumed by Stage 2 (Extract Theme). Every pipeline entry point — live URL ingest, Stitch MCP, or design skill — must produce a valid CPF directory before Stage 2 runs.
+The Clone Package Format is the intermediate representation produced by Stage 1 (Clone) and consumed by Stage 2 (Extract Theme). Every pipeline entry point — live URL ingest or design skill — must produce a valid CPF directory before Stage 2 runs.
 
 ## Folder Structure
 
@@ -35,7 +35,7 @@ output/clones/<name>/
 ```json
 {
   "jobId": "uuid",
-  "sourceType": "url" | "stitch" | "design-skill",
+  "sourceType": "url" | "design-skill", // "stitch" also validates, for packages made by the retired Stitch pipeline
   "sourceRef": "https://colorcode.events",
   "capturedAt": "2026-04-13T10:00:00Z",
   "cpfVersion": "0.1"

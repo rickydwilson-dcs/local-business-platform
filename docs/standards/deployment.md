@@ -140,7 +140,7 @@ npm run test:e2e:smoke
 npm run validate:content
 ```
 
-As of 2026-04-10, pre-flight checks run in two groups: Group 3a (type-check, lint, Vercel config audit) in parallel, followed by Group 3b (build, test) sequentially. See `.claude/commands/deploy.changes.md` Step 3 for the authoritative procedure.
+As of 2026-04-10, pre-flight checks run in two groups: Group 3a (type-check, lint, Vercel config audit) in parallel, followed by Group 3b (build, test) sequentially. The gates are declared in `.claude/deploy.md`, which the global `/deploy.changes` skill reads.
 
 ## NewRelic Monitoring
 
@@ -219,9 +219,7 @@ git push origin staging
 gh run watch  # Wait for E2E tests
 
 # Merge to main (after staging E2E passes)
-git checkout main
-git merge staging
-git push origin main
+gh pr create --base main --head staging --fill  # main is protected: merge the PR once its check passes
 gh run watch  # Wait for deployment
 ```
 

@@ -46,12 +46,12 @@ See [Adding a Service](./adding-service.md) and [Adding a Location](./adding-loc
 
 ### Configuration
 
-| Guide                                             | Purpose                                      | Time      |
-| ------------------------------------------------- | -------------------------------------------- | --------- |
-| [Theming](./theming.md)                           | Configure brand colors and design tokens     | 15-30 min |
-| [Creating a New Theme](./creating-new-theme.md)   | Create a theme via ingest or Stitch pipeline | 1-2 hours |
-| [Component Versioning](./component-versioning.md) | Version shared components in core-components | 15-30 min |
-| [Registry Setup](./registry-setup.md)             | Set up Supabase site registry                | 30-45 min |
+| Guide                                             | Purpose                                         | Time      |
+| ------------------------------------------------- | ----------------------------------------------- | --------- |
+| [Theming](./theming.md)                           | Configure brand colors and design tokens        | 15-30 min |
+| [Creating a New Theme](./creating-new-theme.md)   | Create a theme via the clone or ingest pipeline | 1-2 hours |
+| [Component Versioning](./component-versioning.md) | Version shared components in core-components    | 15-30 min |
+| [Registry Setup](./registry-setup.md)             | Set up Supabase site registry                   | 30-45 min |
 
 ### Operations
 
