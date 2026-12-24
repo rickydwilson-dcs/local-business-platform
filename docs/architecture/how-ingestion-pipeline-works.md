@@ -223,21 +223,19 @@ output/ingestion/<name>/
 
 ## Relationship to other skills
 
-| Skill                     | Relationship                                                                                                                                                                                                                                         |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/pipeline.stitch-design` | Alternative input path. Stitch generates a theme from a Google Stitch AI design rather than from a reference URL. Both land in `packages/themes/<name>/`, but Stitch uses `sites/<name>-test/` instead of `sites/test-<name>/` for its preview site. |
-| `/pipeline.validate-site` | Downstream step. `/pipeline.ingest` invokes it from Phase C3 with an ingest-specific review prompt. It handles screenshots, the review/fix loop, and console QA. It can also be invoked standalone against any site.                                 |
-| `/pipeline.kill-theme`    | Cleanup. Removes a theme package from `packages/themes/<name>/` and its entry in `THEME_NAMES`. Use this to recover from a failed Phase A0 that left a half-written theme.                                                                           |
-| `/pipeline.kill-site`     | Cleanup. Removes `sites/test-<name>/` (or `sites/<name>-test/` from Stitch). Handles both naming conventions. Use this before retrying `/pipeline.ingest` with the same theme name.                                                                  |
+| Skill                     | Relationship                                                                                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/pipeline.validate-site` | Downstream step. `/pipeline.ingest` invokes it from Phase C3 with an ingest-specific review prompt. It handles screenshots, the review/fix loop, and console QA. It can also be invoked standalone against any site. |
+| `/pipeline.kill-theme`    | Cleanup. Removes a theme package from `packages/themes/<name>/` and its entry in `THEME_NAMES`. Use this to recover from a failed Phase A0 that left a half-written theme.                                           |
+| `/pipeline.kill-site`     | Cleanup. Removes `sites/test-<name>/` (or `sites/<name>-test/` from Stitch). Handles both naming conventions. Use this before retrying `/pipeline.ingest` with the same theme name.                                  |
 
 ## Test site naming
 
-Two pipeline commands create test sites, using different conventions:
+Test sites use this naming. Older ones from the retired Stitch pipeline are named `sites/<theme-name>-test/`:
 
-| Command                   | Creates                    | Example            |
-| ------------------------- | -------------------------- | ------------------ |
-| `/pipeline.ingest`        | `sites/test-<theme-name>/` | `sites/test-lyra/` |
-| `/pipeline.stitch-design` | `sites/<theme-name>-test/` | `sites/lyra-test/` |
+| Command            | Creates                    | Example            |
+| ------------------ | -------------------------- | ------------------ |
+| `/pipeline.ingest` | `sites/test-<theme-name>/` | `sites/test-lyra/` |
 
 Both conventions are handled by `/pipeline.kill-site` — pass either the full folder name or the bare theme name.
 

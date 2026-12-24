@@ -125,10 +125,6 @@ async function main() {
       case "url":
         await ingestLiveSite(brief, cloneDir);
         break;
-      case "stitch":
-        console.log("Stitch entry (Entry B): use /pipeline.stitch-design with --cpf-output flag");
-        process.exit(1);
-        break;
       case "design-skill":
         await designSkillEntry(brief, cloneDir);
         break;

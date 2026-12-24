@@ -1,7 +1,10 @@
-# CLAUDE.md - Base Template
+# CLAUDE.md - NPRacing v3
 
-Guidance for Claude Code when working with base-template.
+Guidance for Claude Code when working with `sites/npracing-v3`. Shared conventions are in the root `CLAUDE.md`.
 
 ## Overview
 
-Base-template is the gold-standard starting point for new local service business sites — the platform's standard MDX-only, theme-driven architecture with no bespoke deviations (see root `CLAUDE.md` for the shared conventions all of that implies). Detailed setup guides live in `docs/` (`CONTENT_STANDARDS.md`, `components.md`, `BLOG_SETUP.md`, `PROJECTS_SETUP.md`, `TESTIMONIALS_SETUP.md`).
+Frozen reference. The client chose `sites/npracing-v1`, so make NPRacing changes there, not here. This site is kept, and stays deployed, so its "Number 51" design can be reused for another client.
+
+- **Content types:** `brand`, `merch`, `news` and `team` under `content/`. There are no services or locations routes.
+- **Theme:** self-contained in `theme.config.ts`: near-black page, racing red, square edges, Bebas Neue headings and Barlow body. To reuse the look, copy that file and the site's components into the new site.

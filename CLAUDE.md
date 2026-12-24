@@ -11,8 +11,8 @@ develop → staging → main
 ```
 
 1. **ALWAYS start on `develop`** when making changes
-2. **NEVER push directly to `staging` or `main`**
-3. **Flow:** develop → commit → push → merge to staging → push → merge to main → push
+2. **NEVER commit on `staging` or `main`** — they only receive promotions from the branch below
+3. **Flow:** develop → commit → push → merge into staging → push → PR from staging into `main` (protected; a direct push is rejected). Details: `.claude/deploy.md`
 4. **Verify CI passes** after each push: `gh run watch`
 5. **Use `/deploy.changes`** to execute the full workflow automatically
 
@@ -25,7 +25,7 @@ See [docs/guides/git-workflow.md](docs/guides/git-workflow.md) for detailed work
 ## Debugging Approach
 
 - When diagnosing UI or runtime bugs, check whether a dev server is running (`lsof -i :3000`); if not, start one before speculating about causes
-- Fetch the running dev server (`WebFetch http://localhost:3000` or `:3001`) and take a screenshot to capture the visual state and any console output — do not ask the user for a screenshot if you can retrieve it yourself
+- Check the running dev server with `curl` (`http://localhost:3000` or `:3001`), then use the Claude in Chrome browser tools for a screenshot and the console output — do not ask the user for a screenshot if you can retrieve it yourself
 - Do not guess at hydration errors, RSC serialisation, or z-index issues without evidence
 - Check CSP headers early when scripts fail silently (`unsafe-eval`, `unsafe-inline` policies block many third-party scripts)
 - When evidence is still needed after fetching, ask for a specific console screenshot or error message — not a general "can you share what you see"
@@ -42,7 +42,7 @@ This is a **white-label website platform** for local service businesses. The bus
 
 **The theme system** makes white-labeling work. Each site defines a `theme.config.ts` with brand colors, typography, and component tokens. The theme system's Tailwind plugin transforms this config into CSS custom properties (`:root { --color-brand-primary: #xxx }`) and extends Tailwind with utility classes that reference those variables (`bg-brand-primary` → `var(--color-brand-primary)`). Change the config, rebuild, and the entire site re-themes.
 
-**Self-contained sites.** As of July 2026, every site in the monorepo — including `dj-fox-electrical` and `colossus-scaffolding` — is self-contained: each site owns its own `Header`, `Footer`, page layout components, and theme CSS/tokens inlined directly in its own `theme.config.ts`, with no imports from `@platform/themes/*`. (Confirmed by direct grep across all sites — an earlier version of this note claimed dj-fox-electrical and colossus-scaffolding still imported the named orion/vega packages; that's no longer true in practice.) The `packages/themes/*` packages (orion, vega, cygnus, solaris, lyra) still exist as reference/extraction records but are not consumed at runtime by any current site. See `MEMORY.md` → "Site self-containment migration" for the recipe and rationale.
+**Self-contained sites.** Every client site owns its own `Header`, `Footer`, page layout components and theme CSS/tokens, inlined in its own `theme.config.ts`, with no imports from `@platform/themes/*`. Only the internal `sites/showcase` imports those packages. The `packages/themes/*` packages (orion, vega, cygnus, solaris, lyra) are kept as reference and extraction records.
 
 **New sites** are created by copying `sites/base-template` and customizing the config files. The intake system (`packages/intake-system`) can automate this by collecting business info through chat, extracting brand colors from logos/websites, and generating a project file that `tools/create-site-from-project.ts` consumes.
 
@@ -65,7 +65,7 @@ All content is managed through MDX files. This is non-negotiable because it keep
 - Centralized TypeScript data files (`lib/locations.ts`) — frontmatter IS the data
 - Content-specific loaders or data structures — `lib/content.ts` handles all content types generically
 
-**A JSX expression prop written in MDX is silently deleted.** `next-mdx-remote` v6 (on all ten sites) defaults to `blockJS: true`, which runs a remark plugin that strips every JS expression from the tree — `{variable}` nodes AND `mdxJsxAttributeValueExpression` attribute values. So `<Tier features={["a","b"]} />` or `<Schema faqs={[...]} org={{...}} />` reaches the component with `features`/`faqs`/`org` **undefined**, while every plain string attribute on the same element arrives intact. Nothing warns: MDX compiles it correctly (verified against `@mdx-js/mdx` directly — the array IS in the compiled output), the library removes it afterwards, and the symptom surfaces as a downstream `Cannot read properties of undefined (reading 'map')` that points nowhere near MDX. `packages/core-components/src/lib/mdx.tsx`'s `createMdxLoader` does not override the default, so it applies to every site using it. This applies to **numeric** literals too, not just arrays and objects: `width={1362}` on an `<ImageWithCaption>` is stripped exactly the same way, and the component then silently falls back to its own default dimensions — which is how every npracing-v1 gallery image came to render at the wrong aspect ratio. Author props as literal string attributes (`width="1362"`, coerced with `Number()` in the component — see `ImageWithCaption` in `packages/core-components/src/components/mdx/mdx-components.tsx`) or as element children (`<TierItem>…</TierItem>`) rather than turning the hardening off; `sites/dcs/components/services/service-tiers.tsx` is the worked example. The colossus-scaffolding case flagged here previously is now **resolved** (commit `7f0bcfb7`, September 2026): those six location pages carried a redundant MDX-embedded `<Schema faqs={…} org={…}>` whose props were indeed fully stripped, so it emitted nothing — the block was removed, and the real Service/FAQ/Breadcrumb JSON-LD is emitted by the page component from frontmatter and was never affected.
+**A JSX expression prop written in MDX is silently deleted.** `next-mdx-remote` v6 (on every site with MDX content) defaults to `blockJS: true`, which runs a remark plugin that strips every JS expression from the tree — `{variable}` nodes AND `mdxJsxAttributeValueExpression` attribute values. So `<Tier features={["a","b"]} />` or `<Schema faqs={[...]} org={{...}} />` reaches the component with `features`/`faqs`/`org` **undefined**, while every plain string attribute on the same element arrives intact. Nothing warns: MDX compiles it correctly (verified against `@mdx-js/mdx` directly — the array IS in the compiled output), the library removes it afterwards, and the symptom surfaces as a downstream `Cannot read properties of undefined (reading 'map')` that points nowhere near MDX. `packages/core-components/src/lib/mdx.tsx`'s `createMdxLoader` does not override the default, so it applies to every site using it. This applies to **numeric** literals too, not just arrays and objects: `width={1362}` on an `<ImageWithCaption>` is stripped exactly the same way, and the component then silently falls back to its own default dimensions — which is how every npracing-v1 gallery image came to render at the wrong aspect ratio. Author props as literal string attributes (`width="1362"`, coerced with `Number()` in the component — see `ImageWithCaption` in `packages/core-components/src/components/mdx/mdx-components.tsx`) or as element children (`<TierItem>…</TierItem>`) rather than turning the hardening off; `sites/dcs/components/services/service-tiers.tsx` is the worked example. The colossus-scaffolding case flagged here previously is now **resolved** (commit `7f0bcfb7`, September 2026): those six location pages carried a redundant MDX-embedded `<Schema faqs={…} org={…}>` whose props were indeed fully stripped, so it emitted nothing — the block was removed, and the real Service/FAQ/Breadcrumb JSON-LD is emitted by the page component from frontmatter and was never affected.
 
 ### Styling with Theme Tokens
 
@@ -100,10 +100,11 @@ The theme system exists so sites can be re-branded without touching component co
 
 - Root `vercel.json` produces a trivial static build. Each site deploys as its own Vercel project with `rootDirectory` set to `sites/<name>`.
 - Site `vercel.json` must NOT set `outputDirectory` — Vercel resolves `.next` relative to `rootDirectory` automatically. Setting it causes double-pathing.
-- Every site `vercel.json` MUST set `"ignoreCommand": "cd ../.. && npx turbo-ignore <package-name> --fallback=HEAD^1"` (the workspace name from that site's `package.json`, e.g. `@platform/dcs` for `sites/dcs`). **Vercel has no automatic skip-if-unaffected behaviour** — without an explicit `ignoreCommand`, every connected project rebuilds on every push, even one that only touched an unrelated site or a root-level doc. This was correctly set up, then removed platform-wide in April 2026 (commit `2ea58db7`) on the mistaken belief that Vercel's monorepo `rootDirectory` linking handles this natively — it doesn't; `rootDirectory` only scopes _where_ a project builds from, not _whether_ it builds. Verified against Vercel's own docs and live deployment timestamps in August 2026 before restoring it. `turbo-ignore` v2.10.8 (npm, published within days as of August 2026, no formal npm deprecation) is still what's wired up here and confirmed working (`npx turbo-ignore <name>` correctly exits 1/"build" when the workspace is affected, 0/"skip" when it isn't) — contrary to that April commit's premise that it was deprecated. Its own CLI output does print a soft-deprecation notice pointing at `turbo query affected` as Turborepo's newer built-in replacement; that's a future migration to evaluate deliberately, not a reason to drop the guard again. Every new site copied from `base-template` must carry this line — check for it explicitly, since a `vercel.json` missing it will build silently and just look like a slightly slower/wasteful deploy, not an error.
-- The `--fallback=HEAD^1` flag (added August 2026, per Vercel's own documented example config) is load-bearing, not optional polish. Vercel does a shallow git clone per build; `turbo-ignore` diffs against the SHA of that _specific project's_ last successful deployment, which for an infrequently-deployed site (e.g. `mad-graphics`, `colossus-scaffolding`, `dj-fox-electrical`, `dch-automotive` — anything that isn't mid-active-development) can fall outside the shallow clone once enough commits land elsewhere in the monorepo since its last deploy. When that SHA is unreachable, `turbo-ignore` fails open — "Previous deployment ... is unreachable" / "✓ Proceeding with deployment" — and builds unconditionally regardless of relevance, silently burning build minutes on every subsequent push (confirmed live: one of these sites rebuilt on a literal zero-file empty commit). `--fallback=HEAD^1` makes it diff against the immediately-preceding commit instead of giving up, which is a real (if narrower) affected-check rather than an unconditional build. It isn't a perfect substitute for the true since-last-deploy diff — a change several commits back that never landed in the latest commit can still be missed — but every site here deploys via one accumulated merge/push per promotion (not commit-by-commit), so a real change is very unlikely to be buried behind an unrelated later commit in practice.
-- **`.vercelignore` must never match a git-tracked file inside a workspace package.** Vercel applies `.vercelignore` to the build's working tree on _every_ build (git-push-triggered included) **before** `ignoreCommand` runs. `turbo-ignore`'s filter `<pkg>...[<sha>]` sets `include_uncommitted`, so turbo additionally runs `git ls-files --others --modified` — and a tracked file deleted from disk without `git rm` reports as **modified**. So any `.vercelignore` pattern matching a tracked file inside a package directory marks that package "affected" on every single build, forever. A bare `*.png` rule (added Aug 2026 for CLI upload size, removed Sept 2026) did exactly this to 17 tracked files, and colossus-scaffolding, dcs, npracing-v1 and npracing-v3 rebuilt on every push for eleven days — 24 confirmed needless builds across six commits — while dj-fox-electrical, dch-automotive and mad-graphics, which have no tracked PNG inside their own package dir, correctly skipped throughout. That split is what isolates this cause. The same rule also stripped the files from the **production build output**: DCS shipped an `og:image` pointing at a 404 (breaking every link preview) and the npracing sites shipped no `icon.png`/`apple-icon.png`, while sibling `.svg`/`.ico` files in the same directories served fine — no build error, nothing red. Root-level tracked paths (`output/`, `.claude/`, `.agents/`, `tasks/`) are **not** affected by this: they sit outside every `pnpm-workspace.yaml` glob and aren't in `turbo.json` `globalDependencies`, so turbo has no package to attribute them to and ignores them — which is why deleting `output/` locally reproduces nothing and makes this look unreproducible. Enforced by `tools/__tests__/vercel-ignore-tracked-files.test.ts`; check by hand with `git ls-files -ci --exclude-from=.vercelignore -- sites packages tools` (empty = healthy). Full RCA: `docs/rca/vercel-turbo-ignore-always-affected.md`.
-- **Verifying a turbo-ignore fix on a clean working tree proves nothing.** Both prior fixes to this same class of bug were validated that way and both missed the live cause, because a clean tree is precisely the state that cannot reproduce it — the defect only exists once `.vercelignore` has deleted files. Reproduce by applying `.vercelignore` to a throwaway clone (`git ls-files -ci --exclude-from=.vercelignore | xargs rm -f`) and _then_ running the exact `--filter=<pkg>...[<sha>] --dry=json` command from the build log.
+- Every site `vercel.json` MUST set `"ignoreCommand": "cd ../.. && npx turbo-ignore <package-name> --fallback=HEAD^1"` (the workspace name from that site's `package.json`, e.g. `@platform/dcs` for `sites/dcs`). Vercel does not skip unaffected projects here without it: `rootDirectory` sets where a project builds from, not whether it builds, so every project would rebuild on every push. `base-template` has no `vercel.json`, so add this line by hand for each new site. A missing guard shows no error, only wasted builds.
+- Keep `--fallback=HEAD^1`. Vercel clones shallowly, so the last deployed commit of a rarely deployed site can be out of reach. Without the fallback, `turbo-ignore` then builds every time.
+- `turbo-ignore` prints a deprecation notice but works. The guard was once removed because of that notice, and every site rebuilt on every push. Replacing it is a migration to plan, not a reason to drop it.
+- **`.vercelignore` must never match a git-tracked file inside a workspace package.** Vercel deletes matching files before `ignoreCommand` runs, turbo sees them as modified, and that site rebuilds on every push. The files also go missing from production (this broke the DCS `og:image`). Enforced by `tools/__tests__/vercel-ignore-tracked-files.test.ts`; check by hand with `git ls-files -ci --exclude-from=.vercelignore -- sites packages tools` (empty = healthy). Full RCA: `docs/rca/vercel-turbo-ignore-always-affected.md`.
+- **A clean working tree can't prove a turbo-ignore fix.** Apply `.vercelignore` to a throwaway clone first (`git ls-files -ci --exclude-from=.vercelignore | xargs rm -f`), then run the exact `--filter=<pkg>...[<sha>] --dry=json` command from the build log.
 - **A client prototype's Vercel project must never be named after the eventual production site — always suffix it `-proto`.** Vercel project names are unique per team/account, so a prototype deployed under the production name (e.g. `dpm-autobody`) blocks the real site from ever claiming that name later. Worse, the collision fails silently: importing a new project under an already-taken name just no-ops (no error, no navigation — the Deploy button looks like it's submitting and does nothing), which is easy to mistake for success and, had it worked, would have repointed the prototype's live production deployment instead of creating a second project. Hit exactly this scaffolding `sites/dpm-autobody` (2026-09-11) — the discovery-phase prototype had already claimed `dpm-autobody` on Vercel back in August, so the real Next.js site's import had to go through a rename-and-swap afterward (`dpm-autobody` → `dpm-autobody-proto` on the old project, freeing the name for the new one) rather than just working on the first try. Name every prototype `<site-name>-proto` from its very first deploy so this never has to be untangled later.
 
 ### CSS Syntax
@@ -147,7 +148,7 @@ The theme system exists so sites can be re-branded without touching component co
 ### Transactional Email
 
 - The contact-form emails go out via raw `fetch` to the **Resend REST API** (`sendContactEmail()` in `packages/core-components/src/lib/api/contact-route.ts`), not the SDK — so the body takes the API's **snake_case** field names, and the SDK's camelCase equivalents are wrong. An unrecognised key is dropped without a 400: the call still returns `200 OK` with a message id, so a misspelled field is indistinguishable from a working one until you receive the mail and read its headers. A camelCase `replyTo` sat there from the factory's introduction until September 2026, which meant no `Reply-To` header was ever set and replying to an enquiry went to `RESEND_FROM_EMAIL` — an unattended noreply mailbox — instead of to the enquirer. Both emails now set `reply_to` explicitly (notification → the enquirer, confirmation → `BUSINESS_EMAIL`). Check any new field against Resend's own Send Email reference, and assert the outbound payload rather than trusting the 200: `sites/dcs/test/contact-email-branding.test.ts` stubs only `https://api.resend.com/emails` and inspects the exact JSON the real handler emits.
-- Email clients can't read the site's CSS custom properties, so the template interpolates literal hex from a `themeColors` object that each site's own `app/api/contact/route.ts` supplies — **that file is the per-site branding hook**, and it is the only place the brand is applied to email. Pointing it at the wrong token group is another silent one: DCS was passing `colors.brand.*`, which still holds the pre-r9 solaris teal kept for the inner routes that haven't been reskinned, so every enquiry notification went out in the old palette. It now reads the r9 `colors.custom` group (ink/paper/magenta/grey). The template itself is shared by all ten sites and is still generic (Arial, no logo) — only the colours are per-site.
+- Email clients can't read the site's CSS custom properties, so the template interpolates literal hex from a `themeColors` object that each site's own `app/api/contact/route.ts` supplies — **that file is the per-site branding hook**, and it is the only place the brand is applied to email. Pointing it at the wrong token group is another silent one: DCS was passing `colors.brand.*`, which still holds the pre-r9 solaris teal kept for the inner routes that haven't been reskinned, so every enquiry notification went out in the old palette. It now reads the r9 `colors.custom` group (ink/paper/magenta/grey). The template itself is shared by every site with a contact form and is still generic (Arial, no logo) — only the colours are per-site.
 
 - **Every site with a contact form needs `CSRF_SECRET` set on its Vercel project (Production and Preview), and nothing warns when it is missing.** The form fetches a signed token from `/api/csrf-token` on page load and the handler verifies it on submit. Without the variable, `lib/security/csrf.ts` silently falls back to a random secret generated per serverless instance, so a token issued by one instance is rejected by another or by the same one after a recycle: the visitor sees "Invalid CSRF token" intermittently, and rapid test requests that hit one warm instance all pass, which is why it did not reproduce. `tgk` launched without it (found 2026-12-04 from a user report; `dcs` and `dpm-autobody` had it). Generate a 32-byte hex value, store it as a sensitive variable, and redeploy, since environment variables only apply to new deployments. Check with `vercel api /v10/projects/<name>/env?teamId=<team>` for a `CSRF_SECRET` key before calling a new site's form done.
 - **Bot defence lives in `createContactHandler` too, and is separate from tagging.** Tagging labels human-written pitches and cannot see machine-generated junk (the Colossus October 2026 wave scored zero on every grammar signal). `lib/api/turnstile.ts` adds a no-keys junk drop (a message with no letters gets a fake success and sends nothing, including no confirmation to the bot's supplied address) and Cloudflare Turnstile verification, enforced only where `TURNSTILE_SECRET_KEY` is set. **Never set that secret on a site whose form does not render the widget** — every real enquiry is rejected; set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and the secret together, in Production only (preview hostnames are not on the widgets' allow-lists), then redeploy since the site key is inlined at build. Full procedure in `docs/standards/security.md`.
@@ -225,7 +226,7 @@ npm run build       # See exact error
 ### Content Validation Failures
 
 ```bash
-npm run validate:content  # Shows which MDX files fail and why
+pnpm --filter <site> run validate:content  # Shows which MDX files fail and why
 # Common: description length (50-200 chars), FAQ count (3-15), missing required fields
 ```
 
@@ -247,19 +248,18 @@ Default to a single feature branch off `develop` — worktrees are only for 2+ c
 
 ### Architecture (How It Works)
 
-| Document                                                                                      | Teaches                                                              |
-| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [How Dynamic Routing Works](docs/architecture/how-dynamic-routing-works.md)                   | MDX file → static page via `[slug]` routes                           |
-| [How the Theme System Works](docs/architecture/how-theme-system-works.md)                     | Config → CSS variables → Tailwind classes                            |
-| [How the Build Pipeline Works](docs/architecture/how-build-pipeline-works.md)                 | Turborepo, packages, workspace linking                               |
-| [How Site Creation Works](docs/architecture/how-site-creation-works.md)                       | Intake → project file → new site → deploy                            |
-| [How the Ingestion Pipeline Works](docs/architecture/how-ingestion-pipeline-works.md)         | Screenshot → analysis → components → theme package                   |
-| [How the Stitch Design Pipeline Works](docs/architecture/how-stitch-design-pipeline-works.md) | Stitch AI design → tokens → theme package → test site                |
-| [Clone Package Format](docs/pipeline/CLONE_PACKAGE_FORMAT.md)                                 | CPF spec: the intermediate format between clone and theme extraction |
-| [Architecture Overview](docs/architecture/architecture.md)                                    | High-level system overview                                           |
-| [Content Validation](docs/architecture/content-validation.md)                                 | Zod schemas for MDX frontmatter validation                           |
-| [Monitoring Dashboard](docs/architecture/monitoring-dashboard.md)                             | Dashboard design for site registry and monitoring                    |
-| [Component Composition System](docs/architecture/component-composition-system.md)             | Config-driven page composition engine and two-pass AI pipeline       |
+| Document                                                                              | Teaches                                                              |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [How Dynamic Routing Works](docs/architecture/how-dynamic-routing-works.md)           | MDX file → static page via `[slug]` routes                           |
+| [How the Theme System Works](docs/architecture/how-theme-system-works.md)             | Config → CSS variables → Tailwind classes                            |
+| [How the Build Pipeline Works](docs/architecture/how-build-pipeline-works.md)         | Turborepo, packages, workspace linking                               |
+| [How Site Creation Works](docs/architecture/how-site-creation-works.md)               | Intake → project file → new site → deploy                            |
+| [How the Ingestion Pipeline Works](docs/architecture/how-ingestion-pipeline-works.md) | Screenshot → analysis → components → theme package                   |
+| [Clone Package Format](docs/pipeline/CLONE_PACKAGE_FORMAT.md)                         | CPF spec: the intermediate format between clone and theme extraction |
+| [Architecture Overview](docs/architecture/architecture.md)                            | High-level system overview                                           |
+| [Content Validation](docs/architecture/content-validation.md)                         | Zod schemas for MDX frontmatter validation                           |
+| [Monitoring Dashboard](docs/architecture/monitoring-dashboard.md)                     | Dashboard design for site registry and monitoring                    |
+| [Component Composition System](docs/architecture/component-composition-system.md)     | Config-driven page composition engine and two-pass AI pipeline       |
 
 ### Standards (How to Do It Right)
 
@@ -283,7 +283,7 @@ Default to a single feature branch off `develop` — worktrees are only for 2+ c
 | Guide                                                             | Purpose                                           |
 | ----------------------------------------------------------------- | ------------------------------------------------- |
 | [Adding a New Site](docs/guides/adding-new-site.md)               | Create a new client site                          |
-| [Creating a New Theme](docs/guides/creating-new-theme.md)         | Create a theme via ingest or Stitch pipeline      |
+| [Creating a New Theme](docs/guides/creating-new-theme.md)         | Create a theme via the clone or ingest pipeline   |
 | [Theming](docs/guides/theming.md)                                 | Configure site theme tokens and overlays          |
 | [Adding a Service](docs/guides/adding-service.md)                 | Add service MDX content                           |
 | [Adding a Location](docs/guides/adding-location.md)               | Add location MDX content                          |
@@ -304,7 +304,7 @@ Default to a single feature branch off `develop` — worktrees are only for 2+ c
 
 ## Documentation Maintenance
 
-Run `/update.docs` before deploying. This verifies documentation accuracy against the actual codebase — checking that architecture docs describe current patterns, links resolve to real files, and instructional content matches how the system actually works.
+Run `/update.docs` before deploying (project-specific checks: `.claude/update-docs.md`). This verifies documentation accuracy against the actual codebase — checking that architecture docs describe current patterns, links resolve to real files, and instructional content matches how the system actually works.
 
 The `/deploy.changes` skill runs `/update.docs` automatically as its first step.
 
@@ -340,44 +340,23 @@ Every session ends with a `session-wrap-up.md` in the session folder:
 - **Interactive sessions:** Run `/wrap-up-session` before closing.
 - **Fallback:** The SessionEnd hook writes a minimal placeholder if the command was skipped.
 
-The wrap-up captures: goal, what was done, key decisions, commits, significant files changed, and what was learned.
+The wrap-up captures: goal, what was done (with commits and files), key decisions, deviations from the plan, open items, usage against estimate, and suggestions.
 
 <!-- code-review-graph MCP tools -->
 
 ## MCP Tools: code-review-graph
 
-**IMPORTANT: This project has a knowledge graph. ALWAYS use the
-code-review-graph MCP tools BEFORE using Grep/Glob/Read to explore
-the codebase.** The graph is faster, cheaper (fewer tokens), and gives
-you structural context (callers, dependents, test coverage) that file
-scanning cannot.
+This repo has a code knowledge graph, updated by hooks as files change. Use it for questions
+about how code relates, where text search misses dependents reached through re-exports:
 
-### When to use graph tools FIRST
+| Question                                    | Tool                                                     |
+| ------------------------------------------- | -------------------------------------------------------- |
+| Who calls, imports or tests X               | `query_graph_tool` (callers_of, importers_of, tests_for) |
+| What breaks if X changes                    | `get_impact_radius_tool`, `get_affected_flows_tool`      |
+| What a diff touches, for review             | `detect_changes_tool`, `get_review_context_tool`         |
+| Find a function or class by name or meaning | `semantic_search_nodes_tool`                             |
+| Overall structure                           | `get_architecture_overview_tool`                         |
+| Plan a rename                               | `refactor_tool`                                          |
 
-- **Exploring code**: `semantic_search_nodes_tool` or `query_graph_tool` instead of Grep
-- **Understanding impact**: `get_impact_radius_tool` instead of manually tracing imports
-- **Code review**: `detect_changes_tool` + `get_review_context_tool` instead of reading entire files
-- **Finding relationships**: `query_graph_tool` with callers_of/callees_of/imports_of/tests_for
-- **Architecture questions**: `get_architecture_overview_tool` + `list_communities_tool`
-
-Fall back to Grep/Glob/Read **only** when the graph doesn't cover what you need.
-
-### Key Tools
-
-| Tool                             | Use when                                               |
-| -------------------------------- | ------------------------------------------------------ |
-| `detect_changes_tool`            | Reviewing code changes — gives risk-scored analysis    |
-| `get_review_context_tool`        | Need source snippets for review — token-efficient      |
-| `get_impact_radius_tool`         | Understanding blast radius of a change                 |
-| `get_affected_flows_tool`        | Finding which execution paths are impacted             |
-| `query_graph_tool`               | Tracing callers, callees, imports, tests, dependencies |
-| `semantic_search_nodes_tool`     | Finding functions/classes by name or keyword           |
-| `get_architecture_overview_tool` | Understanding high-level codebase structure            |
-| `refactor_tool`                  | Planning renames, finding dead code                    |
-
-### Workflow
-
-1. The graph auto-updates on file changes (via hooks).
-2. Use `detect_changes_tool` for code review.
-3. Use `get_affected_flows_tool` to understand impact.
-4. Use `query_graph_tool` pattern="tests_for" to check coverage.
+Use Grep for plain text (strings, comments, config keys, env var names) and Read for a file you
+already know.

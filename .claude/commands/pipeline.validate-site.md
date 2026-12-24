@@ -252,7 +252,7 @@ Spawn a `general-purpose` agent with model `sonnet`. Prompt:
 >
 > If no issues found, write a passing report with zero statistics.
 
-**All three agents must be spawned in the SAME Task tool message** so Claude Code launches them concurrently. After spawning, use `TaskOutput` to poll for completion of all three before proceeding to Step 4.
+Spawn all three agents in one message so they run concurrently. Wait for all three to report before Step 4.
 
 ---
 
@@ -494,5 +494,5 @@ If any `unresolved` entries exist (from fix agent or console QA), print a promin
 - WARN not STOP on Playwright unavailability — HTTP checks are the fallback
 - The dev server is always killed in Step 7, even if earlier steps failed
 - Fix log entries always include `"domain"` and `"attempt"` count so callers can see how hard the agent tried
-- **The 3 review agents in Step 3 MUST be spawned in a single Task-tool message** — spawning them sequentially defeats the parallelisation
+- Spawn the three review agents in Step 3 in one message, so they run in parallel
 - If `--reference-screenshot-dir` is not provided, `cs-visual-fidelity-reviewer` runs in code-only mode (VFR-013 and VFR-014 only) — this is acceptable and produces a partial findings report

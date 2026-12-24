@@ -76,11 +76,13 @@ gh run watch
 
 ### Step 6: Promote to Production
 
+`main` is protected, so promote with a PR. A direct push is rejected.
+
 ```bash
-git checkout main
-git merge staging
-git push origin main
+gh pr create --base main --head staging --fill
 ```
+
+Merge it once the required check passes.
 
 **Monitor deployment:**
 
@@ -169,7 +171,7 @@ git push origin develop
 
 # Wait for CI, then promote
 git checkout staging && git merge develop && git push origin staging
-git checkout main && git merge staging && git push origin main
+gh pr create --base main --head staging --fill  # after staging CI passes
 ```
 
 ### Quick Bug Fix
@@ -186,7 +188,7 @@ git push origin develop
 
 # Rapid promotion after CI passes
 git checkout staging && git merge develop && git push origin staging
-git checkout main && git merge staging && git push origin main
+gh pr create --base main --head staging --fill  # after staging CI passes
 ```
 
 ### Documentation Update
@@ -218,17 +220,7 @@ git push origin staging
 
 ### Merge Conflict on Main
 
-```bash
-git checkout main
-git merge staging
-# If conflict:
-# 1. Edit conflicting files
-# 2. Remove conflict markers
-# 3. Stage and commit
-git add .
-git commit -m "merge: resolve production conflict"
-git push origin main
-```
+The staging → main PR shows the conflict. Resolve it on `develop` (merge `main` into it), then promote again through staging. Never resolve it on `main`.
 
 ## Emergency Procedures
 
@@ -286,9 +278,7 @@ git merge develop
 git push origin staging
 
 # Update main from staging
-git checkout main
-git merge staging
-git push origin main
+gh pr create --base main --head staging --fill
 ```
 
 ## Best Practices
