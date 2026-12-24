@@ -17,7 +17,6 @@ When adding a new component identified via reference analysis (`newComponentBack
 - [ ] Exported from `packages/core-components/src/index.ts`
 - [ ] If MDX-driven: schema added to `packages/core-components/src/lib/content-schemas.ts`
 - [ ] `pnpm type-check` passes
-- [ ] `pnpm --filter @platform/core-components build` passes
 - [ ] Visual check in `sites/base-template` (vega) dev server
 - [ ] Visual check in `sites/dj-fox-electrical` (orion) dev server if practical
 

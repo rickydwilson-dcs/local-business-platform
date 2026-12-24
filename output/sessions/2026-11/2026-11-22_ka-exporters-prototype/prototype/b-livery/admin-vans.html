@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Vans board admin (mock) — K.A. Exporters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<header><div class="wrap bar"><a href="index.html"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg" alt="K.A. Exporters"></a>
+<nav><ul><li><a href="antiques.html">Antiques &amp; fine art</a></li><li><a href="shipping.html">Shipping overseas</a></li><li><a href="service-uk-europe-transport.html">UK &amp; Europe</a></li><li><a href="storage.html">Storage</a></li><li><a href="clearance.html">Clearances</a></li><li><a href="antique-furniture.html">Antique furniture</a></li><li><a href="about.html">About</a></li></ul></nav>
+<a class="tel" href="contact.html">Get a quote</a><details class="mnav"><summary>Menu</summary><ul><li><a href="antiques.html">Antiques &amp; fine art</a></li><li><a href="shipping.html">Shipping overseas</a></li><li><a href="service-uk-europe-transport.html">UK &amp; Europe</a></li><li><a href="storage.html">Storage</a></li><li><a href="clearance.html">Clearances</a></li><li><a href="antique-furniture.html">Antique furniture</a></li><li><a href="prices.html">Price guide</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></details></div></header>
+
+<section class="adm"><div class="wrap"><div class="adm-t"><p class="kick" style="color:var(--red)">Prototype of the client's admin screen</p><h1 class="h">Update where the vans are</h1><p>Built phone-first: the client opens it on her phone, adds a run, and it is live on the homepage and the van runs page. <span class="todo">Passcode-protected in the real build. Nothing here is saved or sent</span></p></div>
+<div class="phone"><div class="ph-h">Van runs <small>Last updated Mon 21 Dec</small></div>
+<ul id="ar"><li><b>Mon to Tue</b><span>Liverpool, Leeds, Peterborough, Nottingham</span><em>UK run</em><button type="button" class="x" aria-label="Remove">×</button></li><li><b>Wed</b><span>Edinburgh auction, back via the A1</span><em>Space available</em><button type="button" class="x" aria-label="Remove">×</button></li><li><b>Thu</b><span>Ardingly Antiques &amp; Collectors Fair</span><em>Fair</em><button type="button" class="x" aria-label="Remove">×</button></li><li><b>Fri</b><span>London, inside the M25</span><em>London</em><button type="button" class="x" aria-label="Remove">×</button></li></ul>
+<form id="af" onsubmit="return false"><h3>Add a run</h3>
+<label>From<input type="date" id="a-from"></label><label>To<input type="date" id="a-to"></label>
+<label>Where<input type="text" id="a-where" placeholder="e.g. Carlisle, Glasgow"></label>
+<label class="chk"><input type="checkbox" id="a-space"> Space available</label>
+<label>Note (optional)<input type="text" id="a-note"></label>
+<label>Google Maps share link (optional)<input type="text" id="a-map" placeholder="https://maps.app.goo.gl/..."></label>
+<p class="err" id="a-err"></p><button class="btn r" type="button" id="a-add">Add to the board</button></form>
+<p class="ph-f">Runs disappear after their end date. A reminder email goes out each Monday morning. <span class="todo">reminder mechanism not yet investigated</span></p></div></div></section>
+<script>(function(){var $=function(i){return document.getElementById(i)};
+function ok(u){try{var x=new URL(u);return x.protocol==='https:'&&(x.hostname==='maps.app.goo.gl'||((x.hostname==='www.google.com'||x.hostname==='google.com')&&x.pathname.indexOf('/maps')===0))}catch(e){return false}}
+$('a-add').onclick=function(){var w=$('a-where').value.trim(),f=$('a-from').value,m=$('a-map').value.trim(),e=$('a-err');e.textContent='';
+if(!w||!f){e.textContent='Add at least the dates and where.';return}
+if(m&&!ok(m)){e.textContent='That is not a Google Maps share link.';return}
+var li=document.createElement('li');li.innerHTML='<b></b><span></span><em></em><button type="button" class="x">×</button>';
+li.children[0].textContent=f+($('a-to').value?' to '+$('a-to').value:'');li.children[1].textContent=w+(m?' · route link attached':'')+($('a-note').value?' · '+$('a-note').value:'');li.children[2].textContent=$('a-space').checked?'Space available':'Run';
+$('ar').appendChild(li);$('af').reset()};
+$('ar').addEventListener('click',function(ev){if(ev.target.className==='x')ev.target.parentNode.remove()})})()</script><footer><div class="wrap"><span><a href="faqs.html">FAQs</a> · <a href="runs.html">Where our vans are</a> · <a href="prices.html">Price guide</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="terms.html">Terms</a> · <a href="services.html">All pages</a></span><span>© K.A. Exporters Ltd. Prototype for review, not live. "Illustrative" images are AI-generated.</span><span>Website by Digital Consulting Services Limited</span></div></footer></body></html>

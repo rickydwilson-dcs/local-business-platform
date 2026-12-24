@@ -82,7 +82,7 @@ SESSION_DIR="output/ingestion/<theme-name>"
 
 ### A1 + A3 — Parallel fan-out (single Task-tool message)
 
-**CRITICAL: Launch both sub-agents in ONE Task message.** Not sequentially. The whole point of this step is the parallel fan-out.
+Launch both sub-agents in one message so they run in parallel.
 
 #### Sub-agent A1 — Reference asset download
 
@@ -911,41 +911,12 @@ Next steps:
 
 ---
 
-## Removed in the 2026-04-10 decomposition
-
-**None.** Every numbered step from the pre-decomposition skill maps to exactly one location in the Phase A / B / C structure:
-
-| Old step                         | New location                         |
-| -------------------------------- | ------------------------------------ |
-| Step 1 Preflight                 | Step 1 Preflight (unchanged)         |
-| Step 2 `analyse-site.ts`         | Phase A0                             |
-| Step 2b HTML capture             | Phase A1 (first task)                |
-| Step 2c Image download           | Phase A1 (second task)               |
-| _(new)_ TPV audit                | Phase B (new gate)                   |
-| Step 3 cp base-template + images | Phase C1                             |
-| Step 4 Marker file               | Phase C1b                            |
-| Step 5a theme.config.ts          | Phase C2a                            |
-| Step 5b globals.css              | Phase C2b                            |
-| Step 5c CI-inert package.json    | Phase C2c                            |
-| Step 5d Tagline                  | Phase C2d                            |
-| Step 5e layout.tsx + fonts       | Phase C2e                            |
-| Step 5f Five pages + gates       | Phase C2f (sub-steps C2f-0 … C2f-10) |
-| Step 5g CSP patch                | Phase C2g                            |
-| Step 5h Fidelity review          | Phase C3                             |
-| Step 6 Lockfile + type-check     | Phase C4                             |
-| Step 7 Stage                     | Phase C5                             |
-| Step 8 Report                    | Step 8 Final Report                  |
-
-The scaffold-inventory JSON produced by the new sub-agent A3 is additive — it does not replace any existing step, it front-loads reads the orchestrator used to perform inline in Phase C.
-
----
-
 ## Rules
 
 - This command does NOT commit or push anything
 - Never modify `sites/base-template/` — only the copy
 - If any phase fails, STOP and report — do not attempt to create a partial test site
-- **Phase A1 and A3 MUST be launched in a single Task-tool message.** Sequential spawning defeats the parallel fan-out and is a correctness bug in this skill's execution.
+- Launch Phase A1 and A3 in one message, so they run in parallel.
 - **Phase B gate is hard.** Critical + High > 0 → abort before touching `sites/`. No overrides, no retries. Fix the theme package and re-run.
 - **Phase C stays in the orchestrator.** Do not attempt to delegate C2/C3/C4 to a sub-agent — the intra-step state sharing (`$BODY_VAR`/`$HEADING_VAR`/registry export names) would be lost.
 - Sub-agents see a fresh context. Always pass them absolute paths (theme name, session directory) and do not assume shared state.

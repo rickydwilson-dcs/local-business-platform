@@ -1,16 +1,30 @@
 # Deploy config
 
+```yaml
 base-branch: develop
 promotion: staircase
 promotion-target: main
+direct-push: [staging]
+gates:
+  - pnpm type-check
+  - pnpm lint
+  - agent:cs-vercel-config-auditor
+  - pnpm build
+  - pnpm test
 docs: update.docs
+```
 
 ## Gates
 
-Pre-push hooks already enforce `type-check` and `lint` (turbo, all packages) on every
-`git push`, and re-verify staging E2E before allowing a push to `main`. No extra gates
-need to be declared here. Per CLAUDE.md, still run `pnpm --filter <site> run lint` for
-each modified site before committing, as a fast pre-commit check.
+Run type-check, lint and the Vercel config audit in parallel, then build, then test: build
+and test write to `.next/`, `dist/` and test output, so they race if run together.
+
+The audit is a full, read-only pass over rules VCA-001 to VCA-009. It writes to
+`output/sessions/YYYY-MM/YYYY-MM-DD_deploy/findings-vercel-config.md`. Any Critical or High
+finding blocks the deploy.
+
+The pre-push hook also runs `type-check` and `lint`, and re-verifies staging E2E before a push
+to `main`.
 
 ## Promotion — staircase with a PR-gated final rung
 

@@ -79,9 +79,7 @@ gh run watch
 ### Step 6: Merge to Main (Production)
 
 ```bash
-git checkout main
-git merge staging
-git push origin main
+gh pr create --base main --head staging --fill  # main is protected: merge the PR once its check passes
 ```
 
 **Monitor deployment:**

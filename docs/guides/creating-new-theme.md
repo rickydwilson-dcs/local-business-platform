@@ -12,7 +12,6 @@ There are two ways to create a new theme, depending on whether you have a refere
 | ---------------------------------------------- | ------------------------- |
 | Client has an existing website to clone        | Clone pipeline (Option A) |
 | Client has an existing website (legacy ingest) | `/pipeline.ingest`        |
-| No existing website — generate from scratch    | `/pipeline.stitch-design` |
 
 ---
 
@@ -104,45 +103,6 @@ The pipeline assigns a theme name automatically from the constellation namespace
 
 ---
 
-## Option C: AI-generated from a trade description (`/pipeline.stitch-design`)
-
-Use this when there's no existing website. Google Stitch generates a bespoke design from a trade/profession description. The pipeline extracts the design tokens and wires up a theme package.
-
-**Requires:** Google Stitch MCP configured at user level. If you see "Stitch MCP tools not available", the MCP server needs to be registered first:
-
-```bash
-claude mcp add stitch --transport http https://stitch.googleapis.com/mcp \
-  --header "X-Goog-Api-Key: YOUR_API_KEY" -s user
-```
-
-```bash
-/pipeline.stitch-design --trade "electrical contractor" [--colors "dark navy and yellow"]
-```
-
-- `--trade` (required) — the business/profession type; drives the Stitch generation prompt
-- `--colors` (optional) — colour scheme hint; omit to let Stitch choose
-
-The pipeline assigns a theme name automatically from the constellation namespace.
-
-**What it produces:**
-
-- 5 Stitch-generated page designs (home, about, contact, services, service detail)
-- Design tokens in `output/ingestion/<theme-name>-stitch/`
-- `packages/themes/<theme-name>/` — the theme package
-- `sites/<theme-name>-test/` — a test site wired to the new theme
-
-**After it runs:**
-
-1. Open the Stitch project URL (printed in the report) to review designs visually
-2. Check `output/ingestion/<theme-name>-stitch/meta/token-mapping-report.json` — verify colour extraction
-3. **Step 4b: Convert Stitch HTML → React page templates.** The pipeline extracts tokens automatically but does not yet auto-convert the HTML into TSX components. You must translate each Stitch HTML page into its corresponding `packages/themes/<theme-name>/pages/<page>.tsx`. See [How the Stitch Design Pipeline Works — Step 4b](../architecture/how-stitch-design-pipeline-works.md#step-4b-html--react-conversion-required) for the full checklist.
-4. The pipeline runs a **heading drift report** (Step 2e) before downloading assets. It checks whether H1/H2 Tailwind classes are consistent across all 5 pages. If drift is detected you'll be asked to choose: proceed anyway, auto-normalise (rewrites drifted classes to match home), or stop to re-generate. The normaliser is `tools/stitch-normalize-headings.mjs` — run it manually with `--enforce` at any time if you need to re-normalise after iterating on designs.
-5. Run `cd sites/<theme-name>-test && npm run dev` to preview
-6. Adjust colours in `packages/themes/<theme-name>/index.ts` if needed
-7. Run `/deploy.changes` when satisfied
-
----
-
 ## Iterating on colours after the pipeline
 
 Both pipelines extract colours automatically, but you'll often want to fine-tune them. Edit the theme package directly:
@@ -172,8 +132,7 @@ See [theming.md](./theming.md) for the full token reference and overlay colour g
 Both pipelines create test sites that are CI-inert and marked for easy removal. Clean up once you're done iterating:
 
 ```bash
-/pipeline.kill-site <theme-name>-test   # removes test site (stitch-design output)
-/pipeline.kill-site test-<theme-name>   # removes test site (ingest output)
+/pipeline.kill-site test-<theme-name>   # removes test site
 /pipeline.kill-theme <theme-name>       # removes the theme package
 ```
 
@@ -306,5 +265,4 @@ See [Theme Component Contract](../standards/theme-component-contract.md) for the
 - [theming.md](./theming.md) — token reference, overlay colours, Tailwind utilities
 - [Adding a New Site](./adding-new-site.md) — full site creation workflow
 - [How the Ingestion Pipeline Works](../architecture/how-ingestion-pipeline-works.md)
-- [How the Stitch Design Pipeline Works](../architecture/how-stitch-design-pipeline-works.md)
 - [Theme Component Contract](../standards/theme-component-contract.md) — required CSS classes for composable sections

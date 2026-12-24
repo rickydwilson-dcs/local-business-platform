@@ -148,43 +148,8 @@ exist but feed schema.org JSON-LD only — there is no `/services` or `/location
     never supplied it). The amber "Needs sourcing from David" notice was taken off the live site at
     Ricky's request once the domain went live, so the page now simply shows no chassis number. Add
     the number to `p1800-red.mdx` if David ever supplies it.
-  - **Resolved 2026-10-12:** Volvo 262C's chassis number, supplied by David (**2626AD006467**),
-    applied in `volvo-262c.mdx` with its `sourcingGaps` entry removed.
-  - **Resolved 2026-09-15:** the DB6's race status and pre-crash livery — David confirmed it
-    hasn't raced since the crash (still due to) and that the crash photos show its original
-    livery, not yet replaced with the new pink-request design. Both `sourcingGaps` entries removed
-    from `aston-martin-db6-pink.mdx` and its copy updated to state both facts directly.
-  - **Resolved 2026-09-15:** the Pearl White P1800's "well-known singer" previous owner was
-    wrong — David says it never happened, likely confused with a Rolls-Royce DPM restored for
-    Julie Andrews. Claim removed from `p1800-pearl-white.mdx` entirely, not just the
-    `sourcingGaps` note.
-  - **Resolved 2026-09-15:** the resto-mod's "one of two P1800s, one client" pairing was also
-    wrong — David confirmed that story belongs to a different client entirely (still awaiting
-    their show names/awards, tracked separately, not as a fact about the resto-mod).
-    `p1800-candy-restomod.mdx`'s `sourcingGaps` entry removed; its `scopeOfWork` now states the
-    correction directly.
-  - **Resolved 2026-09-15 (re-confirmed):** Porsche 356 SC's mechanical rebuild is "minor" — David
-    confirmed this again independently, matching the 2026-09-12 confirmation already in the copy.
-    No `sourcingGaps` entry existed for this; noted here only because the CLAUDE.md text above had
-    drifted and still listed it as open.
-  - **Resolved 2026-09-16:** Bentley S3 1964's and Bentley S3 Continental's chassis numbers,
-    supplied by David 2026-09-15 (**BC60 XC** and **BC66 XA** respectively), are now applied in
-    both MDX files — no longer just noted in `BACKLOG.md`.
-  - **Resolved 2026-09-16 (photo evidence, not inference):** the "Porsche SC" album's ambiguity —
-    whether it was the same car as the live `porsche-356-sc.mdx` or a second model — turned out to
-    contain `IMG_0304.jpg`, the exact filename already used as that build's `heroImage`, confirming
-    same car. Its photos were folded into `porsche-356-sc.mdx`. The album also contained a second,
-    distinct white bare-shell 356 not documented anywhere on the site — not acted on, flagged in
-    `BACKLOG.md` in case it's a separate, unannounced build worth asking David about.
 - **`jaguar-sea-green` was removed entirely, 2026-09-15** — David's own call: "an old not
   particularly well documented restoration," not worth chasing sourcing facts for.
-- **Resolved 2026-09-17: the DB6 photo-batch discrepancy.** David's 2026-09-15 email said this
-  build's correction was "no new photos," but the batch photo pipeline received a 15-photo
-  `db6-pink-2026-09` album keyed to it anyway. 6 of those 15 filenames matched ones already live in
-  the gallery; the other 9 showed no clearly new content, so zero photos were added from it — a
-  `sourcingGaps` entry was added asking David to confirm nothing was missed. **David confirmed
-  2026-09-17 that nothing was missed**; the `sourcingGaps` entry is removed from
-  `aston-martin-db6-pink.mdx` and the gallery comment there now records the confirmation.
 - **A live plate-exposure incident, fixed 2026-09-17, worth knowing the shape of.** The 2026-09-16
   automated redaction pass missed a fully legible plate ("723 HYK", on a shelf in the background,
   not on the car) in `p1800-red-2026-09/redacted/IMG_1601.jpg`. The photo hadn't been used in any
