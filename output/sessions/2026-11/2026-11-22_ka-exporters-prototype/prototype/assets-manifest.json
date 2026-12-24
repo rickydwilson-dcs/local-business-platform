@@ -3,7 +3,7 @@
   "bucket": "local-business-platform",
   "prefix": "prototypes/2026-11-22_ka-exporters-prototype/",
   "publicBase": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev",
-  "totalBytes": 8842935,
+  "totalBytes": 8918886,
   "assets": [
     {
       "relativePath": "assets/img/furniture-01.jpg",
@@ -67,6 +67,14 @@
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-08.jpg",
       "contentType": "image/jpeg",
       "bytes": 82417,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-09.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-09.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-09.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 75951,
       "archive": false
     },
     {

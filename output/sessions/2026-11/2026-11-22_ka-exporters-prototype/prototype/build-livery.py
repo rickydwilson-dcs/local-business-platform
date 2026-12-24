@@ -309,7 +309,7 @@ build_page("clearance.html","House clearance",'Clearances',
  rel=[("storage.html","Storage"),("storage-with-shipping.html","Storage with shipping"),("shipping.html","Shipping overseas")])
 
 # ---------- 17. Antique furniture archive ----------
-lots = "".join(f'<figure class="lot"><img src="{IMG}furniture-{n:02d}.jpg" alt=""><figcaption><b>Lot KAE-{n:03d}</b><span>Piece, period, dimensions: {todo("to come")}</span><span>Where it went: {todo("only if client agrees")}</span><a href="contact.html">Enquire about a piece like this</a></figcaption></figure>' for n in range(1,9))
+lots = "".join(f'<figure class="lot"><img src="{IMG}furniture-{n:02d}.jpg" alt=""><figcaption><b>Lot KAE-{n:03d}</b><span>Piece, period, dimensions: {todo("to come")}</span><span>Where it went: {todo("only if client agrees")}</span><a href="contact.html">Enquire about a piece like this</a></figcaption></figure>' for n in range(1,10))
 af = head("Antique furniture we've found") + page_hero("Antique furniture","Antique furniture we've found","Pieces we have found and sold over the years, with photographs and details. If you are looking for something similar, tell us.","furniture-03.jpg") + f"""
 <div class="banner">{todo("Layout only. Photographs are from the 2022 pack, ownership to confirm. Titles, periods and dimensions to come. These are past lots, not stock for sale")}</div>
 <section class="lotsec"><div class="wrap"><div class="top"><h2 class="h">Past lots</h2><p>An archive of pieces we have sourced and sold, mostly to auction houses and collectors overseas. It shows the range and standard we look for.</p></div><div class="lots">{lots}</div></div></section>
@@ -464,7 +464,7 @@ details{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:10px}
 footer{background:var(--ink);color:#fff;padding:20px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.85}
 .uc{background:var(--sky);border-left:6px solid var(--red);border-radius:12px;padding:30px 34px;max-width:900px}.uct{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:10px}.uc p{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(20px,2.2vw,28px);color:var(--navy);line-height:1.25}.uc small{display:block;margin-top:12px;font-size:12px}
 .usecase{min-height:0;padding:56px 0}
-.lotsec{background:var(--sky)}.lots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.lot{background:#fff;border-radius:12px;overflow:hidden}.lot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.lot figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13px}.lot b{font-family:'Bricolage Grotesque';font-weight:800;color:var(--navy);font-size:16px}.lot a{color:var(--red);font-weight:600;text-decoration:none;margin-top:4px}
+.lotsec{background:var(--sky)}.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.lot{background:#fff;border-radius:12px;overflow:hidden}.lot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.lot figcaption{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;font-size:15px}.lot b{font-family:'Bricolage Grotesque';font-weight:800;color:var(--navy);font-size:22px}.lot a{color:var(--red);font-weight:600;text-decoration:none;margin-top:4px}
 .form select{font:inherit;padding:12px 14px;border:1px solid #c9cfe9;border-radius:8px;background:#fff}
 .faqpage{background:var(--sky)}.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 48px}.fgrp h2{font-size:clamp(24px,2.4vw,34px);color:var(--navy);margin-bottom:14px}.fgrp .ticks a{text-decoration:none;font-weight:600;color:var(--navy)}.fgrp .ticks a:hover{color:var(--red)}
 .faqpage .top h1{font-size:clamp(40px,4.6vw,66px);color:var(--navy)}
@@ -483,7 +483,7 @@ nav ul{gap:20px}.tel{background:var(--red)}
 .phone form{padding:14px;display:flex;flex-direction:column;gap:8px}.phone form h3{font-family:'Bricolage Grotesque';color:var(--navy)}.phone label{font-size:12px;font-weight:600;color:var(--navy);display:flex;flex-direction:column;gap:4px}.phone input[type=text],.phone input[type=date]{font:inherit;padding:9px 10px;border:1px solid #c9cfe9;border-radius:8px}.err{color:var(--red);font-size:12px;min-height:14px}.ph-f{padding:0 14px;font-size:11px;opacity:.75}
 
 footer a{color:#fff}
-@media(max-width:900px){.mnav{display:block}.adm .wrap{grid-template-columns:1fr}.lots{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr}section{min-height:auto}.slab{inset:0;clip-path:none}nav{display:none}.phg,.dg,.fg,.rhg,.rgg,.cg{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.top,.ctag{flex-direction:column;align-items:start}.pfig{height:56vw}.rimg{height:50vw}}
+@media(max-width:900px){.mnav{display:block}.adm .wrap{grid-template-columns:1fr}.lots{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}section{min-height:auto}.slab{inset:0;clip-path:none}nav{display:none}.phg,.dg,.fg,.rhg,.rgg,.cg{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.top,.ctag{flex-direction:column;align-items:start}.pfig{height:56vw}.rimg{height:50vw}}
 """
 with open(os.path.join(OUT, "site.css"), "w") as f: f.write(css)
 print("wrote", len(os.listdir(OUT)), "files")
