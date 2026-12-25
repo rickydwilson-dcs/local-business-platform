@@ -246,7 +246,7 @@ build_page("shipping.html","Shipping overseas",'Shipping overseas',
 
 # ---------- 9, 10. Destination pages ----------
 def dest(fname, country, img, note, lead):
-    build_page(fname, f"Shipping to {country}", f'<a href="shipping.html">Shipping overseas</a> / {country}', lead, img,
+    build_page(fname, f"Shipping to {country}", f'<a href="shipping.html">Shipping overseas</a> / {country}', lead, img, ill=img.startswith("hf/"),
      banner=todo(f"Timings, paperwork and duties for {country} are not stated until checked against official sources and confirmed by the client"),
      left_title="What to expect",
      left=ticks([f"Collection in the UK from auctions, fairs or private addresses","Packing and crating for the journey",f"Container or part-load to {country} {todo('confirm routes and ports')}",f"Typical transit time {todo('client to supply')}",f"Paperwork for {country} {todo('what is needed and who arranges it')}",note]),

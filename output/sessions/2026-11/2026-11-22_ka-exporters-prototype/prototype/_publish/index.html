@@ -17,9 +17,9 @@ a{color:inherit}
 header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dfe3f3}
 .bar{display:flex;align-items:center;justify-content:space-between;height:74px}
 .bar img{height:48px;display:block}
-nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
+nav ul{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:500}
 nav a{text-decoration:none}nav a:hover{color:var(--red)}
-.tel{background:var(--navy);color:#fff;font-weight:600;padding:12px 20px;border-radius:99px;text-decoration:none;font-size:14px}
+.tel{background:var(--red);color:#fff;font-weight:600;padding:12px 20px;border-radius:99px;text-decoration:none;font-size:14px}
 section{min-height:100svh;display:flex;align-items:center;padding:98px 0 40px;position:relative}
 /* hero: livery slab */
 .hero{overflow:hidden}
@@ -88,14 +88,18 @@ section{min-height:100svh;display:flex;align-items:center;padding:98px 0 40px;po
 .todo{background:#fff3b0;color:#4a3d00;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:500}
 footer{background:var(--ink);color:#fff;padding:20px 0;font-size:12px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.85}
-@media(max-width:900px){.list{grid-template-columns:1fr}section{min-height:auto}.slab{inset:0;clip-path:none}.hg,.rg,.fg{grid-template-columns:1fr}.photos{height:60vw}nav{display:none}.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.b{aspect-ratio:4/3}.b1,.b2,.b3,.b4,.b5{grid-column:auto;grid-row:auto}.item{grid-template-columns:1fr;gap:6px}.item img{width:100%;height:120px}.top{flex-direction:column;align-items:start}}
+.mnav{display:none;position:relative}.mnav summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;padding:10px 14px;border:1px solid #c9cfe9;border-radius:99px;color:var(--navy)}.mnav summary::-webkit-details-marker{display:none}.mnav ul{position:absolute;right:0;top:48px;background:#fff;border:1px solid #dfe3f3;border-radius:12px;padding:8px;list-style:none;min-width:230px;box-shadow:0 16px 40px rgba(16,18,56,.18)}.mnav li a{display:block;padding:11px 14px;text-decoration:none;font-weight:500}
+.aud{background:#fff}.aud .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.aud a{background:var(--sky);border-radius:16px;padding:28px;text-decoration:none;display:flex;flex-direction:column;gap:10px;min-height:260px}.aud h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:28px;color:var(--navy);line-height:1}.aud p{font-size:15px;opacity:.85}.aud em{margin-top:auto;font-style:normal;font-weight:600;color:var(--red)}
+.stor{background:#fff;color:var(--ink)}.stor .sg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%}.stor h2{font-size:clamp(36px,4.4vw,62px);margin-bottom:16px;color:var(--navy)}.stor p{opacity:.9;max-width:480px;margin-bottom:12px}.stor figure{border-radius:16px;overflow:hidden;height:min(60svh,500px)}.stor img{width:100%;height:100%;object-fit:cover;display:block}.stor .btn.r{margin-top:10px}
+.strip{display:block;margin-top:14px;font-size:13px}.strip a{color:#fff;font-weight:600}
+@media(max-width:900px){.mnav{display:block}.aud .grid3,.stor .sg{grid-template-columns:1fr}.list{grid-template-columns:1fr}section{min-height:auto}.slab{inset:0;clip-path:none}.hg,.rg,.fg{grid-template-columns:1fr}.photos{height:60vw}nav{display:none}.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}.b{aspect-ratio:4/3}.b1,.b2,.b3,.b4,.b5{grid-column:auto;grid-row:auto}.item{grid-template-columns:1fr;gap:6px}.item img{width:100%;height:120px}.top{flex-direction:column;align-items:start}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
- <a href="#"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg" alt="K.A. Exporters"></a>
- <nav><ul><li><a href="services.html">Services</a></li><li><a href="runs.html">On the road</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
- <a class="tel" href="tel:+447738726774">07738 726774</a>
+ <a href="index.html"><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/logo/kae-logo.svg" alt="K.A. Exporters"></a>
+ <nav><ul><li><a href="antiques.html">Antiques &amp; fine art</a></li><li><a href="shipping.html">Shipping overseas</a></li><li><a href="service-uk-europe-transport.html">UK &amp; Europe</a></li><li><a href="storage.html">Storage</a></li><li><a href="clearance.html">Clearances</a></li><li><a href="antique-furniture.html">Antique furniture</a></li><li><a href="about.html">About</a></li></ul></nav>
+ <a class="tel" href="contact.html">Get a quote</a><details class="mnav"><summary>Menu</summary><ul><li><a href="antiques.html">Antiques &amp; fine art</a></li><li><a href="shipping.html">Shipping overseas</a></li><li><a href="service-uk-europe-transport.html">UK &amp; Europe</a></li><li><a href="storage.html">Storage</a></li><li><a href="clearance.html">Clearances</a></li><li><a href="antique-furniture.html">Antique furniture</a></li><li><a href="prices.html">Price guide</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></details>
 </div></header>
 
 <section class="hero">
@@ -114,8 +118,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
  </div>
 </section>
 
+<section class="aud" id="who"><div class="wrap"><div class="top"><h2 class="h">Where do you fit?</h2><p>Three common ways people use us.</p></div><div class="grid3">
+<a href="antiques.html"><h3>I've bought a piece</h3><p>Auction, fair, Facebook or eBay. We collect, wrap and deliver or ship it.</p><em>Antiques and fine art</em></a>
+<a href="clearance.html"><h3>I'm clearing a house</h3><p>Full or part clearances, with storage and shipping for the pieces that matter.</p><em>Clearances</em></a>
+<a href="shipping.html"><h3>I'm buying from overseas</h3><p>Collected across the UK, packed and shipped to Japan, America and beyond.</p><em>Shipping overseas</em></a>
+</div></div></section>
 <section class="sv" id="services"><div class="wrap">
- <div class="top"><h2 class="h">What we do</h2><p>Eight services, one team. <span class="todo">Service pages to be built</span></p></div>
+ <div class="top"><h2 class="h">What we do</h2><p>One team, one depot in Pevensey. <a href="services.html">See every page</a></p></div>
  <div class="list">
   <a class="item" href="service-auction-collections.html"><span class="n">01</span><div><h3>Auction collections<span class="il">Illustrative</span></h3><p>Bought online or in the room, collected and delivered.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg" alt=""></a>
   <a class="item" href="service-uk-europe-transport.html"><span class="n">02</span><div><h3>UK &amp; Europe transport</h3><p>Regular runs, including Belgium and France.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/van-country-house.jpg" alt=""></a>
@@ -123,8 +132,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <a class="item" href="service-crating.html"><span class="n">04</span><div><h3>Crating<span class="il">Illustrative</span></h3><p>Bespoke wooden crates for valuable pieces.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/crate-clock.jpg" alt=""></a>
   <a class="item" href="service-fine-art-packing.html"><span class="n">05</span><div><h3>Fine art packing<span class="il">Illustrative</span></h3><p>Paintings, mirrors and delicate pieces, protected.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/wrap-painting.jpg" alt=""></a>
   <a class="item" href="service-palletised-loads.html"><span class="n">06</span><div><h3>Palletised loads<span class="il">Illustrative</span></h3><p>Wrapped and secured for freight. <span class="todo">confirm</span></p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/pallet-wrap.jpg" alt=""></a>
-  <a class="item" href="service-storage.html"><span class="n">07</span><div><h3>Storage</h3><p>Clean, dry warehouse storage in Pevensey.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg" alt=""></a>
-  <a class="item" href="service-removals-clearances.html"><span class="n">08</span><div><h3>Removals &amp; clearances</h3><p>Full or part house clearances and removals.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/blanket-wrapped.jpg" alt=""></a>
+  <a class="item" href="storage.html"><span class="n">07</span><div><h3>Secure indoor storage</h3><p>Inside our Pevensey warehouse, managed by our team.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg" alt=""></a>
+  <a class="item" href="clearance.html"><span class="n">08</span><div><h3>House clearance</h3><p>Full or part clearances, with storage and shipping on hand.</p></div><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/blanket-wrapped.jpg" alt=""></a>
  </div>
 </div></section>
 <section class="op" id="operation"><div class="wrap">
@@ -138,14 +147,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
  </div>
 </div></section>
 
+<section class="stor" id="storage"><div class="wrap sg"><div><h2 class="h">Secure indoor storage</h2><p>Your things are kept inside our Pevensey warehouse, in a container or a fixed space, and handled by our team. Not self-storage.</p><p>Store before a shipment, after a clearance, or between jobs. <span class="todo">Sizes, security and insurance to confirm</span></p><a class="btn r" href="storage.html">About storage</a></div><figure><img src="https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/storage-bay.jpg" alt="Storage containers in the warehouse"></figure></div></section>
 <section class="runs" id="runs"><div class="wrap rg">
  <div>
   <h2 class="h">Where our vans are this week</h2>
-  <p class="t">We announce our routes in advance, often with space on the way back. If it's on our route, we can collect it. <span class="todo">Build: daily Instagram feed, hidden when stale</span></p>
-  <a class="btn w" href="contact.html">Ask about a route</a>
+  <p class="t">We announce our routes in advance, often with space on the way back. If it's on our route, we can collect it. <span class="todo">Fed from a simple admin screen: see admin-vans.html</span></p>
+  <a class="btn w" href="contact.html">Ask about a route</a><span class="strip"><a href="runs.html">See the full board</a> · <a href="prices.html">Price guide</a></span>
  </div>
  <div class="sheet">
-  <header><span>This week</span><span>Sample data</span></header>
+  <header><span>This week</span><span>Last updated: Mon 21 Dec</span></header>
   <ul>
    <li><b>Mon–Tue</b><span>Liverpool, Leeds, Peterborough, Nottingham</span><em>UK run</em></li>
    <li><b>Wed</b><span>Edinburgh auction, back via the A1</span><em>Space available</em></li>
