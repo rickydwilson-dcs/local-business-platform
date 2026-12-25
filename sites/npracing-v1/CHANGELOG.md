@@ -4,6 +4,14 @@ British Superbike (BSB) race team site, self-contained per the platform's site s
 
 ---
 
+## 2026-12-25
+
+### Content
+
+- Added the six new NP Racing hoodies from The Clothing Kings to `/merch` (Alternative Logo, Australia, Neon Flag, North Mods, Orange Logo, Sundown, all £33.00). The merch page now lists all 26 products in the retailer's category. Photos resized to 700×700 and uploaded to R2 at `npracing-v1/merch/`.
+
+---
+
 ## 2026-11-21
 
 ### Content
