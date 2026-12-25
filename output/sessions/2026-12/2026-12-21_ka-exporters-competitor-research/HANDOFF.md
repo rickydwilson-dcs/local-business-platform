@@ -1,8 +1,8 @@
 # KA Exporters: post-meeting research, sitemap and client docs: handoff
 
 **Status:** in-progress. Research, recommendation, client docs (live) and now the **prototype build-out of the recommended pages (live at ka-exporters-proto.vercel.app)** are done. No real site build has started. Still waiting on the client's Part 1 answers.
-**Branch:** `develop`. Three commits ahead of origin/main, all local: `378c1810` (research and client docs), `fee1372b` (handoff), `d09cba67` (prototype pages). **Nothing pushed, nothing merged to staging or main** (verified 2026-12-23 with `git log origin/main..HEAD`, count 3).
-**Working tree:** dirty. Uncommitted: `prototype/_publish/*` (the deployed copy of the prototype; regenerated each publish, safe to commit or ignore), `_publish/.gitignore` (rewritten by the publish tool, change not inspected), plus the earlier items below: client-docs files, `docs-site/ka-exporters/*`, and skill edits in `~/Sites/claude-skills` and `~/.claude/skills/humanizer`.
+**Branch:** `develop`, pushed. All work is on `origin/develop` (`12ac1ce8`) and merged to `staging` (`ede997ab`, pushed). CI, E2E and the regression watchdog were green on both (verified 2026-12-24 with `gh run view`). **Not on `main`:** PR #135 (staging into main, https://github.com/rickydwilson-dcs/local-business-platform/pull/135) is open and was BLOCKED on pending required checks when last read. Per `.claude/deploy.md` it is not merged by Claude; Ricky or the required check merges it.
+**Working tree:** `prototype/_publish/*` is uncommitted (the deployed copy; regenerated on every publish, safe to commit or ignore; `_publish/.gitignore` was rewritten by the publish tool and not inspected), and this HANDOFF.md edit. The skill edits in `~/Sites/claude-skills` and `~/.claude/skills/humanizer` are still uncommitted.
 
 ## Update 2026-12-23 (later): prototype build-out, committed and published
 
@@ -72,7 +72,7 @@ Client docs (source in `.../2026-11-22_ka-exporters-prototype/client-docs/`):
 
 ## What was NOT done
 
-- **Pushed or promoted: no.** Three commits are local on `develop`. Nothing has gone to origin, staging or main. This file's own edit is uncommitted.
+- **Promoted to main: no.** Pushed to develop and staging; PR #135 into main is open and unmerged. Nothing about this work changes the live client sites (output files only). This file's own latest edit is uncommitted.
 - **No real site code exists.** No `sites/ka-exporters` build, real admin screen, real reckoner or MDX content. The prototype has been extended (see Update above) but is still static HTML.
 - **The client has not answered anything.** Her saved answers, if any, were under old keys (`v1`, `v2`) and will not appear on the new page.
 - **Client facts are unconfirmed.** Storage sizes, security and insurance, house-move handling, the 2022 leaflet claims, the £200 and London rule details, size bands, distance, whether prices cover only UK van runs.
@@ -101,7 +101,7 @@ Only the docs deployment: `docs-site` production deploy to Vercel project `dcs-d
 ## Next step
 
 1. Wait for the client's Part 1 answers (arrive as emailed or copied text to `mail@digitalconsultingservices.co.uk`).
-2. Meanwhile, if Ricky wants the work saved, on `develop`:
+2. Merge PR #135 once its checks are green (Ricky's call). Skip the next sub-step: the work is already committed and pushed. Historical note:
    `git add output/sessions/2026-12/2026-12-21_ka-exporters-competitor-research output/sessions/2026-11/2026-11-22_ka-exporters-prototype/client-docs docs-site/ka-exporters && git commit` (commit only; do not push or deploy without being asked). Commit the skill edits separately in `~/Sites/claude-skills`.
 3. When answers arrive: update `recommendation.md` (§2 page set, §8 decisions, §10.2 with the confirmed quote rules), then draft the Part 2 content and send the draft pages for fact-checking.
 4. Build only after Part 1 is back: create `sites/ka-exporters` from `sites/base-template` on a feature branch off `develop`; read `docs/guides/adding-new-site.md` first. For the vans admin screen, read `sites/mollyxpaolo/{lib/token.ts,lib/access.ts,lib/curation.ts,app/api/admin/curation/route.ts}` as the pattern, and consider extracting the gate and store to a `core-components` factory.

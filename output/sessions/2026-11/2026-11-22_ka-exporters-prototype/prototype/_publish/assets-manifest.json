@@ -3,14 +3,86 @@
   "bucket": "local-business-platform",
   "prefix": "prototypes/2026-11-22_ka-exporters-prototype/",
   "publicBase": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev",
-  "totalBytes": 5788396,
+  "totalBytes": 8842935,
   "assets": [
+    {
+      "relativePath": "assets/img/furniture-01.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-01.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-01.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 211079,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-02.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-02.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-02.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 78415,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-03.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-03.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-03.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 169536,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-04.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-04.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-04.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 295304,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-05.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-05.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-05.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 93117,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-06.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-06.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-06.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 80815,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-07.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-07.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-07.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 75603,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/furniture-08.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-08.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/furniture-08.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 82417,
+      "archive": false
+    },
     {
       "relativePath": "assets/img/hf/auction-pickup.jpg",
       "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg",
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/auction-pickup.jpg",
       "contentType": "image/jpeg",
       "bytes": 458398,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/hf/container-pack.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/container-pack.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/hf/container-pack.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 398198,
       "archive": false
     },
     {
@@ -54,11 +126,35 @@
       "archive": false
     },
     {
+      "relativePath": "assets/img/ig/crate-truck.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crate-truck.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crate-truck.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 364930,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/crated-chair.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crated-chair.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crated-chair.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 561030,
+      "archive": false
+    },
+    {
       "relativePath": "assets/img/ig/crew-wrapping.jpg",
       "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crew-wrapping.jpg",
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/crew-wrapping.jpg",
       "contentType": "image/jpeg",
       "bytes": 101046,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/depot-exterior.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/depot-exterior.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/depot-exterior.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 269850,
       "archive": false
     },
     {
@@ -131,6 +227,14 @@
       "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/vans-road.jpg",
       "contentType": "image/jpeg",
       "bytes": 343003,
+      "archive": false
+    },
+    {
+      "relativePath": "assets/img/ig/wrapped-bundles.jpg",
+      "key": "prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/wrapped-bundles.jpg",
+      "url": "https://pub-a159d5c51e44442897e06986a53dda1d.r2.dev/prototypes/2026-11-22_ka-exporters-prototype/assets/img/ig/wrapped-bundles.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 374245,
       "archive": false
     },
     {
